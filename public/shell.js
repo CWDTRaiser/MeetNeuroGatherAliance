@@ -14,7 +14,7 @@ const glyphs = {
 };
 const icon=(id)=>`<svg class="ico" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">${glyphs[id]}</svg>`;
 document.querySelector('#game').innerHTML=`<header><div class="top">
-<button class="brand" data-page="home">墨劍問道<img width="28" height="28" src="/favicon.svg" alt=""></button>
+<button class="brand" data-page="home">神峰問道<img width="28" height="28" src="/favicon.svg" alt=""></button>
 <nav id="nav">${Object.entries({home:'山門',filter:'修煉',stats:'觀心',save:'洞府'}).map(([id,name])=>`<button data-page="${id}">${icon(id)}${name}</button>`).join('')}</nav>
 <div class="tools"><button id="cloud" aria-live="polite" title="同步進度">${icon('sync')}同步中</button><button id="theme" aria-label="切換深淺色">${icon('moon')}</button></div>
 </div></header><main id="app" aria-live="polite"><p class="loading">正在開啟修行錄…</p></main><dialog id="zoom"><button id="closeZoom">關閉 ×</button><div id="zoomBody"></div></dialog><div id="msg" role="status"></div>`;

@@ -1,4 +1,4 @@
-# 墨劍問道 v0.1
+# 神峰問道 v0.1
 
 私人 ChatGPT Site，僅限擁有者使用。保留原版 core.js 與兩份原始 JSON。請勿將網站或原始碼改為公開，亦勿把 bank 放進 public。
 

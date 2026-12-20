@@ -185,7 +185,7 @@ document.addEventListener("click", (e) => {
     let url = URL.createObjectURL(new Blob([JSON.stringify(s, null, 2)], { type: "application/json" }));
     let link = document.createElement("a");
     link.href = url;
-    link.download = "墨劍問道-" + Core.day() + ".json";
+    link.download = "神峰問道-" + Core.day() + ".json";
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1e3);
   }
