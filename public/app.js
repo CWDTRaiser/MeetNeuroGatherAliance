@@ -1,0 +1,418 @@
+"use strict";
+const { C, cats } = Core, app = document.querySelector("#app");
+let bank = [], s = Core.fresh(), page = "home", session = null, f = { cats: [], sources: ["board"], y: "", t: "", range: "new" };
+const E = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const btn = (label, action, cls = "") => `<button class="${cls}" data-action="${action}">${label}</button>`;
+const panel = (x) => `<section class="panel">${x}</section>`;
+const bar = (v) => `<div class="bar"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></div>`;
+function theme() {
+  document.documentElement.dataset.theme = s.theme;
+  document.querySelector("#theme").innerHTML = icon(s.theme === "dark" ? "sun" : "moon");
+}
+function go(p) {
+  page = p;
+  render();
+  window.scrollTo(0, 0);
+}
+function shuffle(a) {
+  return a.map((x) => [Math.random(), x]).sort((a2, b) => a2[0] - b[0]).map((x) => x[1]);
+}
+function options(items, current, action) {
+  return `<div class="chips">${items.map(([v, l]) => btn(E(l), `${action}:${v}`, Array.isArray(current) ? current.includes(v) ? "active" : "" : current === v ? "active" : "")).join("")}</div>`;
+}
+function avatar() {
+  let n = s.level;
+  return `<svg viewBox="0 0 180 220" aria-label="${E(s.profile.look)}劍客"><circle cx="90" cy="78" r="61" fill="none" stroke="currentColor" opacity=".12" stroke-width="${n + 1}"/><path d="M5 200L48 154 78 180 120 125 175 200Z" fill="currentColor" opacity=".09"/><path d="M25 211L151 42" stroke="${n > 2 ? "#a23e32" : "currentColor"}" stroke-width="4"/><path d="M137 55l23-25-7 32z" fill="currentColor"/><path d="M63 93Q90 72 116 93L142 184 111 176 115 208H66L70 175 38 185Z" fill="${s.profile.look === "朱衣" ? "#a23e32" : s.profile.look === "白衣" ? "#a3a69e" : "#414944"}" stroke="currentColor" stroke-width="2"/><path d="M69 95L92 132 111 95M75 136L108 136" fill="none" stroke="#e7dcc4" stroke-width="4"/><circle cx="90" cy="69" r="21" fill="#d7b99a" stroke="#343630"/><path d="M66 67Q59 36 90 38Q121 36 114 67L101 55 79 61Z" fill="#343630"/><path d="M82 37L78 22 102 22 98 39Z" fill="currentColor"/>${Array.from({ length: n }, (_, i) => `<circle cx="${90 + 70 * Math.cos(i * 2 * Math.PI / Math.max(n, 1))}" cy="${95 + 70 * Math.sin(i * 2 * Math.PI / Math.max(n, 1))}" r="3" fill="#a23e32"/>`).join("")}${s.profile.pet === "墨鶴" ? '<path d="M130 158q25-30 40 0l-20-5-15 15z" fill="currentColor"/>' : ""}</svg>`;
+}
+function home() {
+  const x = Core.xp(s), n = s.level, next = C.levels[n + 1], done = Object.keys(s.records).length, today = Object.values(s.events).filter((e) => e.date === Core.day()).length, wrong = Object.values(s.records).filter((r) => r.lastCorrect === false).length, due = Object.values(s.records).filter((r) => r.lastCorrect && Core.due(r)).length, canResume = session?.items[session.i], percent = done / bank.length * 100;
+  return `<section class="landscape"><div class="scene"></div><div class="wrap">
+ <div class="heroText"><div class="identity"><b>${E(s.profile.name)}</b><span class="seal">${C.titles[n]}</span></div>
+ <div class="realm">${C.names[n]}<span>境</span></div>
+ <div class="root">${icon("leaf")}${s.profile.root ? E(cats[s.profile.root]) + "靈根" : "未立靈根"}</div>
+ <div class="xp"><div><b>靈氣</b><span><strong>${x.toLocaleString()}</strong>${next ? " / " + next.toLocaleString() : ""}</span></div>
+ ${bar(next ? (x - C.levels[n]) / (next - C.levels[n]) * 100 : 100)}
+ <div class="distance">${next ? x >= next ? "靈氣已滿，可突破至" + C.names[n + 1] + "境" : "距" + C.names[n + 1] + "境尚需 " + (next - x).toLocaleString() + " 靈氣" : "已達飛升"}</div></div>
+ <div class="heroBtns">${next && x >= next ? btn("突破境界", "upgrade", "paint") : ""}${btn(icon("sword") + (canResume ? "繼續修煉" : "開始修煉"), canResume ? "go:quiz" : "go:filter", next && x >= next ? "secondary" : "paint")}</div>
+ </div></div></section>
+ <div class="wrap dashboard"><h2><i></i>今日修行<span></span><time>${Core.day().replaceAll("-", " · ")}</time></h2>
+ <div class="overview"><section class="ledger">
+ <div><span>${icon("scroll")}今日答題</span><div class="digits">${today}<small>題</small></div></div>
+ <div><span>${icon("book")}題庫探索</span><div class="digits">${done}<small>/ ${bank.length.toLocaleString()}</small></div>${bar(percent)}</div></section>
+ ${[["wrong", "心魔", wrong, "重練錯題"], ["due", "溫故", due, "到期複習"]].map(([k, name, num, label]) => `<button data-action="quick:${k}" class="quick ${k}"><div class="art"></div><div><b>${name}</b><div class="digits">${num}<small>題</small></div><span>${label}</span></div></button>`).join("")}
+ </div></div>`;
+}
+function filters() {
+  let count = Core.filter(bank, s, f).length;
+  return panel(`<h2>選擇修煉</h2>${session?.items[session.i] ? btn("繼續修煉 · 第 " + (session.i + 1) + " 題", "go:quiz", "full") : ""}<div class="label">題源</div>${options([["board", "神專考古"], ["past", "兒專"]], f.sources, "source")}<div class="label">科別（未選＝全部）</div>${options(Object.entries(cats), f.cats, "cat")}<div class="label">範圍</div>${options([["new", "沒做過"], ["due", "到期複習"], ["wrong", "錯題"], ["star", "珍藏"], ["doubt", "存疑"], ["all", "全部"]], f.range, "range")}<div class="label">年度 · 僅神專</div>${options([["", "不限"], ...Array.from({ length: 5 }, (_, i) => [String(110 + i), String(110 + i)])], f.y, "year")}<div class="label">題型 · 僅神專</div>${options([["", "不限"], ["A", "A"], ["AII", "AⅡ"], ["C", "C"], ["K", "K"]], f.t, "type")}<p class="muted" style="margin-top:14px">符合 ${count} 題${!count ? "；請調整篩選。" : ""}</p><button class="primary full" data-action="start" ${count ? "" : "disabled"}>開始 · ${count} 題</button>`);
+}
+function quiz() {
+  let q = session?.items[session.i];
+  if (!q) return panel(`<h2>修行告一段落</h2><p>本次完成 ${session?.i || 0} 題。</p>${btn("返回山門", "go:home", "primary full")}`);
+  let a = session.result, m = s.marks[q.id] || {};
+  return `<div class="row"><span class="seal">${E(q.src)}</span><span class="muted">${session.i + 1} / ${session.items.length}</span></div>${panel(`<p class="muted">${E(cats[q.c])} · ${["", "易", "中", "難"][q.d]}</p><div class="question">${E(q.q)}</div>${(q.f || []).map((p, i) => `<button class="fig" data-action="zoom:${i}"><img data-plate="${E(p)}" alt="考題附圖 ${i + 1}" loading="lazy">點擊放大</button>`).join("")}${q.o.map((o, i) => `<button class="option ${a && i === q.a ? "right" : a && i === a.choice ? "bad" : ""}" data-action="answer:${i}" ${a ? "disabled" : ""}>${String.fromCharCode(65 + i)}. ${E(o)}${a && i === q.a ? " ✓ 正解" : a && i === a.choice ? " ✗ 答錯" : ""}</button>`).join("")}`)}${a ? panel(`<h3>${a.correct ? "✓ 答對" : "✗ 答錯"} · 靈氣 ${a.delta >= 0 ? "+" : ""}${a.delta}</h3><p>正解：${String.fromCharCode(65 + q.a)}. ${E(q.o[q.a])}</p><div class="label">出處</div><p>${E(q.r || "題庫未提供")}</p>${q.u?.startsWith("https://") ? `<p><a href="${E(q.u)}" target="_blank" rel="noopener noreferrer">${q.k === "board" ? "查看官方原卷" : "查看題庫參考連結"}</a></p>` : ""}<div class="label">詳解</div>${q.e ? `<p class="notice">${q.k === "past" ? "AI 產生，未經核對" : "題庫附註，非官方詳解；來源尚未核對"}</p><p class="question">${E(q.e)}</p>` : "<p>學會沒有附詳解</p>"}`) : ""}<div class="row">${btn(m.star ? "★ 已珍藏" : "☆ 珍藏", "mark:star", m.star ? "active" : "")}${btn(m.doubt ? "已存疑" : "存疑", "mark:doubt", m.doubt ? "active" : "")}</div><div class="sticky">${btn("退出", "go:filter")}${a ? btn("下一題", "next", "primary") : '<span class="muted">選擇答案即提交</span>'}</div>`;
+}
+function stats() {
+  let groups = Object.entries(cats).map(([k, l]) => {
+    let all = bank.filter((q) => q.c === k), r = all.map((q) => s.records[q.id]).filter(Boolean), p = r.length ? Math.round(r.filter((x) => x.lastCorrect).length / r.length * 100) : null;
+    return { k, l, n: all.length, done: r.length, p };
+  });
+  let weak = groups.filter((g) => g.p !== null && g.p < 90).sort((a, b) => a.p - b.p)[0];
+  return panel(`<h2>觀心 · 各科掌握度</h2><p class="muted">以最近一次作答計算；未作答不計入正確率。</p>${weak ? btn("補強 " + weak.l, "weak:" + weak.k, "primary full") : ""}${groups.map((g) => `<div class="stat"><strong>${g.l}</strong> · ${g.p === null ? "尚未作答" : g.p + "%"} <span class="muted">${g.done}/${g.n}</span>${bar(g.p || 0)}</div>`).join("")}`) + panel(`<h3>年度首次正確率</h3>${[110, 111, 112, 113, 114].map((y) => {
+    let r = bank.filter((q) => q.y === y).map((q) => s.records[q.id]).filter(Boolean);
+    return `<p>${y} 年 · ${r.length ? Math.round(r.filter((x) => x.first).length / r.length * 100) + "%" : "尚未作答"}（${r.length}/245）</p>`;
+  }).join("")}`) + panel(`<h3>近 14 天</h3>${Array.from({ length: 14 }, (_, i) => {
+    let d = Core.add(Core.day(), i - 13), n = Object.values(s.events).filter((e) => e.date === d).length;
+    return `<div class="row"><span>${d.slice(5)}</span><div style="flex:1">${bar(n / Math.max(10, ...Array.from({ length: 14 }, (_2, j) => Object.values(s.events).filter((e) => e.date === Core.add(Core.day(), j - 13)).length)) * 100)}</div><span>${n} 題</span></div>`;
+  }).join("")}`);
+}
+function settings() {
+  return panel(`<h2>洞府 · 角色</h2><div class="avatar">${avatar()}</div><label>道號<input id="name" type="text" maxlength="32" value="${E(s.profile.name)}"></label><label>本命靈根 <select id="root"><option value="">未選擇</option>${Object.entries(cats).map(([k, l]) => `<option value="${k}" ${s.profile.root === k ? "selected" : ""}>${l}</option>`).join("")}</select></label><div class="label">衣裝</div>${options([["墨衣", "墨衣"], ...s.level >= 1 ? [["白衣", "白衣"]] : [], ...s.level >= 3 ? [["朱衣", "朱衣"]] : []], s.profile.look, "look")}<div class="label">靈獸</div>${options([["無", "無"], ...s.level >= 2 ? [["墨鶴", "墨鶴"]] : []], s.profile.pet, "pet")}<p class="muted">白衣：煉氣；墨鶴：築基；朱衣：金丹。</p>${btn("儲存角色", "profile", "primary full")}`) + panel(`<h3>存檔管理</h3><p>已登入 ${E(account)}。使用同一個 ChatGPT 帳號即可跨裝置續玩。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`);
+}
+function render() {
+  if (page === "quiz" && !session) page = "home";
+  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings }[page] || home)();
+  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.page === page));
+  document.querySelector("#nav").hidden = page === "quiz";
+  updatePage();
+  if (page === "save") {
+    document.querySelector("#import").onchange = async (e) => {
+      try {
+        let b = JSON.parse(await e.target.files[0].text());
+        validate(b);
+        s = Core.merge(s, b);
+        save("import", { data: b });
+        render();
+        toast("紀錄已合併");
+      } catch (err) {
+        alert("無法匯入：" + err.message);
+      }
+    };
+  }
+}
+function validate(b) {
+  if (!b || b.version !== 1 || !b.records || !b.events || !b.marks || !Number.isInteger(b.level) || b.level < 0 || b.level > 8) throw Error("存檔格式不符");
+  for (const [id, m] of Object.entries(b.marks)) if (!bankMap.has(id) || !m || typeof m !== "object" || Object.keys(m).some((k) => !["star", "doubt"].includes(k) || typeof m[k] !== "boolean")) throw Error("標記不合法");
+  for (let [id, r] of Object.entries(b.records)) {
+    if (!bankMap.has(id) || !Number.isSafeInteger(r.right) || r.right < 0 || !Number.isSafeInteger(r.wrong) || r.wrong < 0 || typeof r.first !== "boolean" || typeof r.lastCorrect !== "boolean") throw Error("題目紀錄不合法");
+  }
+  for (let e of Object.values(b.events)) if (!bankMap.has(e.qid) || !Number.isFinite(e.delta) || e.delta < -5 || e.delta > 30 || !/^\d{4}-\d{2}-\d{2}$/.test(e.date)) throw Error("事件不合法");
+}
+function toggle(a, v) {
+  return a.includes(v) ? a.filter((x) => x !== v) : [...a, v];
+}
+function profileFields() {
+  if (page === "save") {
+    s.profile.name = document.querySelector("#name").value.trim() || "無名劍客";
+    s.profile.root = document.querySelector("#root").value;
+  }
+}
+document.addEventListener("click", (e) => {
+  let b = e.target.closest("button");
+  if (!b || !ready) return;
+  if (b.dataset.page) {
+    go(b.dataset.page);
+    return;
+  }
+  let [a, v] = String(b.dataset.action || "").split(":");
+  if (a === "go") go(v);
+  else if (a === "cat") {
+    f.cats = toggle(f.cats, v);
+    render();
+  } else if (a === "source") {
+    f.sources = toggle(f.sources, v);
+    render();
+  } else if (a === "range") {
+    f.range = v;
+    render();
+  } else if (a === "year" || a === "type") {
+    f[a === "year" ? "y" : "t"] = v;
+    if (v) f.sources = ["board"];
+    render();
+  } else if (a === "quick" || a === "weak") {
+    f = { cats: a === "weak" ? [v] : [], sources: ["board", "past"], y: "", t: "", range: a === "weak" ? "all" : v };
+    go("filter");
+  } else if (a === "start") {
+    session = { items: shuffle(Core.filter(bank, s, f)), i: 0, result: null };
+    if (session.items.length) {
+      save("start");
+      go("quiz");
+    }
+  } else if (a === "answer" && !session.result) {
+    let q = session.items[session.i];
+    session.result = { ...Core.answer(s, q, +v), choice: +v };
+    save("answer", { qid: q.id, choice: +v });
+    render();
+    document.querySelector(".option.right")?.scrollIntoView({ block: "center" });
+  } else if (a === "next") {
+    session.i++;
+    session.result = null;
+    save("next");
+    go("quiz");
+  } else if (a === "mark") {
+    let id = session.items[session.i].id;
+    s.marks[id] ||= {};
+    s.marks[id][v] = !s.marks[id][v];
+    save("mark", { qid: id, flag: v, value: s.marks[id][v] });
+    render();
+  } else if (a === "zoom") {
+    let q = session.items[session.i];
+    let img = b.querySelector("img");
+    if (!img.src) {
+      delete img.dataset.retry;
+      loadPlate(img);
+      return;
+    }
+    document.querySelector("#zoomBody").innerHTML = `<img src="${E(img.src)}" alt="放大附圖">`;
+    document.querySelector("#zoom").showModal();
+  } else if (a === "upgrade") {
+    if (s.level < 8 && Core.xp(s) >= C.levels[s.level + 1]) {
+      s.level++;
+      save("upgrade");
+      render();
+    }
+  } else if (a === "look" || a === "pet") {
+    profileFields();
+    s.profile[a] = v;
+    save("profile");
+    render();
+  } else if (a === "profile") {
+    profileFields();
+    save("profile");
+    render();
+    toast("已儲存角色");
+  } else if (a === "export") {
+    let url = URL.createObjectURL(new Blob([JSON.stringify(s, null, 2)], { type: "application/json" }));
+    let link = document.createElement("a");
+    link.href = url;
+    link.download = "墨劍問道-" + Core.day() + ".json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1e3);
+  }
+});
+document.querySelector("#theme").onclick = () => {
+  s.theme = s.theme === "dark" ? "light" : "dark";
+  save("theme");
+  theme();
+};
+document.querySelector("#closeZoom").onclick = () => document.querySelector("#zoom").close();
+let prefix = "", owner = "", account = "", rev = 0, key = "", queue = [], busy = false, ready = false, timer, remotePoll = false, bankMap = /* @__PURE__ */ new Map();
+const $ = (sel) => document.querySelector(sel);
+function toast(text) {
+  $("#msg").textContent = text;
+  clearTimeout(timer);
+  timer = setTimeout(() => $("#msg").textContent = "", 2800);
+}
+function status(title, ok = false) {
+  $("#cloud").innerHTML = icon(ok ? "synced" : "sync") + title;
+  $("#cloud").dataset.ok = String(ok);
+}
+function resume() {
+  const r = s.run;
+  session = r && r.ids[r.i] ? { items: r.ids.map((id) => bankMap.get(id)), i: r.i, result: r.result } : null;
+  if (r?.filter) f = r.filter;
+}
+function restore(data) {
+  const base = data.state || Core.fresh();
+  validate(base);
+  rev = data.revision;
+  s = base;
+  queue = queue.filter((op) => !s.acked?.includes(op.id) && !s.events[op.id]);
+  for (const op of queue) applyOp(op);
+  resume();
+  theme();
+  persist();
+}
+function applyOp(op) {
+  if (op.type === "answer") {
+    const q = bankMap.get(op.qid), res = Core.answer(s, q, op.choice, new Date(op.time));
+    const last = Object.keys(s.events).at(-1);
+    s.events[op.id] = s.events[last];
+    delete s.events[last];
+    op.run.result = { ...res, choice: op.choice };
+  } else if (op.type === "mark") {
+    s.marks[op.qid] = { ...s.marks[op.qid], [op.flag]: op.value };
+  } else if (op.type === "profile") s.profile = op.profile;
+  else if (op.type === "theme") s.theme = op.theme;
+  else if (op.type === "upgrade" && s.level + 1 === op.level && Core.xp(s) >= C.levels[op.level]) s.level++;
+  else if (op.type === "import") s = Core.merge(s, op.data);
+  if ("run" in op) s.run = op.run;
+}
+function persist() {
+  if (!key) return;
+  try {
+    if (queue.length) localStorage.setItem(key, JSON.stringify(queue));
+    else localStorage.removeItem(key);
+  } catch {
+    toast("裝置暫存空間不足，請等候雲端同步。");
+  }
+}
+function save(type, fields = {}) {
+  if (!ready) return;
+  const op = { type, created: Date.now(), id: crypto.randomUUID(), ...fields };
+  if (["start", "next", "answer", "mark"].includes(type)) {
+    s.run = session?.items[session.i] ? { i: session.i, ids: session.items.map((q) => q.id), result: session.result, filter: structuredClone(f) } : null;
+    op.run = s.run;
+  }
+  if (type === "answer") {
+    const last = Object.keys(s.events).at(-1);
+    op.id = last;
+    op.time = s.records[op.qid].last;
+  }
+  if (type === "profile") op.profile = { ...s.profile };
+  if (type === "upgrade") op.level = s.level;
+  if (type === "theme") op.theme = s.theme;
+  queue.push(op);
+  persist();
+  sync();
+}
+async function sync(poll = false) {
+  if (!ready) return;
+  if (busy) {
+    if (poll) remotePoll = true;
+    return;
+  }
+  busy = true;
+  let failed = false;
+  try {
+    if (poll && !queue.length) {
+      const r = await fetch("/api/save?rev=" + rev, { cache: "no-store", signal: AbortSignal.timeout(16e3) });
+      if (!r.ok) throw Error();
+      const data = await r.json();
+      if (data.owner !== owner) throw Error();
+      if (!data.unchanged && !captureForm()) {
+        restore(data);
+        render();
+        toast("已載入其他裝置的進度");
+      }
+    }
+    let conflicts = 0;
+    while (queue.length) {
+      status("同步中");
+      const count = queue.length, ack = [...s.acked || [], ...queue.map((o) => o.id)].slice(-128);
+      const r = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json", "x-game": "v1" }, body: JSON.stringify({ owner, revision: rev, state: { ...s, acked: ack } }), signal: AbortSignal.timeout(2e4) });
+      if (r.status === 409 && ++conflicts <= 4) {
+        restore(await r.json());
+        render();
+        continue;
+      }
+      if (!r.ok) throw Error();
+      const data = await r.json();
+      if (data.revision !== rev + 1) throw Error();
+      rev = data.revision;
+      s.acked = ack;
+      queue.splice(0, count);
+      persist();
+    }
+    status("已同步", true);
+  } catch {
+    failed = true;
+    status(queue.length ? "待同步" : "重新連線");
+  } finally {
+    busy = false;
+    if (!failed && remotePoll) {
+      remotePoll = false;
+      sync(true);
+    }
+  }
+}
+function captureForm() {
+  if (page === "save" && $("#name") && (document.activeElement === $("#name") || $("#name").value !== s.profile.name || $("#root").value !== s.profile.root)) return true;
+  return false;
+}
+const urls = /* @__PURE__ */ new Map();
+async function loadPlate(img) {
+  const path = img.dataset.plate, n = path.match(/^p\/(\d+)\.jpg$/)?.[1];
+  if (!n) return;
+  try {
+    if (!urls.has(path)) {
+      const endpoint = "/api/figure?n=" + n;
+      let r = await fetch(endpoint);
+      if (r.status === 204) {
+        const file = await fetch("/plates/" + n + ".bin");
+        if (!file.ok) throw Error();
+        r = await fetch(endpoint, { method: "POST", headers: { "x-game": "v1" }, body: await file.arrayBuffer() });
+      }
+      if (!r.ok || !r.headers.get("content-type")?.includes("image/jpeg")) throw Error();
+      const blob = await r.blob();
+      if (urls.size >= 12) {
+        const oldest = urls.keys().next().value;
+        URL.revokeObjectURL(urls.get(oldest));
+        urls.delete(oldest);
+      }
+      if (!urls.has(path)) urls.set(path, URL.createObjectURL(blob));
+    }
+    img.src = urls.get(path);
+  } catch {
+    img.alt = "附圖載入失敗，點此重試";
+    img.dataset.retry = "1";
+  }
+}
+function updatePage() {
+  document.body.dataset.page = page;
+  document.querySelectorAll("img[data-plate]").forEach(loadPlate);
+}
+$("#cloud").onclick = () => {
+  if (ready) {
+    status("同步中");
+    sync(true);
+  } else location.reload();
+};
+window.addEventListener("online", () => sync(true));
+window.addEventListener("beforeunload", (e) => {
+  if (queue.length) {
+    e.preventDefault();
+    e.returnValue = true;
+  }
+});
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && !captureForm()) sync(true);
+});
+setInterval(() => {
+  if (!document.hidden && !captureForm()) sync(true);
+}, 2e4);
+async function init() {
+  try {
+    const [br, sr] = await Promise.all(["/api/bank", "/api/save"].map((path) => fetch(path, { cache: "no-store" })));
+    if (!br.ok || !sr.ok) throw Error();
+    bank = (await br.json()).flat();
+    bankMap = new Map(bank.map((q) => [q.id, q]));
+    if (bank.length !== 1288 || bankMap.size !== 1288) throw Error();
+    const data = await sr.json();
+    owner = data.owner;
+    account = data.name;
+    if (!owner) throw Error();
+    prefix = "mojian-pending-v1:" + owner + ":";
+    key = prefix + device();
+    try {
+      const pending = /* @__PURE__ */ new Map(), others = [];
+      for (const k of Object.keys(localStorage)) {
+        if (!k.startsWith(prefix)) continue;
+        const q = JSON.parse(localStorage.getItem(k) || "[]");
+        for (const op of q) pending.set(op.id, op);
+        if (k !== key) others.push(k);
+      }
+      queue = Array.from(pending.values()).sort((a, b) => a.created - b.created);
+      if (queue.length) {
+        localStorage.setItem(key, JSON.stringify(queue));
+        for (const k of others) localStorage.removeItem(k);
+      }
+    } catch {
+    }
+    restore(data);
+    ready = true;
+    render();
+    sync();
+  } catch {
+    status("重試");
+    app.innerHTML = '<section class="panel"><h2>修行錄尚未載入</h2><p>請確認網路與 ChatGPT 登入狀態，再重新載入。雲端進度會保留。</p><a href="/">重新載入</a></section>';
+  }
+}
+function device() {
+  try {
+    return crypto.randomUUID();
+  } catch {
+    return "local";
+  }
+}
+init();
