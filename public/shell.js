@@ -10,11 +10,13 @@ const glyphs = {
  sword:'<path d="M8 13 18 3l4-1-1 4-10 10M5 11l8 8M9 15l-6 6M2 20l2 2"/>',
  leaf:'<path d="M4 18C0 4 16 8 20 3c2 12-3 19-14 16M2 22L15 11"/>',
  scroll:'<path d="M6 3h13a2 2 0 0 1 2 2v3h-4M4 17V5a2 2 0 0 1 2-2M17 18V5q0-2 2-2M2 17h12q0 4 2 4H5q-3 0-3-4ZM16 21q2 0 1-4M8 8h5m-5 4h5"/>',
+ dun:'<path d="M3 21V10l9-7 9 7v11M7.5 21v-6.5a4.5 4.5 0 0 1 9 0V21M2 21h20M12 7v2"/>',
+ stone:'<path d="M7 4h10l4 6-9 11L3 10Z M3 10h18M9 4l3 6 3-6M12 10v11"/>',
  book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>'
 };
 const icon=(id)=>`<svg class="ico" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">${glyphs[id]}</svg>`;
 document.querySelector('#game').innerHTML=`<header><div class="top">
 <button class="brand" data-page="home">神峰問道<img width="28" height="28" src="/favicon.svg" alt=""></button>
-<nav id="nav">${Object.entries({home:'山門',filter:'修煉',stats:'觀心',save:'洞府'}).map(([id,name])=>`<button data-page="${id}">${icon(id)}${name}</button>`).join('')}</nav>
+<nav id="nav">${Object.entries({home:'山門',filter:'修煉',dun:'秘境',stats:'觀心',save:'洞府'}).map(([id,name])=>`<button data-page="${id}">${icon(id)}${name}</button>`).join('')}</nav>
 <div class="tools"><button id="cloud" aria-live="polite" title="同步進度">${icon('sync')}同步中</button><button id="theme" aria-label="切換深淺色">${icon('moon')}</button></div>
 </div></header><main id="app" aria-live="polite"><p class="loading">正在開啟修行錄…</p></main><dialog id="zoom"><button id="closeZoom">關閉 ×</button><div id="zoomBody"></div></dialog><div id="msg" role="status"></div>`;

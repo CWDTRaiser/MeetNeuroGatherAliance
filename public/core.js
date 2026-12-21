@@ -1,1 +1,149 @@
-const Core=(()=>{const C={xp:[10,15,25],wrong:5,root:1.2,intervals:[1,3,7,14,30],levels:[0,80,300,800,1800,3600,7000,12000,18500],names:['煉體','煉氣','築基','金丹','元嬰','化神','渡劫','大乘','飛升'],titles:['鍛體弟子','外門弟子','內門弟子','金丹真人','元嬰老怪','化神大佬','渡劫尊者','大乘祖師','逍遙仙人']};const cats={vasc:'腦血管',epi:'癲癇腦波',move:'動作障礙',dem:'失智認知',nm:'神經肌肉',imm:'免疫脫髓鞘',head:'頭痛眩暈',inf:'神經感染',loc:'定位解剖',crit:'腫瘤重症代謝',ped:'兒神遺傳',lab:'電生理檢查',sleep:'睡眠自律'};const day=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const add=(d,n)=>{let a=new Date(d+'T12:00:00');a.setDate(a.getDate()+n);return day(a)};const fresh=()=>({version:1,profile:{name:'無名劍客',root:'',look:'墨衣',pet:'無'},records:{},marks:{},events:{},level:0,theme:'light'});const due=(r,t=day())=>!!r?.due&&r.due<=t;const total=r=>(r?.right||0)+(r?.wrong||0);const xp=s=>Math.max(C.levels[s.level],Object.values(s.events).reduce((a,e)=>a+e.delta,0));function answer(s,q,choice,now=new Date()){let r=s.records[q.id]||{right:0,wrong:0,first:null,streak:0};let correct=choice===q.a,t=day(now),base=C.xp[q.d-1]||15,delta;if(correct){delta=!r.right?base:r.lastCorrect&&due(r,t)?Math.floor(base/2):1;if(delta!==1&&q.c===s.profile.root)delta=Math.round(delta*C.root);if(!r.right||due(r,t)||!r.lastCorrect){r.streak=r.lastCorrect?Math.min((r.streak||0)+1,4):0;r.due=add(t,C.intervals[r.streak]);}r.right++;}else{delta=-Math.min(C.wrong,Math.max(0,xp(s)-C.levels[s.level]));r.wrong++;r.streak=0;r.due=t;}if(r.first===null)r.first=correct;r.lastCorrect=correct;r.last=now.toISOString();s.records[q.id]=r;let id=globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random()}`;s.events[id]={qid:q.id,date:t,delta,correct};return {correct,delta};}function filter(bank,s,f){return bank.filter(q=>{let r=s.records[q.id],m=s.marks[q.id]||{};return (f.y||f.t?q.k==='board':true)&&f.sources.includes(q.k)&&(!f.y||q.y===+f.y)&&(!f.t||q.t===f.t)&&(!f.cats.length||f.cats.includes(q.c))&&({new:!total(r),due:due(r)&&!!r?.lastCorrect,wrong:r?.lastCorrect===false,star:m.star,doubt:m.doubt,all:true}[f.range]);});}function merge(a,b){let s={...a,records:{...a.records},marks:{...a.marks},events:{...a.events,...b.events},level:Math.max(a.level,b.level)};for(let [id,r] of Object.entries(b.records)){let old=s.records[id];if(total(r)>total(old)||total(r)===total(old)&&(r.last||'')>(old?.last||''))s.records[id]=r;}for(let [id,m] of Object.entries(b.marks))s.marks[id]={...s.marks[id],...m};return s;}return {C,cats,day,add,fresh,due,total,xp,answer,filter,merge};})();if(typeof module!=='undefined')module.exports=Core;
+// 神峰問道｜遊戲規則核心。只做計算，不碰畫面與網路，瀏覽器與測試共用。
+// 存檔仍是 version 1：以下新增的欄位都是選填，舊存檔缺少時一律視為預設值。
+//   wallet 靈石、bag 道具數、buffs 生效中的丹藥、retreat 閉關連續題數、
+//   dun 進行中的秘境、clears 各秘境通關次數
+const Core = (() => {
+  const C = {
+    xp: [10, 15, 25], wrong: 5, root: 1.2, intervals: [1, 3, 7, 14, 30],
+    levels: [0, 80, 300, 800, 1800, 3600, 7000, 12000, 18500],
+    names: ['煉體', '煉氣', '築基', '金丹', '元嬰', '化神', '渡劫', '大乘', '飛升'],
+    titles: ['鍛體弟子', '外門弟子', '內門弟子', '金丹真人', '元嬰老怪', '化神大佬', '渡劫尊者', '大乘祖師', '逍遙仙人'],
+    // 各境界出題比例 [易, 中, 難]（%）
+    mix: [[80, 20, 0], [65, 30, 5], [50, 40, 10], [35, 50, 15], [25, 50, 25], [15, 50, 35], [10, 45, 45], [10, 40, 50], [10, 40, 50]],
+    // 閉關：每連續作答 every 題升一重，每重靈氣 +add，最多 max 重；離開 keep 毫秒內回來可續；fast 毫秒內答錯不計
+    ret: { every: 5, add: 0.1, max: 5, keep: 15 * 60e3, fast: 3e3 },
+    // 天劫：突破到第 n 境需答對的題數，可失誤 2 次
+    trib: { need: [5, 6, 7, 8, 9, 10, 10, 10], lives: 3, demons: 2 },
+    stones: { first: 4, again: 1, trib: [80, 100, 120, 140, 160, 180, 200, 220], clear: 120, reclear: 50 },
+    eventMax: 200,
+  };
+  const cats = { vasc: '腦血管', epi: '癲癇腦波', move: '動作障礙', dem: '失智認知', nm: '神經肌肉', imm: '免疫脫髓鞘', head: '頭痛眩暈', inf: '神經感染', loc: '定位解剖', crit: '腫瘤重症代謝', ped: '兒神遺傳', lab: '電生理檢查', sleep: '睡眠自律' };
+  const items = {
+    eye: { name: '天眼符', price: 60, text: '作答時刪去兩個錯誤選項' },
+    shift: { name: '縮地符', price: 40, text: '作答時換一題' },
+    heart: { name: '護心丹', price: 50, text: '下一次答錯不扣靈氣，天劫或秘境中也不扣護體' },
+    qi: { name: '聚靈丹', price: 80, text: '接下來 5 次答對，靈氣加倍' },
+  };
+  // 秘境：[代碼, 名稱, 科別（空陣列＝全科）, 開放境界, 年度（古戰場）]
+  const duns = [
+    ['blood', '血河谷', ['vasc'], 0], ['thunder', '雷音洞', ['epi'], 0], ['wood', '顫木林', ['move'], 0], ['maze', '百骸迷宮', ['loc'], 0],
+    ['inn', '黃粱客棧', ['sleep'], 0], ['puppet', '傀儡古陣', ['nm'], 1], ['lethe', '忘川渡', ['dem', 'head'], 1], ['cold', '裂鞘寒潭', ['imm', 'inf'], 1],
+    ['pulse', '觀脈臺', ['lab'], 1], ['fire', '焚爐劫地', ['crit'], 2], ['child', '幼靈谷', ['ped'], 2],
+    ['y114', '114 年古戰場', [], 2, 114], ['y113', '113 年古戰場', [], 2, 113], ['y112', '112 年古戰場', [], 2, 112], ['y111', '111 年古戰場', [], 1, 111], ['y110', '110 年古戰場', [], 1, 110],
+    ['void', '太虛幻境', [], 3],
+  ].map(([id, name, cs, lv, y]) => ({ id, name, cats: cs, level: lv, y }));
+  const DUN = { floors: 8, hp: 4, boss: 3 };
+
+  const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const add = (d, n) => { let a = new Date(d + 'T12:00:00'); a.setDate(a.getDate() + n); return day(a); };
+  const fresh = () => ({ version: 1, profile: { name: '無名劍客', root: '', look: '墨衣', pet: '無' }, records: {}, marks: {}, events: {}, level: 0, theme: 'light' });
+  const due = (r, t = day()) => !!r?.due && r.due <= t;
+  const total = r => (r?.right || 0) + (r?.wrong || 0);
+  const xp = s => Math.max(C.levels[s.level], Object.values(s.events).reduce((a, e) => a + e.delta, 0));
+  const bag = s => (s.bag ||= { eye: 0, shift: 0, heart: 0, qi: 0 });
+  const buffs = s => (s.buffs ||= { qi: 0, heart: 0 });
+  const retreatLevel = n => Math.min(C.ret.max, Math.floor(n / C.ret.every));
+  // 閉關中斷超過 keep 就從頭算
+  const retreatCount = (s, now = Date.now()) => s.retreat && now - s.retreat.at < C.ret.keep ? s.retreat.n : 0;
+
+  // opt：mul 額外倍率（秘境兇獸、大妖）、retreat 是否閉關中、fast 是否在 3 秒內作答、safe 答錯不扣靈氣（天劫）
+  // 回傳 shield：這次答錯有護心丹擋下
+  function answer(s, q, choice, now = new Date(), opt = {}) {
+    let r = s.records[q.id] || { right: 0, wrong: 0, first: null, streak: 0 };
+    let correct = choice === q.a, t = day(now), base = C.xp[q.d - 1] || 15, delta, firstRight = !r.right;
+    let mul = opt.mul || 1, rl = 0, shield = false;
+    if (opt.retreat) { rl = retreatLevel(retreatCount(s, +now)); mul *= 1 + rl * C.ret.add; }
+    if (correct) {
+      delta = !r.right ? base : r.lastCorrect && due(r, t) ? Math.floor(base / 2) : 1;
+      if (delta !== 1 && q.c === s.profile.root) delta = Math.round(delta * C.root);
+      if (delta !== 1 && buffs(s).qi > 0) { delta *= 2; s.buffs.qi--; }
+      if (delta !== 1 && mul !== 1) delta = Math.round(delta * mul);
+      delta = Math.min(delta, C.eventMax);
+      if (!r.right || due(r, t) || !r.lastCorrect) { r.streak = r.lastCorrect ? Math.min((r.streak || 0) + 1, 4) : 0; r.due = add(t, C.intervals[r.streak]); }
+      r.right++;
+      s.wallet = (s.wallet || 0) + (firstRight ? C.stones.first : C.stones.again);
+    } else {
+      delta = opt.safe ? 0 : -Math.min(C.wrong, Math.max(0, xp(s) - C.levels[s.level]));
+      if (buffs(s).heart > 0) { delta = 0; s.buffs.heart--; shield = true; }
+      r.wrong++; r.streak = 0; r.due = t;
+    }
+    if (opt.retreat) {
+      let n = retreatCount(s, +now);
+      if (correct || !opt.fast) n++;
+      s.retreat = { n, at: +now, best: Math.max(s.retreat?.best || 0, n) };
+    }
+    if (r.first === null) r.first = correct;
+    r.lastCorrect = correct; r.last = now.toISOString(); s.records[q.id] = r;
+    let id = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
+    s.events[id] = { qid: q.id, date: t, delta, correct };
+    return { correct, delta, rl, shield };
+  }
+
+  function filter(bank, s, f) {
+    return bank.filter(q => {
+      let r = s.records[q.id], m = s.marks[q.id] || {};
+      return (f.y || f.t ? q.k === 'board' : true) && f.sources.includes(q.k) && (!f.y || q.y === +f.y) && (!f.t || q.t === f.t) && (!f.cats.length || f.cats.includes(q.c)) && (!f.d || q.d === f.d)
+        && ({ new: !total(r), due: due(r) && !!r?.lastCorrect, wrong: r?.lastCorrect === false, star: m.star, doubt: m.doubt, all: true }[f.range]);
+    });
+  }
+
+  // 依境界的難度比例排序：沒做過的題在前，再來是答錯或到期的，最後是其他；
+  // 每一層裡逐題先按 mix 比例抽難度，再從該難度隨機取一題
+  function order(list, s, level = s.level, rand = Math.random) {
+    const w = C.mix[Math.min(level, 8)], out = [];
+    const tierOf = q => { const r = s.records[q.id]; return !total(r) ? 0 : r.lastCorrect === false || due(r) ? 1 : 2; };
+    for (let t = 0; t < 3; t++) {
+      const bins = [[], [], []];
+      for (const q of list) if (tierOf(q) === t) bins[Math.min(Math.max((q.d || 2) - 1, 0), 2)].push(q);
+      let left = bins.reduce((n, x) => n + x.length, 0);
+      while (left--) {
+        const ws = bins.map((x, i) => x.length ? Math.max(w[i], 1) : 0), sum = ws[0] + ws[1] + ws[2];
+        let x = rand() * sum, i = 0;
+        while (x >= ws[i] && i < 2) x -= ws[i++];
+        if (!bins[i].length) i = ws.findIndex(v => v > 0);
+        const bin = bins[i], j = Math.floor(rand() * bin.length);
+        out.push(bin[j]); bin[j] = bin[bin.length - 1]; bin.pop();
+      }
+    }
+    return out;
+  }
+
+  // 天劫題目：先放最多 2 題心魔（最近答錯），其餘不分科、難度比照要突破的境界
+  function tribulation(bank, s, rand = Math.random) {
+    const pool = bank.filter(q => q.k === 'board' || q.k === 'past');
+    const demons = order(pool.filter(q => s.records[q.id]?.lastCorrect === false), s, s.level + 1, rand).slice(0, C.trib.demons);
+    const ids = new Set(demons.map(q => q.id));
+    return [...demons, ...order(pool.filter(q => !ids.has(q.id)), s, s.level + 1, rand).slice(0, 40)];
+  }
+
+  function dunPool(bank, d) {
+    return bank.filter(q => d.y ? q.y === d.y : (!d.cats.length || d.cats.includes(q.c)) && (q.k === 'board' || q.k === 'past'));
+  }
+  function rollDoors(floor, rand = Math.random) {
+    if (floor >= DUN.floors - 1) return ['boss'];
+    const pick = a => a[Math.floor(rand() * a.length)];
+    const d = ['beast', pick(['fierce', 'chest', 'fierce'])];
+    if (floor > 0 && rand() < 0.6) d.push(pick(['spring', 'odd', 'odd']));
+    return d.map(x => [rand(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  }
+
+  function merge(a, b) {
+    let s = { ...a, records: { ...a.records }, marks: { ...a.marks }, events: { ...a.events, ...b.events }, level: Math.max(a.level, b.level) };
+    for (let [id, r] of Object.entries(b.records)) { let old = s.records[id]; if (total(r) > total(old) || total(r) === total(old) && (r.last || '') > (old?.last || '')) s.records[id] = r; }
+    for (let [id, m] of Object.entries(b.marks)) s.marks[id] = { ...s.marks[id], ...m };
+    if (b.clears) { s.clears = { ...a.clears }; for (const [k, n] of Object.entries(b.clears)) s.clears[k] = Math.max(s.clears[k] || 0, n); }
+    if (b.retreat) s.retreat = { ...(a.retreat || { n: 0, at: 0 }), best: Math.max(a.retreat?.best || 0, b.retreat.best || 0) };
+    return s;
+  }
+
+  // 以下是有副作用的道具、秘境操作；同一個 op 重播時結果相同
+  const apply = {
+    buy(s, { item }) { const it = items[item]; if (!it || (s.wallet || 0) < it.price) return false; s.wallet -= it.price; bag(s)[item]++; return true; },
+    use(s, { item }) { if (!items[item] || !(bag(s)[item] > 0)) return false; s.bag[item]--; if (item === 'qi') buffs(s).qi += 5; if (item === 'heart') buffs(s).heart += 1; return true; },
+    loot(s, { item, stones = 0 }) { if (item && items[item]) bag(s)[item]++; if (Number.isFinite(stones) && stones > 0 && stones <= 500) s.wallet = (s.wallet || 0) + stones; return true; },
+    clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
+  };
+
+  return { C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+})();
+if (typeof module !== 'undefined') module.exports = Core;

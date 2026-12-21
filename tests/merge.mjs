@@ -1,0 +1,80 @@
+// 合併版新增規則：閉關倍率、難度分配、護心丹、天劫不扣靈氣、道具、舊存檔相容、重播一致
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const read=p=>fs.readFileSync(p,'utf8');
+const Core=vm.runInNewContext(read('public/core.js')+';Core',{crypto});
+const bank=[...JSON.parse(read('bank/board.json')),...JSON.parse(read('bank/extra.json'))];
+const by=d=>bank.filter(q=>q.d===d&&q.c!=='x');
+const t0=new Date(2026,11,1,12);
+const at=m=>new Date(+t0+m*60e3);
+
+// 舊存檔（沒有任何新欄位）照常運作
+const old=Core.fresh();
+assert.equal(Core.answer(old,by(2)[0],by(2)[0].a,t0).delta,15);
+assert.equal(old.wallet,Core.C.stones.first);
+
+// 閉關：每 5 題 +10%，最多 +50%；超過 15 分鐘中斷；3 秒內答錯不計
+{
+ const s=Core.fresh(), qs=by(2);
+ for(let i=0;i<10;i++)Core.answer(s,qs[i],qs[i].a,at(i),{retreat:true});
+ assert.equal(s.retreat.n,10);
+ assert.equal(Core.answer(s,qs[10],qs[10].a,at(10),{retreat:true}).delta,Math.round(15*1.2));
+ Core.answer(s,qs[11],-1,at(11),{retreat:true,fast:true});
+ assert.equal(s.retreat.n,11);
+ Core.answer(s,qs[12],-1,at(12),{retreat:true});
+ assert.equal(s.retreat.n,12);
+ Core.answer(s,qs[13],qs[13].a,at(40),{retreat:true});
+ assert.equal(s.retreat.n,1);
+ assert.equal(s.retreat.best,12);
+ for(let i=0;i<60;i++)Core.answer(s,qs[20+i],qs[20+i].a,at(41+i),{retreat:true});
+ assert.equal(Core.retreatLevel(s.retreat.n),Core.C.ret.max);
+}
+// 天劫 safe：答錯不扣靈氣；護心丹擋一次並回報 shield
+{
+ const s=Core.fresh(), q=by(1)[0];
+ for(const x of by(3).slice(0,8))Core.answer(s,x,x.a,t0);
+ assert.equal(Core.answer(s,q,-1,t0,{safe:true}).delta,0);
+ assert.ok(Core.apply.loot(s,{item:'heart'})&&Core.apply.use(s,{item:'heart'}));
+ const r=Core.answer(s,by(1)[1],-1,t0);
+ assert.equal(r.delta,0); assert.equal(r.shield,true);
+ assert.equal(Core.answer(s,by(1)[2],-1,t0).delta,-5);
+}
+// 聚靈丹：5 次答對加倍；靈石不足不能買
+{
+ const s=Core.fresh();
+ assert.equal(Core.apply.buy(s,{item:'qi'}),false);
+ s.wallet=80; assert.ok(Core.apply.buy(s,{item:'qi'})); assert.equal(s.wallet,0);
+ Core.apply.use(s,{item:'qi'});
+ const qs=by(1);
+ for(let i=0;i<5;i++)assert.equal(Core.answer(s,qs[i],qs[i].a,t0).delta,20);
+ assert.equal(Core.answer(s,qs[5],qs[5].a,t0).delta,10);
+}
+// 依境界分配難度：煉體以易題為主，渡劫以上中難題為主
+{
+ const s=Core.fresh(); let seed=7; const rand=()=>(seed=seed*16807%2147483647)/2147483647;
+ const share=lv=>{const c=[0,0,0];Core.order(bank,s,lv,rand).slice(0,400).forEach(q=>c[q.d-1]++);return c.map(n=>n/400)};
+ const low=share(0), high=share(6);
+ assert.ok(low[0]>0.7 && low[2]<0.05, 'lv0 '+low);
+ assert.ok(high[2]>0.35 && high[0]<0.15, 'lv6 '+high);
+ assert.equal(new Set(Core.order(bank,s,3,rand).map(q=>q.id)).size,bank.length);
+}
+// 秘境：題池與門
+{
+ for(const d of Core.duns)assert.ok(Core.dunPool(bank,d).length>=40,d.id);
+ assert.equal(JSON.stringify(Core.rollDoors(7)),'["boss"]');
+ assert.ok(Core.rollDoors(0).includes('beast'));
+}
+// 重播一致：同一串操作從同一個起點重播兩次，結果相同
+{
+ const ops=[['loot',{stones:200}],['buy',{item:'heart'}],['use',{item:'heart'}],['clear',{id:'blood'}],['clear',{id:'nope'}]];
+ const run=()=>{const s=Core.fresh();for(const [t,o] of ops)Core.apply[t](s,o);let i=0;for(const q of by(2).slice(0,12))Core.answer(s,q,i++%3?q.a:-1,at(i),{retreat:true,mul:1.5});return s};
+ const a=run(),b=run();
+ const strip=s=>JSON.stringify({...s,events:Object.values(s.events)});
+ assert.equal(strip(a),strip(b));
+ assert.equal(JSON.stringify(a.clears),'{"blood":1}');
+ assert.ok(Object.values(a.events).every(e=>e.delta>=-Core.C.wrong&&e.delta<=Core.C.eventMax));
+ const m=Core.merge(Core.fresh(),a);
+ assert.equal(Core.xp(m),Core.xp(a)); assert.equal(JSON.stringify(m.clears),'{"blood":1}');
+}
+console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay');

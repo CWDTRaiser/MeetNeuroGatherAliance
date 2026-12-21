@@ -190,3 +190,30 @@ button.primary,.panel button.primary:hover:not(:disabled){background:#a22e20;col
  .overview{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ── 合併版新增（暫用水墨風占位，正式美術待 GPT 交稿）── */
+.dashboard h2.ways-h{margin-top:34px}
+.ways{grid-template-columns:repeat(3,1fr);margin-top:0}
+.way{min-height:120px}
+.way .sub{font:normal 1.05rem/1.6 Georgia,var(--serif);margin:4px 0 8px;color:var(--muted)}
+.mode{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 16px;margin-bottom:14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:5px;background:color-mix(in srgb,var(--paper) 80%,transparent)}
+.mode b{font:700 1.1rem var(--serif);letter-spacing:.08em}
+.mode.ret{border-left-color:#5d7a6a}
+.mode.dun{border-left-color:#947045}
+.hearts{color:var(--accent);letter-spacing:.15em;margin-left:auto}
+.hearts i{font-style:normal;color:var(--line)}
+.notice{color:var(--accent)}
+.tools-row{justify-content:flex-start;flex-wrap:wrap;gap:8px}
+.goods,.duns,.doors{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.good{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line);border-radius:6px}
+.good b{font:700 1.1rem var(--serif);letter-spacing:.08em}
+.good .row{margin:6px 0 0;justify-content:flex-start;gap:8px}
+.dunCard,.door{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px;min-height:96px}
+.dunCard b,.door b{font:700 1.15rem var(--serif);letter-spacing:.1em}
+.dunCard.locked{opacity:.55}
+.door{min-height:120px;border-width:1px;border-style:solid}
+.door.fierce,.door.boss{border-color:var(--accent)}
+.door.chest,.door.spring{border-color:#947045}
+@media(max-width:620px){.dashboard h2.ways-h{margin-top:34px}
+.ways{grid-template-columns:1fr 1fr 1fr;gap:8px}.way{padding:12px;min-height:104px}.way b{font-size:1.05rem}.way span{font-size:.8rem}.way .sub{font-size:.9rem}.doors{grid-template-columns:1fr}}
+@media(max-width:620px){.duns{grid-template-columns:1fr 1fr;gap:8px}.dunCard{padding:12px;min-height:0}.dunCard span{font-size:.85rem}}
