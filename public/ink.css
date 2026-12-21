@@ -37,7 +37,7 @@ main{padding:32px 20px 125px;max-width:900px}
 .identity b{overflow-wrap:anywhere}
 .seal{font-size:.88rem;padding:2px 8px;border-radius:2px;letter-spacing:.08em;flex:none}
 .realm{font-size:clamp(4rem,5.35vw,5.6rem);letter-spacing:.09em;margin:8px 0 6px;line-height:1.35;color:var(--ink)}
-.realm span{font-size:.8em}
+.realm span{font-size:1em}
 .root{gap:8px;color:var(--muted);letter-spacing:.07em;font-size:1rem}
 .root svg{width:18px;color:var(--accent)}
 .xp{margin:25px 0 23px}
@@ -217,3 +217,5 @@ button.primary,.panel button.primary:hover:not(:disabled){background:#a22e20;col
 @media(max-width:620px){.dashboard h2.ways-h{margin-top:34px}
 .ways{grid-template-columns:1fr 1fr 1fr;gap:8px}.way{padding:12px;min-height:104px}.way b{font-size:1.05rem}.way span{font-size:.8rem}.way .sub{font-size:.9rem}.doors{grid-template-columns:1fr}}
 @media(max-width:620px){.duns{grid-template-columns:1fr 1fr;gap:8px}.dunCard{padding:12px;min-height:0}.dunCard span{font-size:.85rem}}
+/* 玩家自己取的名字可能用到任何字，不用子集字型，免得同一個名字混兩種字體 */
+.identity b{font-family:"Noto Serif CJK TC","Noto Serif TC","Songti TC","PMingLiU",serif}
