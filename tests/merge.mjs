@@ -77,4 +77,14 @@ assert.equal(old.wallet,Core.C.stones.first);
  const m=Core.merge(Core.fresh(),a);
  assert.equal(Core.xp(m),Core.xp(a)); assert.equal(JSON.stringify(m.clears),'{"blood":1}');
 }
-console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay');
+// 洞府造型：靈石購買、不可重複、格式檢查
+{
+ const s=Core.fresh(); s.wallet=100;
+ assert.equal(Core.apply.unlock(s,{key:'gear:whisk',price:80}),true);
+ assert.equal(s.wallet,20);
+ assert.equal(Core.apply.unlock(s,{key:'gear:whisk',price:0}),false);
+ assert.equal(Core.apply.unlock(s,{key:'pet:fox',price:160}),false);
+ assert.equal(Core.apply.unlock(s,{key:'bad key',price:0}),false);
+ assert.equal(JSON.stringify(Core.merge(Core.fresh(),s).owned),'{"gear:whisk":1}');
+}
+console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe');

@@ -17,9 +17,45 @@ function go(p) {
 function options(items, current, action) {
   return `<div class="chips">${items.map(([v, l]) => btn(E(l), `${action}:${v}`, Array.isArray(current) ? current.includes(v) ? "active" : "" : current === v ? "active" : "")).join("")}</div>`;
 }
-function avatar() {
+function sketch() {
   let n = s.level;
   return `<svg viewBox="0 0 180 220" aria-label="${E(s.profile.look)}劍客"><circle cx="90" cy="78" r="61" fill="none" stroke="currentColor" opacity=".12" stroke-width="${n + 1}"/><path d="M5 200L48 154 78 180 120 125 175 200Z" fill="currentColor" opacity=".09"/><path d="M25 211L151 42" stroke="${n > 2 ? "#a23e32" : "currentColor"}" stroke-width="4"/><path d="M137 55l23-25-7 32z" fill="currentColor"/><path d="M63 93Q90 72 116 93L142 184 111 176 115 208H66L70 175 38 185Z" fill="${s.profile.look === "朱衣" ? "#a23e32" : s.profile.look === "白衣" ? "#a3a69e" : "#414944"}" stroke="currentColor" stroke-width="2"/><path d="M69 95L92 132 111 95M75 136L108 136" fill="none" stroke="#e7dcc4" stroke-width="4"/><circle cx="90" cy="69" r="21" fill="#d7b99a" stroke="#343630"/><path d="M66 67Q59 36 90 38Q121 36 114 67L101 55 79 61Z" fill="#343630"/><path d="M82 37L78 22 102 22 98 39Z" fill="currentColor"/>${Array.from({ length: n }, (_, i) => `<circle cx="${90 + 70 * Math.cos(i * 2 * Math.PI / Math.max(n, 1))}" cy="${95 + 70 * Math.sin(i * 2 * Math.PI / Math.max(n, 1))}" r="3" fill="#a23e32"/>`).join("")}${s.profile.pet === "墨鶴" ? '<path d="M130 158q25-30 40 0l-20-5-15 15z" fill="currentColor"/>' : ""}</svg>`;
+}
+// 洞府立繪：依 public/avatar/manifest.json 疊圖；清單沒載到時退回原本的線稿
+let WARDROBE = null;
+const LAYERS = [["robe", "衣袍"], ["hair", "髮型"], ["gear", "法寶"], ["pet", "靈寵"]];
+const LEGACY = { "墨衣": "ink", "白衣": "white", "朱衣": "red", "墨鶴": "crane", "無": "" };
+function piece(kind, id) {
+  return WARDROBE?.[kind]?.find((x) => x.id === id);
+}
+function canWear(kind, x) {
+  return !!x && (x.price ? !!s.owned?.[kind + ":" + x.id] : s.level >= x.level);
+}
+function outfit() {
+  const p = s.profile, first = (kind) => WARDROBE?.[kind]?.[0]?.id || "";
+  const want = { robe: LEGACY[p.look] ?? p.look, hair: p.hair, gear: p.gear, pet: LEGACY[p.pet] ?? p.pet };
+  const o = {};
+  for (const [kind] of LAYERS) {
+    const x = piece(kind, want[kind]);
+    o[kind] = canWear(kind, x) ? x.id : kind === "pet" ? "" : first(kind);
+  }
+  return o;
+}
+function avatar() {
+  if (!WARDROBE) return sketch();
+  const o = outfit(), src = (k, id) => `/avatar/${k}_${id}.png`;
+  const layers = [o.pet && src("pet", o.pet), "/avatar/body.png", src("robe", o.robe), src("hair", o.hair), o.gear && src("gear", o.gear)].filter(Boolean);
+  const label = [piece("robe", o.robe)?.name, piece("pet", o.pet)?.name].filter(Boolean).join("、");
+  return `<div class="figure" role="img" aria-label="${E(label)}">${layers.map((u) => `<img src="${u}" alt="" loading="lazy" decoding="async">`).join("")}</div>`;
+}
+function wardrobe() {
+  if (!WARDROBE) return `<div class="label">衣裝</div>${options([["墨衣", "墨衣"], ...s.level >= 1 ? [["白衣", "白衣"]] : [], ...s.level >= 3 ? [["朱衣", "朱衣"]] : []], s.profile.look, "look")}<div class="label">靈獸</div>${options([["無", "無"], ...s.level >= 2 ? [["墨鶴", "墨鶴"]] : []], s.profile.pet, "pet")}`;
+  const o = outfit();
+  return LAYERS.map(([kind, title]) => `<div class="label">${title}</div><div class="chips wardrobe">${kind === "pet" ? btn("無", "wear:pet:", o.pet ? "" : "active") : ""}${WARDROBE[kind].map((x) => {
+    if (canWear(kind, x)) return btn(E(x.name), `wear:${kind}:${x.id}`, o[kind] === x.id ? "active" : "");
+    if (x.price) return btn(`${E(x.name)} · ${x.price} 靈石`, `unlock:${kind}:${x.id}`, "locked");
+    return `<button class="locked" disabled>${E(x.name)} · ${C.names[x.level]}</button>`;
+  }).join("")}</div>`).join("");
 }
 function home() {
   const x = Core.xp(s), n = s.level, next = C.levels[n + 1], done = Object.keys(s.records).length, today = Object.values(s.events).filter((e) => e.date === Core.day()).length, wrong = Object.values(s.records).filter((r) => r.lastCorrect === false).length, due = Object.values(s.records).filter((r) => r.lastCorrect && Core.due(r)).length, canResume = resumable(), percent = done / bank.length * 100;
@@ -73,7 +109,7 @@ function stats() {
   }).join("")}`);
 }
 function settings() {
-  return panel(`<h2>洞府 · 角色</h2><div class="avatar">${avatar()}</div><label>道號<input id="name" type="text" maxlength="32" value="${E(s.profile.name)}"></label><label>本命靈根 <select id="root"><option value="">未選擇</option>${Object.entries(cats).map(([k, l]) => `<option value="${k}" ${s.profile.root === k ? "selected" : ""}>${l}</option>`).join("")}</select></label><div class="label">衣裝</div>${options([["墨衣", "墨衣"], ...s.level >= 1 ? [["白衣", "白衣"]] : [], ...s.level >= 3 ? [["朱衣", "朱衣"]] : []], s.profile.look, "look")}<div class="label">靈獸</div>${options([["無", "無"], ...s.level >= 2 ? [["墨鶴", "墨鶴"]] : []], s.profile.pet, "pet")}<p class="muted">白衣：煉氣；墨鶴：築基；朱衣：金丹。</p>${btn("儲存角色", "profile", "primary full")}`) + shop() + panel(`<h3>存檔管理</h3><p>已登入 ${E(account)}。使用同一個 ChatGPT 帳號即可跨裝置續玩。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`);
+  return panel(`<h2>洞府 · 角色</h2><div class="avatar">${avatar()}</div><label>道號<input id="name" type="text" maxlength="32" value="${E(s.profile.name)}"></label><label>本命靈根 <select id="root"><option value="">未選擇</option>${Object.entries(cats).map(([k, l]) => `<option value="${k}" ${s.profile.root === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>${wardrobe()}<p class="muted">${WARDROBE ? "造型隨境界解鎖，部分可在此以靈石購得。" : "白衣：煉氣；墨鶴：築基；朱衣：金丹。"}</p>${btn("儲存角色", "profile", "primary full")}`) + shop() + panel(`<h3>存檔管理</h3><p>已登入 ${E(account)}。使用同一個 ChatGPT 帳號即可跨裝置續玩。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`);
 }
 
 // ── 合併版新增：閉關、天劫、秘境、坊市 ──
@@ -309,6 +345,7 @@ function validate(b) {
     if (b[k] === undefined) continue;
     if (!b[k] || typeof b[k] !== "object" || Object.entries(b[k]).some(([id, n]) => !(id in field) || !count(n))) throw Error("道具或秘境紀錄不合法");
   }
+  if (b.owned !== undefined && (!b.owned || typeof b.owned !== "object" || Object.entries(b.owned).some(([k, n]) => !/^(robe|hair|gear|pet|aura):[a-z0-9_-]{1,24}$/.test(k) || n !== 1))) throw Error("造型紀錄不合法");
   if (b.retreat !== undefined && (!b.retreat || !count(b.retreat.n) || !count(b.retreat.at) || !count(b.retreat.best || 0))) throw Error("閉關紀錄不合法");
 }
 function toggle(a, v) {
@@ -327,7 +364,8 @@ document.addEventListener("click", (e) => {
     go(b.dataset.page);
     return;
   }
-  let [a, v] = String(b.dataset.action || "").split(":");
+  const raw = String(b.dataset.action || ""), cut = raw.indexOf(":");
+  let a = cut < 0 ? raw : raw.slice(0, cut), v = cut < 0 ? undefined : raw.slice(cut + 1);
   if (a === "go") go(v);
   else if (a === "cat") {
     f.cats = toggle(f.cats, v);
@@ -407,6 +445,26 @@ document.addEventListener("click", (e) => {
     } else toast("靈石不足");
   } else if (a === "use") {
     useItem(v);
+  } else if (a === "wear") {
+    const [kind, id] = v.split(":");
+    profileFields();
+    if (kind === "robe") s.profile.look = id;
+    else if (kind === "pet") s.profile.pet = id || "無";
+    else s.profile[kind] = id;
+    save("profile");
+    render();
+  } else if (a === "unlock") {
+    const [kind, id] = v.split(":"), x = piece(kind, id);
+    if (x && Core.apply.unlock(s, { key: kind + ":" + id, price: x.price })) {
+      save("unlock", { key: kind + ":" + id, price: x.price });
+      profileFields();
+      if (kind === "robe") s.profile.look = id;
+      else if (kind === "pet") s.profile.pet = id;
+      else s.profile[kind] = id;
+      save("profile");
+      render();
+      toast("得到" + x.name);
+    } else toast("靈石不足");
   } else if (a === "look" || a === "pet") {
     profileFields();
     s.profile[a] = v;
@@ -633,6 +691,14 @@ async function init() {
       if (queue.length) {
         localStorage.setItem(key, JSON.stringify(queue));
         for (const k of others) localStorage.removeItem(k);
+      }
+    } catch {
+    }
+    try {
+      const w = await fetch("/avatar/manifest.json");
+      if (w.ok) {
+        const m = await w.json();
+        if (LAYERS.every(([k]) => Array.isArray(m[k])) && m.robe.length && m.hair.length) WARDROBE = m;
       }
     } catch {
     }

@@ -132,6 +132,7 @@ const Core = (() => {
     for (let [id, r] of Object.entries(b.records)) { let old = s.records[id]; if (total(r) > total(old) || total(r) === total(old) && (r.last || '') > (old?.last || '')) s.records[id] = r; }
     for (let [id, m] of Object.entries(b.marks)) s.marks[id] = { ...s.marks[id], ...m };
     if (b.clears) { s.clears = { ...a.clears }; for (const [k, n] of Object.entries(b.clears)) s.clears[k] = Math.max(s.clears[k] || 0, n); }
+    if (b.owned) s.owned = { ...a.owned, ...b.owned };
     if (b.retreat) s.retreat = { ...(a.retreat || { n: 0, at: 0 }), best: Math.max(a.retreat?.best || 0, b.retreat.best || 0) };
     return s;
   }
@@ -141,6 +142,12 @@ const Core = (() => {
     buy(s, { item }) { const it = items[item]; if (!it || (s.wallet || 0) < it.price) return false; s.wallet -= it.price; bag(s)[item]++; return true; },
     use(s, { item }) { if (!items[item] || !(bag(s)[item] > 0)) return false; s.bag[item]--; if (item === 'qi') buffs(s).qi += 5; if (item === 'heart') buffs(s).heart += 1; return true; },
     loot(s, { item, stones = 0 }) { if (item && items[item]) bag(s)[item]++; if (Number.isFinite(stones) && stones > 0 && stones <= 500) s.wallet = (s.wallet || 0) + stones; return true; },
+    // 洞府造型：key 形如 gear:whisk；價格隨操作帶著，重播時結果相同
+    unlock(s, { key, price }) {
+      if (!/^(robe|hair|gear|pet|aura):[a-z0-9_-]{1,24}$/.test(key || '') || !Number.isSafeInteger(price) || price < 0 || price > 5000) return false;
+      if (s.owned?.[key] || (s.wallet || 0) < price) return false;
+      s.wallet = (s.wallet || 0) - price; (s.owned ||= {})[key] = 1; return true;
+    },
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
