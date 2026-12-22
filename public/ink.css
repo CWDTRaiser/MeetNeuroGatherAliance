@@ -219,3 +219,81 @@ button.primary,.panel button.primary:hover:not(:disabled){background:#a22e20;col
 @media(max-width:620px){.duns{grid-template-columns:1fr 1fr;gap:8px}.dunCard{padding:12px;min-height:0}.dunCard span{font-size:.85rem}}
 /* 玩家自己取的名字可能用到任何字，不用子集字型，免得同一個名字混兩種字體 */
 .identity b{font-family:"Noto Serif CJK TC","Noto Serif TC","Songti TC","PMingLiU",serif}
+/* 神峰問道 · 丹青圖卷 */
+.way.ret{--painting:url('/ink/ret.png')}
+.way.dun{--painting:url('/ink/dun.png')}
+.way.save{--painting:url('/ink/save.png')}
+.ways .way{padding:14px;gap:8px;min-width:0;justify-content:space-between}
+.way:before,.good:before,.ways-h time:before,.panel:has(.goods) h3:before,.hearts:before{content:"";background:var(--painting) center/contain no-repeat;mix-blend-mode:multiply;display:inline-block;flex:none}
+.way:before{width:36%;aspect-ratio:1;order:1}
+.way span{border:0;font-weight:500;font-size:.88rem}
+.ways-h time svg,nav [data-page=dun] svg{display:none}
+nav [data-page=dun]:before{content:"";width:1.36em;height:1.36em;background:currentColor;mask:url('/ink/portal.svg') center/contain no-repeat}
+.ways-h time:before,.panel:has(.goods) h3:before{--painting:url('/ink/stone.png');width:1.65em;height:1.65em;vertical-align:middle;margin-right:5px}
+.good:nth-child(1){--painting:url('/ink/eye.png')}
+.good:nth-child(2){--painting:url('/ink/shift.png')}
+.good:nth-child(3){--painting:url('/ink/heart.png')}
+.good:nth-child(4){--painting:url('/ink/qi.png')}
+.good:before{width:86px;height:86px;align-self:center;margin-bottom:5px}
+.good .row{margin-top:auto;padding-top:10px}
+.good{background:linear-gradient(145deg,var(--paper),transparent)}
+.dunCard,.door{min-width:0;overflow:hidden;--pad:14px;padding:0 var(--pad) var(--pad);background:var(--paper)}
+.dunCard:before,.door:before,[data-page=end] .panel:before{content:"";display:block;align-self:stretch;aspect-ratio:16/9;background:var(--painting) center/cover no-repeat;margin:0 calc(-1 * var(--pad)) 7px}
+.dunCard.locked{opacity:1;color:var(--muted)}
+.dunCard.locked:before{filter:grayscale(.9);opacity:.53}
+.dunCard .muted{margin-top:auto;font-size:.83rem}
+.door:before{aspect-ratio:8/5}
+[data-page=end] .panel{max-width:740px;margin:auto;text-align:center}
+[data-page=end] .panel:before{--painting:url('/ink/end.webp');border-radius:4px;margin:0 auto 20px;width:100%}
+.mode{isolation:isolate;position:relative;overflow:hidden;background:var(--paper)}
+.mode:before{content:"";position:absolute;inset:0;background:var(--painting) right center/cover no-repeat;opacity:.19;z-index:-1;mask-image:linear-gradient(90deg,#0003,#000 72%,#0004)}
+.mode.ret{--painting:url('/ink/ret-band.webp')}
+.mode.trib{--painting:url('/ink/trib-band.webp')}
+.mode.dun{--painting:url('/ink/dun-band.webp')}
+.hearts{white-space:nowrap;display:flex;align-items:center}
+.hearts:before{--painting:url('/ink/seal.png');width:26px;height:26px;margin-right:5px}
+.hearts i{color:var(--muted)}
+[data-theme=dark] :is(.way,.good,.ways-h time,.panel:has(.goods) h3,.hearts):before{mix-blend-mode:normal;filter:drop-shadow(0 0 5px #ffedce36)}
+[data-theme=dark] :is(.dunCard:not(.locked),.door,[data-page=end] .panel):before{filter:brightness(.78) saturate(.92)}
+@media(max-width:900px){
+.ways .way{flex-direction:column;text-align:center;padding:10px 5px;gap:3px;justify-content:flex-start}
+.way:before{order:0;width:min(86%,110px)}
+.way .sub{margin:2px 0}
+.way span{font-size:.8rem;letter-spacing:0;display:block;text-wrap:balance}
+}
+@media(max-width:620px){
+.dunCard{--pad:10px}
+.dunCard b{font-size:1.03rem;letter-spacing:.03em}
+.mode{gap:4px 8px;padding:10px}
+.doors{grid-template-columns:1fr}
+.door{display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto auto;padding:0;gap:0 12px;min-height:102px;align-items:center}
+.door:before{margin:0;grid-row:1/3;aspect-ratio:auto;height:100%}
+.door b{align-self:end;padding:10px 6px 0 0}
+.door span{align-self:start;font-size:.88rem;padding:2px 8px 10px 0}
+.good{display:grid;grid-template-columns:80px 1fr;gap:4px 10px}
+.good:before{grid-row:1/4;width:78px;height:78px}
+.good .row{grid-column:1/-1;flex-wrap:wrap;justify-content:flex-end;padding-top:4px}
+}
+.dunCard[data-action='enter:blood']{--painting:url('/ink/blood.webp')}
+.dunCard[data-action='enter:thunder']{--painting:url('/ink/thunder.webp')}
+.dunCard[data-action='enter:wood']{--painting:url('/ink/wood.webp')}
+.dunCard[data-action='enter:maze']{--painting:url('/ink/maze.webp')}
+.dunCard[data-action='enter:inn']{--painting:url('/ink/inn.webp')}
+.dunCard[data-action='enter:puppet']{--painting:url('/ink/puppet.webp')}
+.dunCard[data-action='enter:lethe']{--painting:url('/ink/lethe.webp')}
+.dunCard[data-action='enter:cold']{--painting:url('/ink/cold.webp')}
+.dunCard[data-action='enter:pulse']{--painting:url('/ink/pulse.webp')}
+.dunCard[data-action='enter:fire']{--painting:url('/ink/fire.webp')}
+.dunCard[data-action='enter:child']{--painting:url('/ink/child.webp')}
+.dunCard[data-action='enter:y114']{--painting:url('/ink/y114.webp')}
+.dunCard[data-action='enter:y113']{--painting:url('/ink/y113.webp')}
+.dunCard[data-action='enter:y112']{--painting:url('/ink/y112.webp')}
+.dunCard[data-action='enter:y111']{--painting:url('/ink/y111.webp')}
+.dunCard[data-action='enter:y110']{--painting:url('/ink/y110.webp')}
+.dunCard[data-action='enter:void']{--painting:url('/ink/void.webp')}
+.door.beast{--painting:url('/ink/beast.webp')}
+.door.fierce{--painting:url('/ink/fierce.webp')}
+.door.chest{--painting:url('/ink/chest.webp')}
+.door.spring{--painting:url('/ink/spring.webp')}
+.door.odd{--painting:url('/ink/odd.webp')}
+.door.boss{--painting:url('/ink/boss.webp')}

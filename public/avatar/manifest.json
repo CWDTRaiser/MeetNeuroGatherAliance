@@ -1,0 +1,107 @@
+{
+  "robe": [
+    {
+      "id": "ink",
+      "name": "墨衣",
+      "level": 0,
+      "price": 0
+    },
+    {
+      "id": "white",
+      "name": "白衣",
+      "level": 1,
+      "price": 0
+    },
+    {
+      "id": "cyan",
+      "name": "青衫",
+      "level": 2,
+      "price": 0
+    },
+    {
+      "id": "red",
+      "name": "朱衣",
+      "level": 3,
+      "price": 0
+    },
+    {
+      "id": "purple",
+      "name": "紫綬道袍",
+      "level": 4,
+      "price": 0
+    },
+    {
+      "id": "gold",
+      "name": "金縷仙衣",
+      "level": 5,
+      "price": 0
+    }
+  ],
+  "hair": [
+    {
+      "id": "bun",
+      "name": "束髮",
+      "level": 0,
+      "price": 0
+    },
+    {
+      "id": "loose",
+      "name": "披髮",
+      "level": 2,
+      "price": 0
+    },
+    {
+      "id": "crown",
+      "name": "玉冠",
+      "level": 3,
+      "price": 0
+    }
+  ],
+  "gear": [
+    {
+      "id": "sword",
+      "name": "長劍",
+      "level": 0,
+      "price": 0
+    },
+    {
+      "id": "whisk",
+      "name": "拂塵",
+      "level": 0,
+      "price": 80
+    },
+    {
+      "id": "gourd",
+      "name": "葫蘆",
+      "level": 0,
+      "price": 100
+    }
+  ],
+  "pet": [
+    {
+      "id": "crane",
+      "name": "墨鶴",
+      "level": 2,
+      "price": 0
+    },
+    {
+      "id": "deer",
+      "name": "白鹿",
+      "level": 3,
+      "price": 0
+    },
+    {
+      "id": "fox",
+      "name": "靈狐",
+      "level": 0,
+      "price": 160
+    },
+    {
+      "id": "luan",
+      "name": "青鸞",
+      "level": 5,
+      "price": 0
+    }
+  ],
+  "aura": []
+}
