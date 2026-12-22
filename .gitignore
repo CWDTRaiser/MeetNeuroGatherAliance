@@ -43,3 +43,8 @@ yarn-error.log*
 
 # OS metadata
 .DS_Store
+
+# 題庫與附圖不進 git
+/bank/
+/public/plates/
+.dev.vars
