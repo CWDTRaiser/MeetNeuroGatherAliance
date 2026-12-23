@@ -41,17 +41,27 @@ function outfit() {
   }
   return o;
 }
+// 立繪套組：manifest.sets 列出各性別、畫風的資料夾；沒有 sets 時只有目前的古典男版
+function avatarSets() {
+  return WARDROBE?.sets?.length ? WARDROBE.sets : [{ id: "classic-m", name: "古典・男", gender: "m", style: "classic", dir: "avatar" }];
+}
+function avatarSet() {
+  const sets = avatarSets(), g = s.profile.gender, st = s.profile.style;
+  return sets.find((x) => x.gender === g && x.style === st) || sets.find((x) => x.style === st) || sets.find((x) => x.gender === g) || sets.find((x) => x.style === "cute") || sets[0];
+}
 function avatar() {
   if (!WARDROBE) return sketch();
-  const o = outfit(), src = (k, id) => `/avatar/${k}_${id}.png`;
-  const layers = [o.pet && src("pet", o.pet), "/avatar/body.png", src("robe", o.robe), src("hair", o.hair), o.gear && src("gear", o.gear)].filter(Boolean);
+  const o = outfit(), dir = avatarSet().dir.replace(/[^a-z0-9/_-]/gi, ""), src = (k, id) => `/${dir}/${k}_${id}.png`;
+  const layers = [o.pet && src("pet", o.pet), `/${dir}/body.png`, src("robe", o.robe), src("hair", o.hair), o.gear && src("gear", o.gear)].filter(Boolean);
   const label = [piece("robe", o.robe)?.name, piece("pet", o.pet)?.name].filter(Boolean).join("、");
   return `<div class="figure" role="img" aria-label="${E(label)}">${layers.map((u) => `<img src="${u}" alt="" loading="lazy" decoding="async">`).join("")}</div>`;
 }
 function wardrobe() {
   if (!WARDROBE) return `<div class="label">衣裝</div>${options([["墨衣", "墨衣"], ...s.level >= 1 ? [["白衣", "白衣"]] : [], ...s.level >= 3 ? [["朱衣", "朱衣"]] : []], s.profile.look, "look")}<div class="label">靈獸</div>${options([["無", "無"], ...s.level >= 2 ? [["墨鶴", "墨鶴"]] : []], s.profile.pet, "pet")}`;
-  const o = outfit();
-  return LAYERS.map(([kind, title]) => `<div class="label">${title}</div><div class="chips wardrobe">${kind === "pet" ? btn("無", "wear:pet:", o.pet ? "" : "active") : ""}${WARDROBE[kind].map((x) => {
+  const o = outfit(), sets = avatarSets(), cur = avatarSet();
+  const genders = [...new Set(sets.map((x) => x.gender))], styles = [...new Set(sets.map((x) => x.style))];
+  const look = (genders.length > 1 ? `<div class="label">性別</div><div class="chips">${genders.map((g) => btn({ m: "男", f: "女" }[g] || g, "figset:gender:" + g, cur.gender === g ? "active" : "")).join("")}</div>` : "") + (styles.length > 1 ? `<div class="label">畫風</div><div class="chips">${styles.map((x) => btn({ cute: "可愛", classic: "古典" }[x] || x, "figset:style:" + x, cur.style === x ? "active" : "")).join("")}</div>` : "");
+  return look + LAYERS.map(([kind, title]) => `<div class="label">${title}</div><div class="chips wardrobe">${kind === "pet" ? btn("無", "wear:pet:", o.pet ? "" : "active") : ""}${WARDROBE[kind].map((x) => {
     if (canWear(kind, x)) return btn(E(x.name), `wear:${kind}:${x.id}`, o[kind] === x.id ? "active" : "");
     if (x.price) return btn(`${E(x.name)} · ${x.price} 靈石`, `unlock:${kind}:${x.id}`, "locked");
     return `<button class="locked" disabled>${E(x.name)} · ${C.names[x.level]}</button>`;
@@ -558,6 +568,15 @@ document.addEventListener("click", (e) => {
     } else toast("靈石不足");
   } else if (a === "use") {
     useItem(v);
+  } else if (a === "figset") {
+    const [k, val] = v.split(":");
+    if ((k === "gender" || k === "style") && /^[a-z]{1,12}$/.test(val)) {
+      profileFields();
+      s.profile[k] = val;
+      if (k === "gender" && !avatarSets().some((x) => x.gender === val && x.style === avatarSet().style)) s.profile.style = avatarSets().find((x) => x.gender === val)?.style || s.profile.style;
+      save("profile");
+      render();
+    }
   } else if (a === "wear") {
     const [kind, id] = v.split(":");
     profileFields();
