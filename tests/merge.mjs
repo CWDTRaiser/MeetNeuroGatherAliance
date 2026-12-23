@@ -101,4 +101,35 @@ assert.equal(old.wallet,Core.C.stones.first);
  assert.ok(x.length>0);
  for(const m of x){ assert.ok(m.id&&m.title&&m.html); for(const id of m.qids||[]) assert.ok(ids.has(id),id); }
 }
-console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe, demons, manuals');
+// 每日簽到、每日任務、宗門
+{
+ Core.useBank(new Map(bank.map(q=>[q.id,q])));
+ const s=Core.fresh(), d='2026-12-23', t=new Date(2026,11,23,12);
+ assert.equal(Core.apply.sign(s,{date:d}),false);            // 沒作答不能簽到
+ const qs=bank.filter(q=>q.d===3).slice(0,12);
+ for(const q of qs) Core.answer(s,q,q.a,t);
+ assert.equal(Core.apply.sign(s,{date:d}),true);
+ assert.equal(Core.apply.sign(s,{date:d}),false);            // 一天一次
+ assert.equal(s.sign.streak,1);
+ assert.equal(Core.apply.claim(s,{kind:'daily',id:'n10',date:d}),true);
+ assert.equal(Core.apply.claim(s,{kind:'daily',id:'n10',date:d}),false);
+ assert.equal(Core.apply.claim(s,{kind:'daily',id:'hard2',date:d}),true);
+ assert.equal(s.bag.heart,1);
+ assert.equal(Core.apply.claim(s,{kind:'sect',id:'k1',date:d}),false); // 未入宗門
+ assert.equal(Core.apply.join(s,{sect:'xuanji',date:d}),true);
+ assert.equal(Core.apply.join(s,{sect:'baicao',date:d}),false);
+ const tasks=Core.sectTasks(s,d); assert.equal(tasks.length,2);
+ assert.equal(JSON.stringify(Core.sectTasks(s,d)),JSON.stringify(tasks)); // 同一天任務固定
+ assert.equal(Core.apply.claim(s,{kind:'sect',id:'k1',date:d}),true);
+ assert.equal(s.sect.contrib,30);
+ assert.equal(Core.apply.promote(s,{rank:1}),false);
+ s.sect.contrib=250; assert.equal(Core.apply.promote(s,{rank:1}),true); assert.equal(s.sect.contrib,50);
+ assert.equal(Core.apply.post(s,{post:'deacon'}),false);     // 境界不足
+ s.level=3; assert.equal(Core.apply.post(s,{post:'deacon'}),true);
+ assert.equal(Core.sectTasks(s,d).length,4);
+ // 連續簽到 7 天得聚靈丹
+ const z=Core.fresh(); let day=new Date(2026,11,1,12);
+ for(let i=0;i<7;i++){ const ds=Core.day(day); Core.answer(z,qs[i],qs[i].a,day); assert.ok(Core.apply.sign(z,{date:ds})); day=new Date(+day+864e5); }
+ assert.equal(z.sign.streak,7); assert.equal(z.bag.qi,1);
+}
+console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe, demons, manuals, sect & daily');

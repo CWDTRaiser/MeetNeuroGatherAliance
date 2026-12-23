@@ -74,8 +74,9 @@ function home() {
  <div><span>${icon("book")}題庫探索</span><div class="digits">${done}<small>/ ${bank.length.toLocaleString()}</small></div>${bar(percent)}</div></section>
  ${[["wrong", "心魔", wrong, "重練錯題"], ["due", "溫故", due, "到期複習"]].map(([k, name, num, label]) => `<button data-action="quick:${k}" class="quick ${k}"><div class="art"></div><div><b>${name}</b><div class="digits">${num}<small>題</small></div><span>${label}</span></div></button>`).join("")}
  </div>
+ ${todayPanel()}
  <h2 class="ways-h"><i></i>修行法門<span></span><time>${icon("stone")} 靈石 ${(s.wallet || 0).toLocaleString()}</time></h2>
- <div class="overview ways">${[["ret", "閉關", "最長 " + (s.retreat?.best || 0) + " 題", "連續作答，靈氣漸增"], ["go:dun", "秘境", Object.values(s.clears || {}).reduce((a, b) => a + b, 0) + " 次通關", "選門探索，各科題目"], ["go:save", "坊市", "行囊 " + Object.values(Core.bag(s)).reduce((a, b) => a + b, 0) + " 件", "以靈石換符籙丹藥"]].map(([k, name, num, label]) => `<button data-action="${k}" class="quick way ${k.replace("go:", "")}"><div><b>${name}</b><div class="sub">${num}</div><span>${label}</span></div></button>`).join("")}</div>
+ <div class="overview ways">${[["ret", "閉關", "最長 " + (s.retreat?.best || 0) + " 題", "連續作答，靈氣漸增"], ["go:dun", "秘境", Object.values(s.clears || {}).reduce((a, b) => a + b, 0) + " 次通關", "選門探索，各科題目"], ["go:sect", "宗門", s.sect?.id ? Core.SECTS[s.sect.id].name : "尚未拜入", s.sect?.id ? Core.RANKS[s.sect.rank].name + "・貢獻 " + s.sect.contrib : "接任務、換貢獻"], ["go:save", "坊市", "行囊 " + Object.values(Core.bag(s)).reduce((a, b) => a + b, 0) + " 件", "以靈石換符籙丹藥"]].map(([k, name, num, label]) => `<button data-action="${k}" class="quick way ${k.replace("go:", "")}"><div><b>${name}</b><div class="sub">${num}</div><span>${label}</span></div></button>`).join("")}</div>
  </div>`;
 }
 function resumable() {
@@ -361,6 +362,26 @@ function manuals() {
   }
   return panel(`<h2>內功心法 · ${XINFA.length} 篇</h2><p class="muted">Claude 依考題與教科書整理的複習講義；心魔卷交給 Claude 後會長出新的心法。</p>${XINFA.map((m) => `<button class="xinfa-item" data-action="manual:${E(m.id)}"><b>${E(m.title)}</b><span class="muted">${E(m.date || "")} · ${(m.qids || []).length} 題</span></button>`).join("")}`);
 }
+// ── 每日功課與宗門 ──
+function taskRow(kind, t, st, date) {
+  const [have, need] = Core.progress(t.need, st), done = s.done?.[`${date}:${kind}:${t.id}`], reward = kind === "daily" ? (t.reward.stones ? t.reward.stones + " 靈石" : Core.items[t.reward.item].name) : "貢獻 " + Core.contribOf(s, t);
+  return `<div class="task ${done ? "done" : ""}"><div><b>${E(t.text)}</b><span class="muted">${Math.min(have, need)} / ${need} · ${reward}</span>${bar(Math.min(100, have / need * 100))}</div>${done ? `<span class="muted">已領</span>` : btn("領取", `claim:${kind}:${t.id}`, have >= need ? "primary" : "")}</div>`;
+}
+function todayPanel() {
+  const d = Core.day(), st = Core.dayStats(s, d), signed = s.sign?.last === d, streak = signed ? s.sign.streak : Core.signStreak(s, d);
+  const sign = signed ? `<span class="muted">今日已簽到 · 連續 ${s.sign.streak} 天</span>` : st.n ? btn(`簽到（連續第 ${streak} 天）`, "sign", "primary") : `<span class="muted">今天答一題即可簽到</span>`;
+  return `<h2 class="ways-h"><i></i>今日功課<span></span><time>連續 7 天得聚靈丹</time></h2><div class="panel daily"><div class="row">${sign}</div>${Core.DAILY.map((t) => taskRow("daily", t, st, d)).join("")}</div>`;
+}
+function sect() {
+  const d = Core.day(), st = Core.dayStats(s, d), my = s.sect;
+  if (!my?.id) return panel(`<h2>拜入宗門</h2><p class="muted">入門後每天有宗門任務，完成可換貢獻點；以貢獻晉升內門、核心、真傳弟子。境界夠高還能擔任執事、長老。各宗門的任務偏重不同科別。</p>${Object.entries(Core.SECTS).map(([id, x]) => `<button class="sect-pick" data-action="join:${id}"><b>${x.name}</b><span>${x.motto}</span><span class="muted">${x.cats.map((c) => cats[c]).join("、")}</span></button>`).join("")}<p class="muted">拜入後不能更換。</p>`);
+  const info = Core.SECTS[my.id], rank = Core.RANKS[my.rank], next = Core.RANKS[my.rank + 1], post = Core.POSTS[my.post];
+  const posts = Object.entries(Core.POSTS).map(([id, p]) => {
+    const ok = s.level >= p.level && my.rank >= p.rank;
+    return my.post === id ? btn(`卸任${p.name}`, "post:") : `<button data-action="post:${id}" ${ok ? "" : "disabled"}>${p.name}<span class="muted">　${C.names[p.level]}境・${Core.RANKS[p.rank].name}・任務貢獻 +${p.bonus * 100}%</span></button>`;
+  }).join("");
+  return panel(`<h2>${info.name}</h2><p class="muted">${info.motto}</p><div class="sect-head"><div><span class="muted">身分</span><b>${rank.name}${post ? "・" + post.name : ""}</b></div><div><span class="muted">貢獻</span><b>${my.contrib.toLocaleString()}</b></div><div><span class="muted">簽到俸祿</span><b>${rank.stipend} 靈石</b></div></div>${next ? btn(`以 ${next.cost} 貢獻晉升${next.name}`, "promote:" + (my.rank + 1), my.contrib >= next.cost ? "primary full" : "full") : `<p class="muted">已是真傳弟子。</p>`}`) + panel(`<h3>今日宗門任務</h3>${Core.sectTasks(s, d).map((t) => taskRow("sect", t, st, d)).join("")}<p class="muted">任務每天更換；位階越高、擔任職位，任務越多。</p>`) + panel(`<h3>宗門職位</h3><div class="posts">${posts}</div>`);
+}
 function render() {
   if (page === "quiz" && !session) page = "home";
   if (page === "quiz" && session?.mode === "dun" && !session.items[session.i]) page = "dun";
@@ -368,7 +389,7 @@ function render() {
     session.shownFor = session.i + ":" + session.items[session.i]?.id;
     session.shown = Date.now();
   }
-  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals }[page] || home)();
+  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals, sect }[page] || home)();
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.page === page));
   document.querySelector("#nav").hidden = page === "quiz";
   updatePage();
@@ -401,6 +422,10 @@ function validate(b) {
     if (!b[k] || typeof b[k] !== "object" || Object.entries(b[k]).some(([id, n]) => !(id in field) || !count(n))) throw Error("道具或秘境紀錄不合法");
   }
   if (b.owned !== undefined && (!b.owned || typeof b.owned !== "object" || Object.entries(b.owned).some(([k, n]) => !/^(robe|hair|gear|pet|aura):[a-z0-9_-]{1,24}$/.test(k) || n !== 1))) throw Error("造型紀錄不合法");
+  const day = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  if (b.sect !== undefined && (!b.sect || !(b.sect.id in Core.SECTS) || !day(b.sect.joined) || !count(b.sect.contrib) || !Number.isInteger(b.sect.rank) || b.sect.rank < 0 || b.sect.rank >= Core.RANKS.length || !(b.sect.post === "" || b.sect.post in Core.POSTS))) throw Error("宗門紀錄不合法");
+  if (b.sign !== undefined && (!b.sign || !day(b.sign.last) || !count(b.sign.streak) || !count(b.sign.total))) throw Error("簽到紀錄不合法");
+  if (b.done !== undefined && (!b.done || typeof b.done !== "object" || Object.entries(b.done).some(([k, n]) => !/^\d{4}-\d{2}-\d{2}:(daily|sect):[a-z0-9]{1,12}$/.test(k) || n !== 1))) throw Error("任務紀錄不合法");
   if (b.retreat !== undefined && (!b.retreat || !count(b.retreat.n) || !count(b.retreat.at) || !count(b.retreat.best || 0))) throw Error("閉關紀錄不合法");
 }
 function toggle(a, v) {
@@ -461,6 +486,18 @@ document.addEventListener("click", (e) => {
     session.result = null;
     save("next");
     go("quiz");
+  } else if (a === "join") {
+    if (Core.apply.join(s, { sect: v, date: Core.day() })) { save("join", { sect: v, date: Core.day() }); toast("拜入" + Core.SECTS[v].name); render(); }
+  } else if (a === "sign") {
+    const d = Core.day(), before = Object.values(Core.bag(s)).reduce((x, y) => x + y, 0);
+    if (Core.apply.sign(s, { date: d })) { save("sign", { date: d }); toast(`簽到成功 · 連續 ${s.sign.streak} 天${Object.values(Core.bag(s)).reduce((x, y) => x + y, 0) > before ? "，得聚靈丹" : ""}`); render(); }
+  } else if (a === "claim") {
+    const [kind, id] = v.split(":"), d = Core.day();
+    if (Core.apply.claim(s, { kind, id, date: d })) { save("claim", { kind, id, date: d }); toast("已領取"); render(); } else toast("尚未完成");
+  } else if (a === "promote") {
+    if (Core.apply.promote(s, { rank: +v })) { save("promote", { rank: +v }); toast("晉升" + Core.RANKS[+v].name); render(); } else toast("貢獻不足");
+  } else if (a === "post") {
+    if (Core.apply.post(s, { post: v })) { save("post", { post: v }); toast(v ? "就任" + Core.POSTS[v].name : "已卸任"); render(); }
   } else if (a === "note") {
     const box = document.querySelector(`textarea.note[data-qid="${CSS.escape(v)}"]`);
     if (box && bankMap.has(v)) {
@@ -751,6 +788,7 @@ async function init() {
     if (!br.ok || !sr.ok) throw Error();
     bank = (await br.json()).flat();
     bankMap = new Map(bank.map((q) => [q.id, q]));
+    Core.useBank(bankMap);
     if (bank.length < 1288 || bankMap.size !== bank.length) throw Error();
     const data = await sr.json();
     owner = data.owner;

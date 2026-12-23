@@ -34,6 +34,67 @@ const Core = (() => {
   ].map(([id, name, cs, lv, y]) => ({ id, name, cats: cs, level: lv, y }));
   const DUN = { floors: 8, hp: 4, boss: 3 };
 
+  // ── 宗門、每日簽到、每日任務 ──
+  // 進度一律由當天的作答事件算出，領取時只記「哪天、哪個任務」，重播結果相同
+  const SECTS = {
+    qinglan: { name: '青嵐劍宗', motto: '以血脈為劍，以定位為心', cats: ['vasc', 'crit', 'loc', 'inf'] },
+    xuanji: { name: '玄機閣', motto: '觀腦波電流，推演天機', cats: ['epi', 'lab', 'sleep', 'head'] },
+    baicao: { name: '百草谷', motto: '調和筋脈，溫養神識', cats: ['nm', 'imm', 'move', 'dem', 'ped'] },
+  };
+  const RANKS = [
+    { name: '外門弟子', cost: 0, stipend: 10, tasks: 2 },
+    { name: '內門弟子', cost: 200, stipend: 20, tasks: 3 },
+    { name: '核心弟子', cost: 600, stipend: 35, tasks: 3 },
+    { name: '真傳弟子', cost: 1500, stipend: 50, tasks: 4 },
+  ];
+  // 職位：需要境界與弟子位階；任務貢獻加成
+  const POSTS = {
+    deacon: { name: '執事', level: 3, rank: 1, bonus: 0.2 },
+    elder: { name: '長老', level: 4, rank: 2, bonus: 0.4 },
+    grand: { name: '太上長老', level: 5, rank: 3, bonus: 0.6 },
+  };
+  const DAILY = [
+    { id: 'n10', text: '作答 10 題', need: { n: 10 }, reward: { stones: 20 } },
+    { id: 'ok8', text: '答對 8 題', need: { ok: 8 }, reward: { item: 'shift' } },
+    { id: 'hard2', text: '答對 2 題難題', need: { hard: 2 }, reward: { item: 'heart' } },
+  ];
+  const SIGN = { stones: 10, week: 'qi' };
+  const seeded = (str) => { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; };
+  let BANK = null;
+  const useBank = (map) => { BANK = map; };
+  function dayStats(s, date) {
+    const st = { n: 0, ok: 0, hard: 0, cat: {}, year: {} };
+    for (const e of Object.values(s.events || {})) {
+      if (e.date !== date) continue;
+      const q = BANK?.get(e.qid);
+      st.n++;
+      if (q) { st.cat[q.c] = (st.cat[q.c] || 0) + 1; if (q.y) st.year[q.y] = (st.year[q.y] || 0) + 1; }
+      if (e.correct) { st.ok++; if (q?.d === 3) st.hard++; }
+    }
+    return st;
+  }
+  function sectTasks(s, date) {
+    const sect = SECTS[s.sect?.id];
+    if (!sect) return [];
+    const r = seeded(date + s.sect.id), pick = (a) => a[Math.floor(r() * a.length)], list = [];
+    const cat = pick(sect.cats), cat2 = pick(sect.cats.filter((c) => c !== cat)), year = 110 + Math.floor(r() * 6);
+    list.push({ id: 'c1', text: `${cats[cat]} 作答 6 題`, need: { cat, n: 6 }, contrib: 30 });
+    list.push({ id: 'k1', text: '答對 10 題', need: { ok: 10 }, contrib: 30 });
+    list.push({ id: 'c2', text: `${cats[cat2]} 作答 6 題`, need: { cat: cat2, n: 6 }, contrib: 30 });
+    list.push({ id: 'y1', text: `${year} 年古戰場作答 8 題`, need: { year, n: 8 }, contrib: 40 });
+    list.push({ id: 'h1', text: '答對 3 題難題', need: { hard: 3 }, contrib: 45 });
+    return list.slice(0, RANKS[s.sect.rank || 0].tasks + (s.sect.post ? 1 : 0));
+  }
+  function progress(need, st) {
+    if (need.cat) return [st.cat[need.cat] || 0, need.n];
+    if (need.year) return [st.year[need.year] || 0, need.n];
+    if (need.hard) return [st.hard, need.hard];
+    if (need.ok) return [st.ok, need.ok];
+    return [st.n, need.n];
+  }
+  const contribOf = (s, t) => Math.round(t.contrib * (1 + (POSTS[s.sect?.post]?.bonus || 0)));
+  const signStreak = (s, date) => s.sign?.last === add(date, -1) ? (s.sign.streak || 0) + 1 : 1;
+
   const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const add = (d, n) => { let a = new Date(d + 'T12:00:00'); a.setDate(a.getDate() + n); return day(a); };
   const fresh = () => ({ version: 1, profile: { name: '無名劍客', root: '', look: '墨衣', pet: '無' }, records: {}, marks: {}, events: {}, level: 0, theme: 'light' });
@@ -149,9 +210,51 @@ const Core = (() => {
       if (s.owned?.[key] || (s.wallet || 0) < price) return false;
       s.wallet = (s.wallet || 0) - price; (s.owned ||= {})[key] = 1; return true;
     },
+    join(s, { sect, date }) {
+      if (!SECTS[sect] || s.sect?.id || !/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return false;
+      s.sect = { id: sect, joined: date, contrib: 0, rank: 0, post: '' };
+      return true;
+    },
+    sign(s, { date }) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || s.sign?.last === date || dayStats(s, date).n < 1) return false;
+      const streak = signStreak(s, date), stipend = s.sect?.id ? RANKS[s.sect.rank || 0].stipend : 0;
+      s.sign = { last: date, streak, total: (s.sign?.total || 0) + 1 };
+      s.wallet = (s.wallet || 0) + SIGN.stones + stipend;
+      if (streak % 7 === 0) bag(s)[SIGN.week]++;
+      return true;
+    },
+    claim(s, { kind, id, date }) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return false;
+      const key = `${date}:${kind}:${id}`, st = dayStats(s, date);
+      const done = s.done ||= {};
+      if (done[key]) return false;
+      const t = kind === 'daily' ? DAILY.find((x) => x.id === id) : kind === 'sect' ? sectTasks(s, date).find((x) => x.id === id) : null;
+      if (!t) return false;
+      const [have, need] = progress(t.need, st);
+      if (have < need) return false;
+      done[key] = 1;
+      if (kind === 'daily') { if (t.reward.stones) s.wallet = (s.wallet || 0) + t.reward.stones; if (t.reward.item) bag(s)[t.reward.item]++; }
+      else s.sect.contrib += contribOf(s, t);
+      // 只留最近 14 天的領取紀錄
+      const keep = add(date, -14);
+      for (const k of Object.keys(done)) if (k.slice(0, 10) < keep) delete done[k];
+      return true;
+    },
+    promote(s, { rank }) {
+      const r = RANKS[rank];
+      if (!s.sect?.id || !r || rank !== (s.sect.rank || 0) + 1 || s.sect.contrib < r.cost) return false;
+      s.sect.contrib -= r.cost; s.sect.rank = rank; return true;
+    },
+    post(s, { post }) {
+      if (!s.sect?.id) return false;
+      if (post === '') { s.sect.post = ''; return true; }
+      const p = POSTS[post];
+      if (!p || s.level < p.level || (s.sect.rank || 0) < p.rank) return false;
+      s.sect.post = post; return true;
+    },
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
-  return { C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+  return { SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
