@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {serve} from '../lib/vault.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
-const board=read('bank/board.json'),extra=read('bank/extra.json');
-const seed=()=> '['+board+','+extra+']';
+const board=read('bank/board.json'),extra=read('bank/extra.json'),y115=read('bank/y115.json');
+const seed=()=> '['+board+','+extra+','+y115+']';
 const bank=JSON.parse(seed()).flat(), q=bank[0];
 const db=new DatabaseSync(':memory:');
 db.exec(read('drizzle/0000_messy_kulan_gath.sql'));
@@ -25,8 +25,8 @@ for(let i=0;i<2;i++){
  assert.equal(out.headers.get('cache-control'),'private, no-store');
  assert.equal(await out.text(),seed());
 }
-assert.equal(bank.length,1288);
-assert.equal(new Set(bank.map(q=>q.id)).size,1288);
+assert.equal(bank.length,1433);
+assert.equal(new Set(bank.map(q=>q.id)).size,1433);
 const refs=new Set(bank.flatMap(q=>q.f||[]));
 assert.equal(refs.size,189);
 for(const q of bank)assert.ok(Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length);

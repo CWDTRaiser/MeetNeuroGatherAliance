@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 const read=p=>fs.readFileSync(p,'utf8');
 const Core=vm.runInNewContext(read('public/core.js')+';Core',{crypto});
-const bank=[...JSON.parse(read('bank/board.json')),...JSON.parse(read('bank/extra.json'))];
+const bank=[...JSON.parse(read('bank/board.json')),...JSON.parse(read('bank/extra.json')),...JSON.parse(read('bank/y115.json'))];
 const by=d=>bank.filter(q=>q.d===d&&q.c!=='x');
 const t0=new Date(2026,11,1,12);
 const at=m=>new Date(+t0+m*60e3);

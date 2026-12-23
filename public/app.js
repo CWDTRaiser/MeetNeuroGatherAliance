@@ -86,13 +86,27 @@ function resumePage() {
 }
 function filters() {
   let count = Core.filter(bank, s, f).length;
-  return panel(`<h2>選擇修煉</h2>${resumable() ? btn("繼續" + modeName() + (session.items[session.i] ? " · 第 " + (session.i + 1) + " 題" : ""), "go:" + resumePage(), "full") : ""}<div class="label">題源</div>${options([["board", "神專考古"], ["past", "兒專"]], f.sources, "source")}<div class="label">科別（未選＝全部）</div>${options(Object.entries(cats), f.cats, "cat")}<div class="label">範圍</div>${options([["new", "沒做過"], ["due", "到期複習"], ["wrong", "錯題"], ["star", "珍藏"], ["doubt", "存疑"], ["all", "全部"]], f.range, "range")}<div class="label">年度 · 僅神專</div>${options([["", "不限"], ...Array.from({ length: 5 }, (_, i) => [String(110 + i), String(110 + i)])], f.y, "year")}<div class="label">題型 · 僅神專</div>${options([["", "不限"], ["A", "A"], ["AII", "AⅡ"], ["C", "C"], ["K", "K"]], f.t, "type")}<p class="muted" style="margin-top:14px">符合 ${count} 題${!count ? "；請調整篩選。" : ""}</p><button class="primary full" data-action="start" ${count ? "" : "disabled"}>開始 · ${count} 題</button>`);
+  return panel(`<h2>選擇修煉</h2>${resumable() ? btn("繼續" + modeName() + (session.items[session.i] ? " · 第 " + (session.i + 1) + " 題" : ""), "go:" + resumePage(), "full") : ""}<div class="label">題源</div>${options([["board", "神專考古"], ["past", "兒專"]], f.sources, "source")}<div class="label">科別（未選＝全部）</div>${options(Object.entries(cats), f.cats, "cat")}<div class="label">範圍</div>${options([["new", "沒做過"], ["due", "到期複習"], ["wrong", "錯題"], ["star", "珍藏"], ["doubt", "存疑"], ["all", "全部"]], f.range, "range")}<div class="label">年度 · 僅神專</div>${options([["", "不限"], ...Array.from({ length: 6 }, (_, i) => [String(110 + i), String(110 + i)])], f.y, "year")}<div class="label">題型 · 僅神專</div>${options([["", "不限"], ["A", "A"], ["AII", "AⅡ"], ["C", "C"], ["K", "K"]], f.t, "type")}<p class="muted" style="margin-top:14px">符合 ${count} 題${!count ? "；請調整篩選。" : ""}</p><button class="primary full" data-action="start" ${count ? "" : "disabled"}>開始 · ${count} 題</button>`);
+}
+// 詳解 HTML 只留安全標籤：段落、粗體、清單、表格、https 連結
+function richText(html) {
+  const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html"), ok = new Set(["P", "STRONG", "EM", "UL", "OL", "LI", "BR", "A", "TABLE", "THEAD", "TBODY", "TR", "TH", "TD"]);
+  const walk = (n) => [...n.childNodes].map((c) => {
+    if (c.nodeType === 3) return E(c.textContent);
+    if (c.nodeType !== 1) return "";
+    const t = c.tagName, inner = walk(c);
+    if (!ok.has(t)) return inner;
+    if (t === "A") { const h = c.getAttribute("href") || ""; return h.startsWith("https://") ? `<a href="${E(h)}" target="_blank" rel="noopener noreferrer">${inner}</a>` : inner; }
+    const cls = c.getAttribute("class");
+    return `<${t.toLowerCase()}${cls === "caution" || cls === "srcline" ? ` class="${cls}"` : ""}>${inner}</${t.toLowerCase()}>`;
+  }).join("");
+  return walk(doc.body.firstChild);
 }
 function quiz() {
   let q = session?.items[session.i];
   if (!q) return panel(`<h2>修行告一段落</h2><p>本次完成 ${session?.i || 0} 題。</p>${btn("返回山門", "go:home", "primary full")}`);
   let a = session.result, m = s.marks[q.id] || {}, cut = session.cut || [];
-  return `${modeBar()}<div class="row"><span class="seal">${E(q.src)}</span><span class="muted">${session.mode === "dun" ? "" : session.i + 1 + " / " + session.items.length}</span></div>${panel(`<p class="muted">${E(cats[q.c])} · ${["", "易", "中", "難"][q.d]}</p><div class="question">${E(q.q)}</div>${(q.f || []).map((p, i) => `<button class="fig" data-action="zoom:${i}"><img data-plate="${E(p)}" alt="考題附圖 ${i + 1}" loading="lazy">點擊放大</button>`).join("")}${q.o.map((o, i) => !a && cut.includes(i) ? "" : `<button class="option ${a && i === q.a ? "right" : a && i === a.choice ? "bad" : ""}" data-action="answer:${i}" ${a ? "disabled" : ""}>${String.fromCharCode(65 + i)}. ${E(o)}${a && i === q.a ? " ✓ 正解" : a && i === a.choice ? " ✗ 答錯" : ""}</button>`).join("")}`)}${a ? panel(`<h3>${a.correct ? "✓ 答對" : "✗ 答錯"} · 靈氣 ${a.delta >= 0 ? "+" : ""}${a.delta}</h3>${outcome(a)}<p>正解：${String.fromCharCode(65 + q.a)}. ${E(q.o[q.a])}</p><div class="label">出處</div><p>${E(q.r || "題庫未提供")}</p>${q.u?.startsWith("https://") ? `<p><a href="${E(q.u)}" target="_blank" rel="noopener noreferrer">${q.k === "board" ? "查看官方原卷" : "查看題庫參考連結"}</a></p>` : ""}<div class="label">詳解</div>${q.e ? `<p class="notice">${q.k === "past" ? "AI 產生，未經核對" : "題庫附註，非官方詳解；來源尚未核對"}</p><p class="question">${E(q.e)}</p>` : "<p>學會沒有附詳解</p>"}`) : ""}${a ? "" : tools()}<div class="row">${btn(m.star ? "★ 已珍藏" : "☆ 珍藏", "mark:star", m.star ? "active" : "")}${btn(m.doubt ? "已存疑" : "存疑", "mark:doubt", m.doubt ? "active" : "")}</div><div class="sticky">${session.mode ? btn("暫離", "go:home") + btn(quitName(), "quit") : btn("退出", "go:filter")}${a ? btn(nextName(), "next", "primary") : '<span class="muted">選擇答案即提交</span>'}</div>`;
+  return `${modeBar()}<div class="row"><span class="seal">${E(q.src)}</span><span class="muted">${session.mode === "dun" ? "" : session.i + 1 + " / " + session.items.length}</span></div>${panel(`<p class="muted">${E(cats[q.c])} · ${["", "易", "中", "難"][q.d]}</p><div class="question">${E(q.q)}</div>${(q.f || []).map((p, i) => `<button class="fig" data-action="zoom:${i}"><img data-plate="${E(p)}" alt="考題附圖 ${i + 1}" loading="lazy">點擊放大</button>`).join("")}${q.o.map((o, i) => !a && cut.includes(i) ? "" : `<button class="option ${a && i === q.a ? "right" : a && i === a.choice ? "bad" : ""}" data-action="answer:${i}" ${a ? "disabled" : ""}>${String.fromCharCode(65 + i)}. ${E(o)}${a && i === q.a ? " ✓ 正解" : a && i === a.choice ? " ✗ 答錯" : ""}</button>`).join("")}`)}${a ? panel(`<h3>${a.correct ? "✓ 答對" : "✗ 答錯"} · 靈氣 ${a.delta >= 0 ? "+" : ""}${a.delta}</h3>${outcome(a)}<p>正解：${String.fromCharCode(65 + q.a)}. ${E(q.o[q.a])}</p><div class="label">出處</div><p>${E(q.r || "題庫未提供")}</p>${q.u?.startsWith("https://") ? `<p><a href="${E(q.u)}" target="_blank" rel="noopener noreferrer">${q.k === "board" ? "查看官方原卷" : "查看題庫參考連結"}</a></p>` : ""}<div class="label">詳解</div>${q.xh ? `<p class="notice">Claude 撰寫；部分已對照教科書，見文末頁碼</p><div class="xh">${richText(q.xh)}</div>` : q.e ? `<p class="notice">${q.k === "past" ? "AI 產生，未經核對" : "題庫附註，非官方詳解；來源尚未核對"}</p><p class="question">${E(q.e)}</p>` : "<p>學會沒有附詳解</p>"}`) : ""}${a ? "" : tools()}<div class="row">${btn(m.star ? "★ 已珍藏" : "☆ 珍藏", "mark:star", m.star ? "active" : "")}${btn(m.doubt ? "已存疑" : "存疑", "mark:doubt", m.doubt ? "active" : "")}</div><div class="sticky">${session.mode ? btn("暫離", "go:home") + btn(quitName(), "quit") : btn("退出", "go:filter")}${a ? btn(nextName(), "next", "primary") : '<span class="muted">選擇答案即提交</span>'}</div>`;
 }
 function stats() {
   let groups = Object.entries(cats).map(([k, l]) => {
@@ -100,7 +114,7 @@ function stats() {
     return { k, l, n: all.length, done: r.length, p };
   });
   let weak = groups.filter((g) => g.p !== null && g.p < 90).sort((a, b) => a.p - b.p)[0];
-  return panel(`<h2>觀心 · 各科掌握度</h2><p class="muted">以最近一次作答計算；未作答不計入正確率。</p>${weak ? btn("補強 " + weak.l, "weak:" + weak.k, "primary full") : ""}${groups.map((g) => `<div class="stat"><strong>${g.l}</strong> · ${g.p === null ? "尚未作答" : g.p + "%"} <span class="muted">${g.done}/${g.n}</span>${bar(g.p || 0)}</div>`).join("")}`) + panel(`<h3>年度首次正確率</h3>${[110, 111, 112, 113, 114].map((y) => {
+  return panel(`<h2>觀心 · 各科掌握度</h2><p class="muted">以最近一次作答計算；未作答不計入正確率。</p>${weak ? btn("補強 " + weak.l, "weak:" + weak.k, "primary full") : ""}${groups.map((g) => `<div class="stat"><strong>${g.l}</strong> · ${g.p === null ? "尚未作答" : g.p + "%"} <span class="muted">${g.done}/${g.n}</span>${bar(g.p || 0)}</div>`).join("")}`) + panel(`<h3>年度首次正確率</h3>${[110, 111, 112, 113, 114, 115].map((y) => {
     let r = bank.filter((q) => q.y === y).map((q) => s.records[q.id]).filter(Boolean);
     return `<p>${y} 年 · ${r.length ? Math.round(r.filter((x) => x.first).length / r.length * 100) + "%" : "尚未作答"}（${r.length}/245）</p>`;
   }).join("")}`) + panel(`<h3>近 14 天</h3>${Array.from({ length: 14 }, (_, i) => {
@@ -672,7 +686,7 @@ async function init() {
     if (!br.ok || !sr.ok) throw Error();
     bank = (await br.json()).flat();
     bankMap = new Map(bank.map((q) => [q.id, q]));
-    if (bank.length !== 1288 || bankMap.size !== 1288) throw Error();
+    if (bank.length < 1288 || bankMap.size !== bank.length) throw Error();
     const data = await sr.json();
     owner = data.owner;
     account = data.name;

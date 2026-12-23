@@ -304,3 +304,6 @@ nav [data-page=dun]:before{content:"";width:1.36em;height:1.36em;background:curr
 [data-theme=dark] .figure{filter:drop-shadow(0 0 14px #fff1)}
 .wardrobe button.locked{color:var(--muted);border-style:dashed}
 @media(max-width:620px){.avatar:has(.figure){width:min(260px,82%);margin:0 auto 10px}}
+
+/* 115 詳解 */
+.xh p{margin:.5em 0;line-height:1.75}.xh .caution{border-left:3px solid var(--accent);padding-left:10px;color:var(--accent)}.xh .srcline{color:var(--muted);font-size:.88em}.xh a{color:var(--accent)}
