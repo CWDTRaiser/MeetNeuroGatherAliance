@@ -87,4 +87,18 @@ assert.equal(old.wallet,Core.C.stones.first);
  assert.equal(Core.apply.unlock(s,{key:'bad key',price:0}),false);
  assert.equal(JSON.stringify(Core.merge(Core.fresh(),s).owned),'{"gear:whisk":1}');
 }
-console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe');
+// 心魔：記下最近選的選項
+{
+ const s=Core.fresh(), q=bank.find(x=>x.a!==1);
+ Core.answer(s,q,1,new Date(2026,11,1,12));
+ assert.equal(s.records[q.id].pick,1);
+ Core.answer(s,q,q.a,new Date(2026,11,2,12));
+ assert.equal(s.records[q.id].pick,q.a);
+}
+// 內功心法：格式與題號
+{
+ const x=JSON.parse(read('public/xinfa.json')), ids=new Set(bank.map(q=>q.id));
+ assert.ok(x.length>0);
+ for(const m of x){ assert.ok(m.id&&m.title&&m.html); for(const id of m.qids||[]) assert.ok(ids.has(id),id); }
+}
+console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe, demons, manuals');

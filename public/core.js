@@ -72,6 +72,7 @@ const Core = (() => {
       if (correct || !opt.fast) n++;
       s.retreat = { n, at: +now, best: Math.max(s.retreat?.best || 0, n) };
     }
+    if (Number.isInteger(choice) && choice >= 0 && choice <= 9) r.pick = choice;
     if (r.first === null) r.first = correct;
     r.lastCorrect = correct; r.last = now.toISOString(); s.records[q.id] = r;
     let id = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;

@@ -106,7 +106,7 @@ function quiz() {
   let q = session?.items[session.i];
   if (!q) return panel(`<h2>修行告一段落</h2><p>本次完成 ${session?.i || 0} 題。</p>${btn("返回山門", "go:home", "primary full")}`);
   let a = session.result, m = s.marks[q.id] || {}, cut = session.cut || [];
-  return `${modeBar()}<div class="row"><span class="seal">${E(q.src)}</span><span class="muted">${session.mode === "dun" ? "" : session.i + 1 + " / " + session.items.length}</span></div>${panel(`<p class="muted">${E(cats[q.c])} · ${["", "易", "中", "難"][q.d]}</p><div class="question">${E(q.q)}</div>${(q.f || []).map((p, i) => `<button class="fig" data-action="zoom:${i}"><img data-plate="${E(p)}" alt="考題附圖 ${i + 1}" loading="lazy">點擊放大</button>`).join("")}${q.o.map((o, i) => !a && cut.includes(i) ? "" : `<button class="option ${a && i === q.a ? "right" : a && i === a.choice ? "bad" : ""}" data-action="answer:${i}" ${a ? "disabled" : ""}>${String.fromCharCode(65 + i)}. ${E(o)}${a && i === q.a ? " ✓ 正解" : a && i === a.choice ? " ✗ 答錯" : ""}</button>`).join("")}`)}${a ? panel(`<h3>${a.correct ? "✓ 答對" : "✗ 答錯"} · 靈氣 ${a.delta >= 0 ? "+" : ""}${a.delta}</h3>${outcome(a)}<p>正解：${String.fromCharCode(65 + q.a)}. ${E(q.o[q.a])}</p><div class="label">出處</div><p>${E(q.r || "題庫未提供")}</p>${q.u?.startsWith("https://") ? `<p><a href="${E(q.u)}" target="_blank" rel="noopener noreferrer">${q.k === "board" ? "查看官方原卷" : "查看題庫參考連結"}</a></p>` : ""}<div class="label">詳解</div>${q.xh ? `<p class="notice">Claude 撰寫；部分已對照教科書，見文末頁碼</p><div class="xh">${richText(q.xh)}</div>` : q.e ? `<p class="notice">${q.k === "past" ? "AI 產生，未經核對" : "題庫附註，非官方詳解；來源尚未核對"}</p><p class="question">${E(q.e)}</p>` : "<p>學會沒有附詳解</p>"}`) : ""}${a ? "" : tools()}<div class="row">${btn(m.star ? "★ 已珍藏" : "☆ 珍藏", "mark:star", m.star ? "active" : "")}${btn(m.doubt ? "已存疑" : "存疑", "mark:doubt", m.doubt ? "active" : "")}</div><div class="sticky">${session.mode ? btn("暫離", "go:home") + btn(quitName(), "quit") : btn("退出", "go:filter")}${a ? btn(nextName(), "next", "primary") : '<span class="muted">選擇答案即提交</span>'}</div>`;
+  return `${modeBar()}<div class="row"><span class="seal">${E(q.src)}</span><span class="muted">${session.mode === "dun" ? "" : session.i + 1 + " / " + session.items.length}</span></div>${panel(`<p class="muted">${E(cats[q.c])} · ${["", "易", "中", "難"][q.d]}</p><div class="question">${E(q.q)}</div>${(q.f || []).map((p, i) => `<button class="fig" data-action="zoom:${i}"><img data-plate="${E(p)}" alt="考題附圖 ${i + 1}" loading="lazy">點擊放大</button>`).join("")}${q.o.map((o, i) => !a && cut.includes(i) ? "" : `<button class="option ${a && i === q.a ? "right" : a && i === a.choice ? "bad" : ""}" data-action="answer:${i}" ${a ? "disabled" : ""}>${String.fromCharCode(65 + i)}. ${E(o)}${a && i === q.a ? " ✓ 正解" : a && i === a.choice ? " ✗ 答錯" : ""}</button>`).join("")}`)}${a ? panel(`<h3>${a.correct ? "✓ 答對" : "✗ 答錯"} · 靈氣 ${a.delta >= 0 ? "+" : ""}${a.delta}</h3>${outcome(a)}<p>正解：${String.fromCharCode(65 + q.a)}. ${E(q.o[q.a])}</p><div class="label">出處</div><p>${E(q.r || "題庫未提供")}</p>${q.u?.startsWith("https://") ? `<p><a href="${E(q.u)}" target="_blank" rel="noopener noreferrer">${q.k === "board" ? "查看官方原卷" : "查看題庫參考連結"}</a></p>` : ""}<div class="label">詳解</div>${q.xh ? `<p class="notice">Claude 撰寫；部分已對照教科書，見文末頁碼</p><div class="xh">${richText(q.xh)}</div>` : q.e ? `<p class="notice">${q.k === "past" ? "AI 產生，未經核對" : "題庫附註，非官方詳解；來源尚未核對"}</p><p class="question">${E(q.e)}</p>` : "<p>學會沒有附詳解</p>"}`) : ""}${a ? noteBox(q) : tools()}<div class="row">${btn(m.star ? "★ 已珍藏" : "☆ 珍藏", "mark:star", m.star ? "active" : "")}${btn(m.doubt ? "已存疑" : "存疑", "mark:doubt", m.doubt ? "active" : "")}</div><div class="sticky">${session.mode ? btn("暫離", "go:home") + btn(quitName(), "quit") : btn("退出", "go:filter")}${a ? btn(nextName(), "next", "primary") : '<span class="muted">選擇答案即提交</span>'}</div>`;
 }
 function stats() {
   let groups = Object.entries(cats).map(([k, l]) => {
@@ -114,9 +114,10 @@ function stats() {
     return { k, l, n: all.length, done: r.length, p };
   });
   let weak = groups.filter((g) => g.p !== null && g.p < 90).sort((a, b) => a.p - b.p)[0];
-  return panel(`<h2>觀心 · 各科掌握度</h2><p class="muted">以最近一次作答計算；未作答不計入正確率。</p>${weak ? btn("補強 " + weak.l, "weak:" + weak.k, "primary full") : ""}${groups.map((g) => `<div class="stat"><strong>${g.l}</strong> · ${g.p === null ? "尚未作答" : g.p + "%"} <span class="muted">${g.done}/${g.n}</span>${bar(g.p || 0)}</div>`).join("")}`) + panel(`<h3>年度首次正確率</h3>${[110, 111, 112, 113, 114, 115].map((y) => {
+  const wrongN = Object.values(s.records).filter((r) => r.lastCorrect === false).length;
+  return panel(`<h2>心魔與心法</h2><p class="muted">錯題是心魔；整理成講義後化為內功心法。</p><div class="row">${btn("煉化心魔 · " + wrongN, "go:mind", "primary")}${btn("內功心法" + (XINFA ? " · " + XINFA.length : ""), "go:xinfa")}</div>`) + panel(`<h2>觀心 · 各科掌握度</h2><p class="muted">以最近一次作答計算；未作答不計入正確率。</p>${weak ? btn("補強 " + weak.l, "weak:" + weak.k, "primary full") : ""}${groups.map((g) => `<div class="stat"><strong>${g.l}</strong> · ${g.p === null ? "尚未作答" : g.p + "%"} <span class="muted">${g.done}/${g.n}</span>${bar(g.p || 0)}</div>`).join("")}`) + panel(`<h3>年度首次正確率</h3>${[110, 111, 112, 113, 114, 115].map((y) => {
     let r = bank.filter((q) => q.y === y).map((q) => s.records[q.id]).filter(Boolean);
-    return `<p>${y} 年 · ${r.length ? Math.round(r.filter((x) => x.first).length / r.length * 100) + "%" : "尚未作答"}（${r.length}/245）</p>`;
+    return `<p>${y} 年 · ${r.length ? Math.round(r.filter((x) => x.first).length / r.length * 100) + "%" : "尚未作答"}（${r.length}/${bank.filter((q) => q.y === y).length}）</p>`;
   }).join("")}`) + panel(`<h3>近 14 天</h3>${Array.from({ length: 14 }, (_, i) => {
     let d = Core.add(Core.day(), i - 13), n = Object.values(s.events).filter((e) => e.date === d).length;
     return `<div class="row"><span>${d.slice(5)}</span><div style="flex:1">${bar(n / Math.max(10, ...Array.from({ length: 14 }, (_2, j) => Object.values(s.events).filter((e) => e.date === Core.add(Core.day(), j - 13)).length)) * 100)}</div><span>${n} 題</span></div>`;
@@ -320,6 +321,46 @@ function useItem(k) {
   render();
   toast("已使用" + Core.items[k].name);
 }
+// ── 煉化心魔：匯出錯題與「我不懂的地方」；內功心法：Claude 寫的複習講義 ──
+const REPO = "CWDTRaiser/meetneurogatheraliance";
+let XINFA = null, manualOpen = "";
+const letter = (i) => String.fromCharCode(65 + i);
+function noteBox(q) {
+  const note = s.marks[q.id]?.note || "";
+  return panel(`<div class="label">我不懂的地方（會匯出到心魔卷）</div><textarea class="note" data-qid="${E(q.id)}" maxlength="600" rows="3" placeholder="例如：分不清 AMAN 和 AIDP 的抗體">${E(note)}</textarea>${btn("記下", "note:" + q.id)}`);
+}
+function demons() {
+  return Object.entries(s.records).filter(([id, r]) => r.lastCorrect === false && bankMap.has(id)).map(([id, r]) => ({ q: bankMap.get(id), r, note: s.marks[id]?.note || "" })).sort((x, y) => (y.r.last || "").localeCompare(x.r.last || ""));
+}
+function mind() {
+  const list = demons();
+  if (!list.length) return panel(`<h2>煉化心魔</h2><p>目前沒有心魔。最近一次答錯的題目會出現在這裡。</p>${btn("返回觀心", "go:stats", "full")}`);
+  return panel(`<h2>煉化心魔 · ${list.length} 題</h2><p class="muted">最近一次答錯的題目、你選的選項與正解。寫下不懂的地方，再匯出成「心魔卷」交給 Claude，整理成內功心法。</p><div class="row wrap">${btn("上傳到 GitHub", "mindgit", "primary")}${btn("下載心魔卷", "mindfile")}${btn("複製文字", "mindcopy")}</div><p class="muted">上傳會開啟 GitHub 新增檔案頁（存到 心魔/ 資料夾），按 Commit 才會存入；GitHub 上的內容是公開的。</p>`) + list.map(({ q, r, note }) => panel(`<p class="muted">${E(q.src)} · ${E(cats[q.c])} · 錯 ${r.wrong} 次</p><div class="question clamp">${E(q.q)}</div><p class="bad-pick">我選：${r.pick !== undefined && q.o[r.pick] !== undefined ? letter(r.pick) + ". " + E(q.o[r.pick]) : "（舊紀錄未記錄）"}</p><p class="good-pick">正解：${letter(q.a)}. ${E(q.o[q.a])}</p>${q.lb ? `<p class="muted">一句話：${E(q.lb)}</p>` : ""}<textarea class="note" data-qid="${E(q.id)}" maxlength="600" rows="2" placeholder="我不懂的地方">${E(note)}</textarea>${btn("記下", "note:" + q.id)}`)).join("");
+}
+function mindText() {
+  const list = demons(), d = Core.day();
+  return `# 心魔卷 ${d}\n\n玩家：${s.profile.name}｜境界：${C.names[s.level]}｜共 ${list.length} 題\n\n` + list.map(({ q, r, note }) => `## ${q.id}（${q.src}）\n\n- 科別：${cats[q.c]}；難度：${["", "易", "中", "難"][q.d]}；錯 ${r.wrong} 次；最近 ${(r.last || "").slice(0, 10)}\n- 題目：${q.q.replace(/\s+/g, " ").slice(0, 160)}${q.q.length > 160 ? "…" : ""}\n- 我選：${r.pick !== undefined && q.o[r.pick] !== undefined ? letter(r.pick) + ". " + q.o[r.pick] : "未記錄"}\n- 正解：${letter(q.a)}. ${q.o[q.a]}\n- 我不懂：${note || "（未填）"}\n`).join("\n");
+}
+function mindExport(kind) {
+  const text = mindText(), name = `心魔卷_${Core.day()}_${s.profile.name.replace(/[^\p{L}\p{N}_-]/gu, "") || "player"}.md`;
+  if (kind === "mindcopy") return navigator.clipboard?.writeText(text).then(() => toast("已複製"), () => toast("無法複製，請改用下載"));
+  if (kind === "mindfile") {
+    const url = URL.createObjectURL(new Blob([text], { type: "text/markdown" })), link = document.createElement("a");
+    link.href = url; link.download = name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 2e3); return;
+  }
+  const url = `https://github.com/${REPO}/new/main?filename=${encodeURIComponent("心魔/" + name)}&value=${encodeURIComponent(text)}`;
+  if (url.length > 7e3) { toast("內容太長，改為下載；請到 GitHub 的 心魔/ 上傳檔案"); return mindExport("mindfile"); }
+  open(url, "_blank", "noopener");
+}
+function manuals() {
+  if (!XINFA) return panel(`<h2>內功心法</h2><p>尚未載入心法。</p>`);
+  const x = XINFA.find((m) => m.id === manualOpen);
+  if (x) {
+    const n = (x.qids || []).filter((id) => bankMap.has(id)).length;
+    return panel(`${btn("← 心法目錄", "manual:")}<h2>${E(x.title)}</h2><p class="muted">${E(x.date || "")}${x.source ? " · " + E(x.source) : ""}</p><div class="xh">${richText(x.html)}</div>${n ? btn("修煉相關題目 · " + n, "manualquiz:" + x.id, "primary full") : ""}`);
+  }
+  return panel(`<h2>內功心法 · ${XINFA.length} 篇</h2><p class="muted">Claude 依考題與教科書整理的複習講義；心魔卷交給 Claude 後會長出新的心法。</p>${XINFA.map((m) => `<button class="xinfa-item" data-action="manual:${E(m.id)}"><b>${E(m.title)}</b><span class="muted">${E(m.date || "")} · ${(m.qids || []).length} 題</span></button>`).join("")}`);
+}
 function render() {
   if (page === "quiz" && !session) page = "home";
   if (page === "quiz" && session?.mode === "dun" && !session.items[session.i]) page = "dun";
@@ -327,7 +368,7 @@ function render() {
     session.shownFor = session.i + ":" + session.items[session.i]?.id;
     session.shown = Date.now();
   }
-  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end }[page] || home)();
+  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals }[page] || home)();
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.page === page));
   document.querySelector("#nav").hidden = page === "quiz";
   updatePage();
@@ -348,9 +389,9 @@ function render() {
 }
 function validate(b) {
   if (!b || b.version !== 1 || !b.records || !b.events || !b.marks || !Number.isInteger(b.level) || b.level < 0 || b.level > 8) throw Error("存檔格式不符");
-  for (const [id, m] of Object.entries(b.marks)) if (!bankMap.has(id) || !m || typeof m !== "object" || Object.keys(m).some((k) => !["star", "doubt"].includes(k) || typeof m[k] !== "boolean")) throw Error("標記不合法");
+  for (const [id, m] of Object.entries(b.marks)) if (!bankMap.has(id) || !m || typeof m !== "object" || Object.entries(m).some(([k, v]) => k === "note" ? typeof v !== "string" || v.length > 600 : !["star", "doubt"].includes(k) || typeof v !== "boolean")) throw Error("標記不合法");
   for (let [id, r] of Object.entries(b.records)) {
-    if (!bankMap.has(id) || !Number.isSafeInteger(r.right) || r.right < 0 || !Number.isSafeInteger(r.wrong) || r.wrong < 0 || typeof r.first !== "boolean" || typeof r.lastCorrect !== "boolean") throw Error("題目紀錄不合法");
+    if (!bankMap.has(id) || !Number.isSafeInteger(r.right) || r.right < 0 || !Number.isSafeInteger(r.wrong) || r.wrong < 0 || typeof r.first !== "boolean" || typeof r.lastCorrect !== "boolean" || r.pick !== undefined && !(Number.isInteger(r.pick) && r.pick >= 0 && r.pick <= 9)) throw Error("題目紀錄不合法");
   }
   for (let e of Object.values(b.events)) if (!bankMap.has(e.qid) || !Number.isFinite(e.delta) || e.delta < -C.wrong || e.delta > C.eventMax || !/^\d{4}-\d{2}-\d{2}$/.test(e.date)) throw Error("事件不合法");
   const count = (v) => Number.isSafeInteger(v) && v >= 0;
@@ -420,6 +461,27 @@ document.addEventListener("click", (e) => {
     session.result = null;
     save("next");
     go("quiz");
+  } else if (a === "note") {
+    const box = document.querySelector(`textarea.note[data-qid="${CSS.escape(v)}"]`);
+    if (box && bankMap.has(v)) {
+      const text = box.value.trim().slice(0, 600);
+      s.marks[v] = { ...s.marks[v], note: text };
+      save("note", { qid: v, text });
+      toast("已記下");
+    }
+  } else if (a === "mindcopy" || a === "mindfile" || a === "mindgit") {
+    mindExport(a);
+  } else if (a === "manual") {
+    manualOpen = v;
+    render();
+    scrollTo(0, 0);
+  } else if (a === "manualquiz") {
+    const x = XINFA?.find((m) => m.id === v), items = (x?.qids || []).map((id) => bankMap.get(id)).filter(Boolean);
+    if (items.length) {
+      session = { items: Core.order(items, s), i: 0, result: null };
+      save("start");
+      go("quiz");
+    }
   } else if (a === "mark") {
     let id = session.items[session.i].id;
     s.marks[id] ||= {};
@@ -540,6 +602,8 @@ function applyOp(op) {
     op.run.result = { ...res, choice: op.choice };
   } else if (op.type === "mark") {
     s.marks[op.qid] = { ...s.marks[op.qid], [op.flag]: op.value };
+  } else if (op.type === "note") {
+    if (bankMap.has(op.qid) && typeof op.text === "string") s.marks[op.qid] = { ...s.marks[op.qid], note: op.text.slice(0, 600) };
   } else if (op.type === "profile") s.profile = op.profile;
   else if (op.type === "theme") s.theme = op.theme;
   else if (op.type === "upgrade" && s.level + 1 === op.level && Core.xp(s) >= C.levels[op.level]) s.level++;
@@ -626,6 +690,7 @@ async function sync(poll = false) {
   }
 }
 function captureForm() {
+  if (document.activeElement?.matches?.("textarea.note")) return true;
   if (page === "save" && $("#name") && (document.activeElement === $("#name") || $("#name").value !== s.profile.name || $("#root").value !== s.profile.root)) return true;
   return false;
 }
@@ -705,6 +770,14 @@ async function init() {
       if (queue.length) {
         localStorage.setItem(key, JSON.stringify(queue));
         for (const k of others) localStorage.removeItem(k);
+      }
+    } catch {
+    }
+    try {
+      const x = await fetch("/xinfa.json");
+      if (x.ok) {
+        const list = await x.json();
+        if (Array.isArray(list)) XINFA = list.filter((m) => m && typeof m.id === "string" && typeof m.title === "string" && typeof m.html === "string");
       }
     } catch {
     }
