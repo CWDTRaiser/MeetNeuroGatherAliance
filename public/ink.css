@@ -340,3 +340,6 @@ textarea.note{width:100%;box-sizing:border-box;margin:8px 0;padding:10px;border:
 .feat-title{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--accent);border-radius:3px;color:var(--accent);font:600 .85rem var(--serif);letter-spacing:.08em}
 .task.locked b{color:var(--muted)}
 .feat-line{margin:6px 0 2px}.feat-line .feat-title{margin-left:0}
+/* 玩家自己輸入的文字（自創宗門名稱、宗旨）用完整系統字型，避免子集字型缺字造成混字 */
+.user-text,.found input{font-family:"Noto Serif CJK TC","Noto Serif TC","Songti TC","PMingLiU",serif}
+.sect-head{grid-template-columns:1.7fr 1fr 1fr}
