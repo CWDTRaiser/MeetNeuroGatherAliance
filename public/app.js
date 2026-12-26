@@ -43,7 +43,7 @@ function outfit() {
 }
 // 立繪套組：manifest.sets 列出各性別、畫風的資料夾；沒有 sets 時只有目前的古典男版
 function avatarSets() {
-  return WARDROBE?.sets?.length ? WARDROBE.sets : [{ id: "classic-m", name: "古典・男", gender: "m", style: "classic", dir: "avatar" }];
+  return WARDROBE?.sets?.length ? WARDROBE.sets : [{ id: "cute-f", name: "可愛・女", gender: "f", style: "cute", dir: "avatar/cute-f" }];
 }
 function avatarSet() {
   const sets = avatarSets(), g = s.profile.gender, st = s.profile.style;
@@ -856,7 +856,7 @@ async function init() {
     } catch {
     }
     try {
-      const w = await fetch("/avatar/manifest.json");
+      const w = await fetch("/avatar/manifest.json", { cache: "no-cache" });
       if (w.ok) {
         const m = await w.json();
         if (LAYERS.every(([k]) => Array.isArray(m[k])) && m.robe.length && m.hair.length) WARDROBE = m;

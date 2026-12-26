@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="6" fill="#a63123"/><path stroke="#fff9e7" stroke-width="2" d="M20 6l-3 6v14h6V12zM11 24l3 2h12l3-2M20 26v8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<title>神峰問道錄</title>
+<rect x="1" y="1" width="46" height="46" rx="9" fill="#a32d20"/>
+<g fill="#fff4d7">
+<circle cx="35" cy="12" r="4.5"/>
+<path d="M5 36 15 18l4 6L25 6l8 22 3-5 8 13-9-7-5 5-5-18-6 20-4-10Z"/>
+<path d="M6 39q13-5 22-1t14-1q-5 7-17 4T6 39"/>
+</g></svg>

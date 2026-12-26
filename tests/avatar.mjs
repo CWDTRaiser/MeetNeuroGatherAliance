@@ -33,3 +33,14 @@ state.profile={look:'朱衣',pet:'墨鶴'};
 assert.equal(context.outfit().robe,'red');
 assert.equal(context.outfit().pet,'crane');
 console.log(count,'avatar layers checked');
+assert.equal(count,34);
+state.profile={gender:'m',style:'classic',look:'白衣',pet:'墨鶴'};
+assert.equal(context.avatarSet().id,'cute-m');
+assert.match(context.avatar(),/cute-m\/robe_white.png/);
+assert.match(context.avatar(),/cute-m\/pet_crane.png/);
+state.profile.gender='f';
+assert.equal(context.avatarSet().id,'cute-f');
+const news=JSON.parse(read('news.json'));
+for(let level=2;level<=8;level++){
+  assert.ok(news[level].includes('{name}') && news[level].includes('{pronoun}'));
+}
