@@ -109,6 +109,8 @@ function richText(html) {
     if (!ok.has(t)) return inner;
     if (t === "A") { const h = c.getAttribute("href") || ""; return h.startsWith("https://") ? `<a href="${E(h)}" target="_blank" rel="noopener noreferrer">${inner}</a>` : inner; }
     const cls = c.getAttribute("class");
+    // 四欄以上的表在手機上左右滑，不把字擠成一直行
+    if (t === "TABLE") { const n = c.querySelector("tr")?.children.length || 0; return `<div class="tw"><table${n > 3 ? ` class="wide${n > 4 ? " w5" : ""}"` : ""}>${inner}</table></div>`; }
     return `<${t.toLowerCase()}${cls === "caution" || cls === "srcline" ? ` class="${cls}"` : ""}>${inner}</${t.toLowerCase()}>`;
   }).join("");
   return walk(doc.body.firstChild);

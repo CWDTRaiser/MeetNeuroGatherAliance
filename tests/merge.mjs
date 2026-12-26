@@ -95,10 +95,27 @@ assert.equal(old.wallet,Core.C.stones.first);
  Core.answer(s,q,q.a,new Date(2026,11,2,12));
  assert.equal(s.records[q.id].pick,q.a);
 }
+// 110–114 年詳解：每題都有，題目與答案沒被動到，只用畫面支援的標籤
+{
+ const merged=bank.filter(q=>q.k==='board'&&q.y>=110&&q.y<=114);
+ assert.equal(merged.length,1225);
+ for(const q of merged){
+  assert.ok(q.lb&&q.lb.length<=30,q.id+' lb'); assert.ok(q.xh&&q.xh.length>40,q.id+' xh');
+  assert.ok(!/<(script|img|iframe|style)|\son\w+=/i.test(q.xh),q.id);
+  for(const m of q.xh.matchAll(/href="([^"]*)"/g))assert.ok(m[1].startsWith('https://'),q.id);
+ }
+ if(fs.existsSync('bank/board.backup.json')){
+  const before=new Map(JSON.parse(read('bank/board.backup.json')).map(q=>[q.id,q]));
+  for(const q of merged){const o=before.get(q.id);for(const k of ['q','o','a','c','d','f','y','t'])assert.deepEqual(q[k],o[k],q.id+' '+k);}
+ }
+}
 // 內功心法：格式與題號
 {
  const x=JSON.parse(read('public/xinfa.json')), ids=new Set(bank.map(q=>q.id));
  assert.ok(x.length>0);
+ const all=new Set(x.flatMap(m=>m.qids||[]));
+ for(const q of bank)if(q.k==='board')assert.ok(all.has(q.id),q.id+' 沒有任何一篇心法');
+ assert.equal(new Set(x.map(m=>m.id)).size,x.length);
  for(const m of x){ assert.ok(m.id&&m.title&&m.html); for(const id of m.qids||[]) assert.ok(ids.has(id),id); }
 }
 // 每日簽到、每日任務、宗門

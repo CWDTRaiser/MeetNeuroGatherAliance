@@ -318,6 +318,7 @@ textarea.note{width:100%;box-sizing:border-box;margin:8px 0;padding:10px;border:
 .xinfa-item b{font:700 1.08rem var(--serif);letter-spacing:.06em}
 .xh table{border-collapse:collapse;width:100%;font-size:.92em}.xh th,.xh td{border:1px solid var(--line);padding:6px;vertical-align:top}
 .xh ul{padding-left:1.2em}
+.xh .tw{overflow-x:auto;margin:.6em 0}.xh th{text-align:left;white-space:nowrap;background:var(--soft)}@media(max-width:560px){.xh table.wide{min-width:500px}.xh table.w5{min-width:620px}.xh td{overflow-wrap:break-word}}
 
 /* 今日功課、宗門 */
 .daily .row{margin-bottom:6px}
