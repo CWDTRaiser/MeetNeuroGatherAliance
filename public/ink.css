@@ -330,3 +330,13 @@ textarea.note{width:100%;box-sizing:border-box;margin:8px 0;padding:10px;border:
 .sect-head div{display:flex;flex-direction:column;gap:2px}.sect-head b{font:700 1.15rem var(--serif)}
 .ways{grid-template-columns:repeat(4,1fr)}
 @media(max-width:620px){.ways{grid-template-columns:1fr 1fr}}
+
+/* 自創宗門、成就 */
+.found{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.found label{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.found input[type=text],.found input:not([type]){padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;font:inherit}
+.cats-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 10px;margin-bottom:12px}
+.cats-pick label{flex-direction:row;align-items:center;gap:6px;margin:2px 0}
+.feat-title{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--accent);border-radius:3px;color:var(--accent);font:600 .85rem var(--serif);letter-spacing:.08em}
+.task.locked b{color:var(--muted)}
+.feat-line{margin:6px 0 2px}.feat-line .feat-title{margin-left:0}

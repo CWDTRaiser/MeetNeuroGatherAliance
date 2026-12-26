@@ -70,7 +70,7 @@ function wardrobe() {
 function home() {
   const x = Core.xp(s), n = s.level, next = C.levels[n + 1], done = Object.keys(s.records).length, today = Object.values(s.events).filter((e) => e.date === Core.day()).length, wrong = Object.values(s.records).filter((r) => r.lastCorrect === false).length, due = Object.values(s.records).filter((r) => r.lastCorrect && Core.due(r)).length, canResume = resumable(), percent = done / bank.length * 100;
   return `<section class="landscape"><div class="scene"></div><div class="wrap">
- <div class="heroText"><div class="identity"><b>${E(s.profile.name)}</b><span class="seal">${C.titles[n]}</span></div>
+ <div class="heroText"><div class="identity"><b>${E(s.profile.name)}</b><span class="seal">${C.titles[n]}</span></div>${titleName() ? `<div class="feat-line"><span class="feat-title">${E(titleName())}</span></div>` : ""}
  <div class="realm">${C.names[n]}<span>境</span></div>
  <div class="root">${icon("leaf")}${s.profile.root ? E(cats[s.profile.root]) + "靈根" : "未立靈根"}</div>
  <div class="xp"><div><b>靈氣</b><span><strong>${x.toLocaleString()}</strong>${next ? " / " + next.toLocaleString() : ""}</span></div>
@@ -86,7 +86,7 @@ function home() {
  </div>
  ${todayPanel()}
  <h2 class="ways-h"><i></i>修行法門<span></span><time>${icon("stone")} 靈石 ${(s.wallet || 0).toLocaleString()}</time></h2>
- <div class="overview ways">${[["ret", "閉關", "最長 " + (s.retreat?.best || 0) + " 題", "連續作答，靈氣漸增"], ["go:dun", "秘境", Object.values(s.clears || {}).reduce((a, b) => a + b, 0) + " 次通關", "選門探索，各科題目"], ["go:sect", "宗門", s.sect?.id ? Core.SECTS[s.sect.id].name : "尚未拜入", s.sect?.id ? Core.RANKS[s.sect.rank].name + "・貢獻 " + s.sect.contrib : "接任務、換貢獻"], ["go:save", "坊市", "行囊 " + Object.values(Core.bag(s)).reduce((a, b) => a + b, 0) + " 件", "以靈石換符籙丹藥"]].map(([k, name, num, label]) => `<button data-action="${k}" class="quick way ${k.replace("go:", "")}"><div><b>${name}</b><div class="sub">${num}</div><span>${label}</span></div></button>`).join("")}</div>
+ <div class="overview ways">${[["ret", "閉關", "最長 " + (s.retreat?.best || 0) + " 題", "連續作答，靈氣漸增"], ["go:dun", "秘境", Object.values(s.clears || {}).reduce((a, b) => a + b, 0) + " 次通關", "選門探索，各科題目"], ["go:sect", "宗門", s.sect?.id ? Core.sectInfo(s).name : "尚未拜入", s.sect?.id ? Core.RANKS[s.sect.rank].name + "・貢獻 " + s.sect.contrib : "接任務、換貢獻"], ["go:save", "坊市", "行囊 " + Object.values(Core.bag(s)).reduce((a, b) => a + b, 0) + " 件", "以靈石換符籙丹藥"]].map(([k, name, num, label]) => `<button data-action="${k}" class="quick way ${k.replace("go:", "")}"><div><b>${name}</b><div class="sub">${num}</div><span>${label}</span></div></button>`).join("")}</div>
  </div>`;
 }
 function resumable() {
@@ -126,7 +126,7 @@ function stats() {
   });
   let weak = groups.filter((g) => g.p !== null && g.p < 90).sort((a, b) => a.p - b.p)[0];
   const wrongN = Object.values(s.records).filter((r) => r.lastCorrect === false).length;
-  return panel(`<h2>心魔與心法</h2><p class="muted">錯題是心魔；整理成講義後化為內功心法。</p><div class="row">${btn("煉化心魔 · " + wrongN, "go:mind", "primary")}${btn("內功心法" + (XINFA ? " · " + XINFA.length : ""), "go:xinfa")}</div>`) + panel(`<h2>觀心 · 各科掌握度</h2><p class="muted">以最近一次作答計算；未作答不計入正確率。</p>${weak ? btn("補強 " + weak.l, "weak:" + weak.k, "primary full") : ""}${groups.map((g) => `<div class="stat"><strong>${g.l}</strong> · ${g.p === null ? "尚未作答" : g.p + "%"} <span class="muted">${g.done}/${g.n}</span>${bar(g.p || 0)}</div>`).join("")}`) + panel(`<h3>年度首次正確率</h3>${[110, 111, 112, 113, 114, 115].map((y) => {
+  return panel(`<h2>心魔與心法</h2><p class="muted">錯題是心魔；整理成講義後化為內功心法。</p><div class="row">${btn("煉化心魔 · " + wrongN, "go:mind", "primary")}${btn("內功心法" + (XINFA ? " · " + XINFA.length : ""), "go:xinfa")}${btn("成就與稱號 · " + Core.achievements(s).filter((a) => a.done).length, "go:feats")}</div>`) + panel(`<h2>觀心 · 各科掌握度</h2><p class="muted">以最近一次作答計算；未作答不計入正確率。</p>${weak ? btn("補強 " + weak.l, "weak:" + weak.k, "primary full") : ""}${groups.map((g) => `<div class="stat"><strong>${g.l}</strong> · ${g.p === null ? "尚未作答" : g.p + "%"} <span class="muted">${g.done}/${g.n}</span>${bar(g.p || 0)}</div>`).join("")}`) + panel(`<h3>年度首次正確率</h3>${[110, 111, 112, 113, 114, 115].map((y) => {
     let r = bank.filter((q) => q.y === y).map((q) => s.records[q.id]).filter(Boolean);
     return `<p>${y} 年 · ${r.length ? Math.round(r.filter((x) => x.first).length / r.length * 100) + "%" : "尚未作答"}（${r.length}/${bank.filter((q) => q.y === y).length}）</p>`;
   }).join("")}`) + panel(`<h3>近 14 天</h3>${Array.from({ length: 14 }, (_, i) => {
@@ -382,15 +382,24 @@ function todayPanel() {
   const sign = signed ? `<span class="muted">今日已簽到 · 連續 ${s.sign.streak} 天</span>` : st.n ? btn(`簽到（連續第 ${streak} 天）`, "sign", "primary") : `<span class="muted">今天答一題即可簽到</span>`;
   return `<h2 class="ways-h"><i></i>今日功課<span></span><time>連續 7 天得聚靈丹</time></h2><div class="panel daily"><div class="row">${sign}</div>${Core.DAILY.map((t) => taskRow("daily", t, st, d)).join("")}</div>`;
 }
+function titleName() {
+  const id = s.profile.title;
+  return id ? Core.achievements(s).find((a) => a.id === id && a.done)?.name || "" : "";
+}
+function feats() {
+  const list = Core.achievements(s), done = list.filter((a) => a.done);
+  const row = (a) => `<div class="task ${a.done ? "" : "locked"}"><div><b>${E(a.name)}</b><span class="muted">${E(a.text)} · ${a.have} / ${a.need}</span>${bar(a.have / a.need * 100)}</div>${a.done ? (s.profile.title === a.id ? btn("取下", "settitle:") : btn("佩戴", "settitle:" + a.id, "primary")) : ""}</div>`;
+  return panel(`<h2>成就與稱號 · ${done.length} / ${list.length}</h2><p class="muted">達成成就即得稱號，佩戴後會顯示在山門與神道榜。</p>${titleName() ? `<p>目前稱號：<span class="feat-title">${E(titleName())}</span></p>` : ""}`) + panel(`<h3>已達成</h3>${done.length ? done.map(row).join("") : `<p class="muted">還沒有成就。</p>`}`) + panel(`<h3>修行中</h3>${list.filter((a) => !a.done).sort((x, y) => y.have / y.need - x.have / x.need).map(row).join("")}`);
+}
 function sect() {
   const d = Core.day(), st = Core.dayStats(s, d), my = s.sect;
-  if (!my?.id) return panel(`<h2>拜入宗門</h2><p class="muted">入門後每天有宗門任務，完成可換貢獻點；以貢獻晉升內門、核心、真傳弟子。境界夠高還能擔任執事、長老。各宗門的任務偏重不同科別。</p>${Object.entries(Core.SECTS).map(([id, x]) => `<button class="sect-pick" data-action="join:${id}"><b>${x.name}</b><span>${x.motto}</span><span class="muted">${x.cats.map((c) => cats[c]).join("、")}</span></button>`).join("")}<p class="muted">拜入後不能更換。</p>`);
-  const info = Core.SECTS[my.id], rank = Core.RANKS[my.rank], next = Core.RANKS[my.rank + 1], post = Core.POSTS[my.post];
+  if (!my?.id) return panel(`<h2>拜入宗門</h2><p class="muted">入門後每天有宗門任務，完成可換貢獻點；以貢獻晉升內門、核心、真傳弟子。境界夠高還能擔任執事、長老。各宗門的任務偏重不同科別。</p>${Object.entries(Core.SECTS).map(([id, x]) => `<button class="sect-pick" data-action="join:${id}"><b>${x.name}</b><span>${x.motto}</span><span class="muted">${x.cats.map((c) => cats[c]).join("、")}</span></button>`).join("")}<div class="found"><h3>自創宗門</h3><p class="muted">自己取名、定宗旨，選 2–5 個擅長科別；宗門任務會從這些科別出題。</p><label>宗門名稱<input id="sectname" maxlength="12" placeholder="例如：神峰派"></label><label>宗旨<input id="sectmotto" maxlength="24" placeholder="一句話，可留白"></label><div class="label">擅長科別</div><div class="cats-pick">${Object.entries(cats).map(([k, v]) => `<label><input type="checkbox" value="${k}">${v}</label>`).join("")}</div>${btn("開宗立派", "found", "primary full")}</div><p class="muted">拜入或自創後不能更換。</p>`);
+  const info = Core.sectInfo(s), rank = Core.RANKS[my.rank], next = Core.RANKS[my.rank + 1], post = Core.POSTS[my.post];
   const posts = Object.entries(Core.POSTS).map(([id, p]) => {
     const ok = s.level >= p.level && my.rank >= p.rank;
     return my.post === id ? btn(`卸任${p.name}`, "post:") : `<button data-action="post:${id}" ${ok ? "" : "disabled"}>${p.name}<span class="muted">　${C.names[p.level]}境・${Core.RANKS[p.rank].name}・任務貢獻 +${p.bonus * 100}%</span></button>`;
   }).join("");
-  return panel(`<h2>${info.name}</h2><p class="muted">${info.motto}</p><div class="sect-head"><div><span class="muted">身分</span><b>${rank.name}${post ? "・" + post.name : ""}</b></div><div><span class="muted">貢獻</span><b>${my.contrib.toLocaleString()}</b></div><div><span class="muted">簽到俸祿</span><b>${rank.stipend} 靈石</b></div></div>${next ? btn(`以 ${next.cost} 貢獻晉升${next.name}`, "promote:" + (my.rank + 1), my.contrib >= next.cost ? "primary full" : "full") : `<p class="muted">已是真傳弟子。</p>`}`) + panel(`<h3>今日宗門任務</h3>${Core.sectTasks(s, d).map((t) => taskRow("sect", t, st, d)).join("")}<p class="muted">任務每天更換；位階越高、擔任職位，任務越多。</p>`) + panel(`<h3>宗門職位</h3><div class="posts">${posts}</div>`);
+  return panel(`<h2>${E(info.name)}</h2><p class="muted">${E(info.motto || "")}${my.id === "custom" ? "　·　擅長：" + info.cats.map((c) => cats[c]).join("、") : ""}</p><div class="sect-head"><div><span class="muted">身分</span><b>${my.id === "custom" ? "宗主・" : ""}${rank.name}${post ? "・" + post.name : ""}</b></div><div><span class="muted">貢獻</span><b>${my.contrib.toLocaleString()}</b></div><div><span class="muted">簽到俸祿</span><b>${rank.stipend} 靈石</b></div></div>${next ? btn(`以 ${next.cost} 貢獻晉升${next.name}`, "promote:" + (my.rank + 1), my.contrib >= next.cost ? "primary full" : "full") : `<p class="muted">已是真傳弟子。</p>`}`) + panel(`<h3>今日宗門任務</h3>${Core.sectTasks(s, d).map((t) => taskRow("sect", t, st, d)).join("")}<p class="muted">任務每天更換；位階越高、擔任職位，任務越多。</p>`) + panel(`<h3>宗門職位</h3><div class="posts">${posts}</div>`);
 }
 function render() {
   if (page === "quiz" && !session) page = "home";
@@ -399,7 +408,7 @@ function render() {
     session.shownFor = session.i + ":" + session.items[session.i]?.id;
     session.shown = Date.now();
   }
-  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals, sect }[page] || home)();
+  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals, sect, feats }[page] || home)();
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.page === page));
   document.querySelector("#nav").hidden = page === "quiz";
   updatePage();
@@ -433,8 +442,10 @@ function validate(b) {
   }
   if (b.owned !== undefined && (!b.owned || typeof b.owned !== "object" || Object.entries(b.owned).some(([k, n]) => !/^(robe|hair|gear|pet|aura):[a-z0-9_-]{1,24}$/.test(k) || n !== 1))) throw Error("造型紀錄不合法");
   const day = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
-  if (b.sect !== undefined && (!b.sect || !(b.sect.id in Core.SECTS) || !day(b.sect.joined) || !count(b.sect.contrib) || !Number.isInteger(b.sect.rank) || b.sect.rank < 0 || b.sect.rank >= Core.RANKS.length || !(b.sect.post === "" || b.sect.post in Core.POSTS))) throw Error("宗門紀錄不合法");
-  if (b.sign !== undefined && (!b.sign || !day(b.sign.last) || !count(b.sign.streak) || !count(b.sign.total))) throw Error("簽到紀錄不合法");
+  if (b.sect !== undefined && (!b.sect || !(b.sect.id in Core.SECTS || b.sect.id === "custom" && Core.validCustom(b.sect.custom)) || !day(b.sect.joined) || !count(b.sect.contrib) || !Number.isInteger(b.sect.rank) || b.sect.rank < 0 || b.sect.rank >= Core.RANKS.length || !(b.sect.post === "" || b.sect.post in Core.POSTS))) throw Error("宗門紀錄不合法");
+  if (b.sign !== undefined && (!b.sign || !day(b.sign.last) || !count(b.sign.streak) || !count(b.sign.total) || b.sign.best !== undefined && !count(b.sign.best))) throw Error("簽到紀錄不合法");
+  if (b.combo !== undefined && (!b.combo || !count(b.combo.cur) || !count(b.combo.best))) throw Error("連對紀錄不合法");
+  if (b.profile.title !== undefined && (typeof b.profile.title !== "string" || b.profile.title.length > 40)) throw Error("稱號不合法");
   if (b.done !== undefined && (!b.done || typeof b.done !== "object" || Object.entries(b.done).some(([k, n]) => !/^\d{4}-\d{2}-\d{2}:(daily|sect):[a-z0-9]{1,12}$/.test(k) || n !== 1))) throw Error("任務紀錄不合法");
   if (b.retreat !== undefined && (!b.retreat || !count(b.retreat.n) || !count(b.retreat.at) || !count(b.retreat.best || 0))) throw Error("閉關紀錄不合法");
 }
@@ -498,6 +509,12 @@ document.addEventListener("click", (e) => {
     go("quiz");
   } else if (a === "join") {
     if (Core.apply.join(s, { sect: v, date: Core.day() })) { save("join", { sect: v, date: Core.day() }); toast("拜入" + Core.SECTS[v].name); render(); }
+  } else if (a === "found") {
+    const custom = { name: document.querySelector("#sectname")?.value.trim() || "", motto: document.querySelector("#sectmotto")?.value.trim() || "", cats: [...document.querySelectorAll(".cats-pick input:checked")].map((x) => x.value) };
+    if (!Core.validCustom(custom)) toast("名稱至少 2 字，擅長科別選 2–5 個");
+    else if (Core.apply.join(s, { sect: "custom", date: Core.day(), custom })) { save("join", { sect: "custom", date: Core.day(), custom }); toast("開宗立派：" + custom.name); render(); }
+  } else if (a === "settitle") {
+    if (Core.apply.title(s, { id: v || "" })) { save("title", { id: v || "" }); toast(v ? "稱號：" + titleName() : "已取下稱號"); render(); }
   } else if (a === "sign") {
     const d = Core.day(), before = Object.values(Core.bag(s)).reduce((x, y) => x + y, 0);
     if (Core.apply.sign(s, { date: d })) { save("sign", { date: d }); toast(`簽到成功 · 連續 ${s.sign.streak} 天${Object.values(Core.bag(s)).reduce((x, y) => x + y, 0) > before ? "，得聚靈丹" : ""}`); render(); }
@@ -611,7 +628,7 @@ document.addEventListener("click", (e) => {
     let url = URL.createObjectURL(new Blob([JSON.stringify(s, null, 2)], { type: "application/json" }));
     let link = document.createElement("a");
     link.href = url;
-    link.download = "神峰問道-" + Core.day() + ".json";
+    link.download = "神峰問道錄-" + Core.day() + ".json";
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1e3);
   }
@@ -746,7 +763,7 @@ async function sync(poll = false) {
   }
 }
 function captureForm() {
-  if (document.activeElement?.matches?.("textarea.note")) return true;
+  if (document.activeElement?.matches?.("textarea.note, .found input")) return true;
   if (page === "save" && $("#name") && (document.activeElement === $("#name") || $("#name").value !== s.profile.name || $("#root").value !== s.profile.root)) return true;
   return false;
 }

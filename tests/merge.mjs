@@ -132,4 +132,22 @@ assert.equal(old.wallet,Core.C.stones.first);
  for(let i=0;i<7;i++){ const ds=Core.day(day); Core.answer(z,qs[i],qs[i].a,day); assert.ok(Core.apply.sign(z,{date:ds})); day=new Date(+day+864e5); }
  assert.equal(z.sign.streak,7); assert.equal(z.bag.qi,1);
 }
-console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe, demons, manuals, sect & daily');
+// 自創宗門、成就與稱號
+{
+ Core.useBank(new Map(bank.map(q=>[q.id,q])));
+ const s=Core.fresh(), d='2026-12-27';
+ assert.equal(Core.apply.join(s,{sect:'custom',date:d,custom:{name:'神',motto:'',cats:['move','epi']}}),false); // 名稱太短
+ assert.equal(Core.apply.join(s,{sect:'custom',date:d,custom:{name:'神峰派',motto:'',cats:['move']}}),false);  // 科別太少
+ assert.equal(Core.apply.join(s,{sect:'custom',date:d,custom:{name:'神峰派',motto:'問道不輟',cats:['move','epi']}}),true);
+ assert.equal(Core.sectInfo(s).name,'神峰派');
+ const t=Core.sectTasks(s,d).filter(x=>x.need.cat); assert.ok(t.length && t.every(x=>['move','epi'].includes(x.need.cat)));
+ const qs=bank.filter(q=>q.c==='move').slice(0,50), now=new Date(2026,11,27,12);
+ assert.equal(Core.apply.title(s,{id:'combo10'}),false);
+ for(const q of qs) Core.answer(s,q,q.a,now);
+ const ach=Object.fromEntries(Core.achievements(s).map(x=>[x.id,x]));
+ assert.ok(ach['cat50-move'].done && ach.combo30.done && !ach.ok100.done);
+ assert.equal(s.combo.best,50);
+ assert.equal(Core.apply.title(s,{id:'cat50-move'}),true); assert.equal(s.profile.title,'cat50-move');
+ Core.answer(s,qs[0],-1,now); assert.equal(s.combo.cur,0); assert.equal(s.combo.best,50);
+}
+console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe, demons, manuals, sect & daily, custom sect, achievements');

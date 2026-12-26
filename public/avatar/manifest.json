@@ -118,13 +118,6 @@
       "gender": "m",
       "style": "cute",
       "dir": "avatar/cute-m"
-    },
-    {
-      "id": "classic-m",
-      "name": "古典・男",
-      "gender": "m",
-      "style": "classic",
-      "dir": "avatar"
     }
   ]
 }

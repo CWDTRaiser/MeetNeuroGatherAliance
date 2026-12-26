@@ -1,4 +1,4 @@
-// 神峰問道｜遊戲規則核心。只做計算，不碰畫面與網路，瀏覽器與測試共用。
+// 神峰問道錄｜遊戲規則核心。只做計算，不碰畫面與網路，瀏覽器與測試共用。
 // 存檔仍是 version 1：以下新增的欄位都是選填，舊存檔缺少時一律視為預設值。
 //   wallet 靈石、bag 道具數、buffs 生效中的丹藥、retreat 閉關連續題數、
 //   dun 進行中的秘境、clears 各秘境通關次數
@@ -41,6 +41,10 @@ const Core = (() => {
     xuanji: { name: '玄機閣', motto: '觀腦波電流，推演天機', cats: ['epi', 'lab', 'sleep', 'head'] },
     baicao: { name: '百草谷', motto: '調和筋脈，溫養神識', cats: ['nm', 'imm', 'move', 'dem', 'ped'] },
   };
+  // 自創宗門：名稱、宗旨與擅長科別由玩家決定
+  const sectInfo = (s) => s.sect?.id === 'custom' ? s.sect.custom : SECTS[s.sect?.id];
+  const validCustom = (c) => !!c && typeof c.name === 'string' && c.name.trim().length >= 2 && c.name.length <= 12 && typeof c.motto === 'string' && c.motto.length <= 24
+    && Array.isArray(c.cats) && c.cats.length >= 2 && c.cats.length <= 5 && new Set(c.cats).size === c.cats.length && c.cats.every((k) => k in cats);
   const RANKS = [
     { name: '外門弟子', cost: 0, stipend: 10, tasks: 2 },
     { name: '內門弟子', cost: 200, stipend: 20, tasks: 3 },
@@ -60,6 +64,41 @@ const Core = (() => {
   ];
   const SIGN = { stones: 10, week: 'qi' };
   const seeded = (str) => { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; };
+  // ── 成就與稱號：全部由存檔算出，只存玩家選用的稱號 ──
+  const SHORT = { vasc: '腦血', epi: '癲癇', move: '動障', dem: '失智', nm: '神肌', imm: '免疫', head: '頭暈', inf: '感染', loc: '定位', crit: '重症', ped: '兒神', lab: '電生理', sleep: '睡眠' };
+  function achievements(s) {
+    const recs = Object.entries(s.records || {}), byCat = {}, okCat = {};
+    let answered = 0, correct = 0;
+    for (const [id, r] of recs) {
+      const q = BANK?.get(id), n = (r.right || 0) + (r.wrong || 0);
+      answered += n; correct += r.right || 0;
+      if (q) { byCat[q.c] = (byCat[q.c] || 0) + n; okCat[q.c] = (okCat[q.c] || 0) + (r.right || 0); }
+    }
+    const clears = s.clears || {}, totalClear = Object.values(clears).reduce((a, b) => a + b, 0);
+    const out = [];
+    const add = (id, name, text, have, need) => out.push({ id, name, text, have: Math.min(have, need), need, done: have >= need });
+    for (const k of Object.keys(cats)) {
+      add(`cat50-${k}`, `${SHORT[k]}行者`, `${cats[k]}作答 50 題`, byCat[k] || 0, 50);
+      add(`cat100-${k}`, `${SHORT[k]}真人`, `${cats[k]}答對 100 題`, okCat[k] || 0, 100);
+    }
+    add('ok100', '小有所成', '累計答對 100 題', correct, 100);
+    add('ok500', '博聞強記', '累計答對 500 題', correct, 500);
+    add('ok1000', '學究天人', '累計答對 1000 題', correct, 1000);
+    add('n2000', '書山有路', '累計作答 2000 次', answered, 2000);
+    add('combo10', '心如止水', '連續答對 10 題', s.combo?.best || 0, 10);
+    add('combo30', '一氣呵成', '連續答對 30 題', s.combo?.best || 0, 30);
+    add('combo50', '勢如破竹', '連續答對 50 題', s.combo?.best || 0, 50);
+    add('sign7', '晨鐘暮鼓', '連續簽到 7 天', s.sign?.best || s.sign?.streak || 0, 7);
+    add('sign30', '寒暑不輟', '連續簽到 30 天', s.sign?.best || s.sign?.streak || 0, 30);
+    add('dun1', '秘境行者', '通關任一秘境', totalClear, 1);
+    add('dun10', '踏遍山河', '秘境通關 10 次', totalClear, 10);
+    add('war6', '百戰不殆', '110–115 年古戰場全數通關', ['y110', 'y111', 'y112', 'y113', 'y114', 'y115'].filter((k) => clears[k]).length, 6);
+    add('lv4', '元嬰老怪', '突破至元嬰境', s.level, 4);
+    add('lv5', '化神大佬', '突破至化神境', s.level, 5);
+    add('ret50', '坐忘', '閉關連續作答 50 題', s.retreat?.best || 0, 50);
+    add('sect3', '真傳在身', '晉升真傳弟子', s.sect?.rank || 0, 3);
+    return out;
+  }
   let BANK = null;
   const useBank = (map) => { BANK = map; };
   function dayStats(s, date) {
@@ -74,7 +113,7 @@ const Core = (() => {
     return st;
   }
   function sectTasks(s, date) {
-    const sect = SECTS[s.sect?.id];
+    const sect = sectInfo(s);
     if (!sect) return [];
     const r = seeded(date + s.sect.id), pick = (a) => a[Math.floor(r() * a.length)], list = [];
     const cat = pick(sect.cats), cat2 = pick(sect.cats.filter((c) => c !== cat)), year = 110 + Math.floor(r() * 6);
@@ -134,6 +173,8 @@ const Core = (() => {
       s.retreat = { n, at: +now, best: Math.max(s.retreat?.best || 0, n) };
     }
     if (Number.isInteger(choice) && choice >= 0 && choice <= 9) r.pick = choice;
+    const cb = s.combo || { cur: 0, best: 0 };
+    cb.cur = correct ? cb.cur + 1 : 0; cb.best = Math.max(cb.best, cb.cur); s.combo = cb;
     if (r.first === null) r.first = correct;
     r.lastCorrect = correct; r.last = now.toISOString(); s.records[q.id] = r;
     let id = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
@@ -210,15 +251,26 @@ const Core = (() => {
       if (s.owned?.[key] || (s.wallet || 0) < price) return false;
       s.wallet = (s.wallet || 0) - price; (s.owned ||= {})[key] = 1; return true;
     },
-    join(s, { sect, date }) {
-      if (!SECTS[sect] || s.sect?.id || !/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return false;
+    join(s, { sect, date, custom }) {
+      if (s.sect?.id || !/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return false;
+      if (sect === 'custom') {
+        if (!validCustom(custom)) return false;
+        s.sect = { id: 'custom', joined: date, contrib: 0, rank: 0, post: '', custom: { name: custom.name.trim(), motto: custom.motto.trim(), cats: [...custom.cats] } };
+        return true;
+      }
+      if (!SECTS[sect]) return false;
       s.sect = { id: sect, joined: date, contrib: 0, rank: 0, post: '' };
+      return true;
+    },
+    title(s, { id }) {
+      if (id && !achievements(s).some((a) => a.id === id && a.done)) return false;
+      s.profile = { ...s.profile, title: id || '' };
       return true;
     },
     sign(s, { date }) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || s.sign?.last === date || dayStats(s, date).n < 1) return false;
       const streak = signStreak(s, date), stipend = s.sect?.id ? RANKS[s.sect.rank || 0].stipend : 0;
-      s.sign = { last: date, streak, total: (s.sign?.total || 0) + 1 };
+      s.sign = { last: date, streak, total: (s.sign?.total || 0) + 1, best: Math.max(s.sign?.best || 0, streak) };
       s.wallet = (s.wallet || 0) + SIGN.stones + stipend;
       if (streak % 7 === 0) bag(s)[SIGN.week]++;
       return true;
@@ -255,6 +307,6 @@ const Core = (() => {
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
-  return { SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+  return { sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
