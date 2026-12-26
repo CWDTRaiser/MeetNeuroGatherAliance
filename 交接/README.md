@@ -17,3 +17,7 @@
 
 - `main`：Sites 版 v0.1 ＋ 合併版功能（閉關、天劫、依境界分配難度、秘境、坊市道具）＋ 字型修正。說明見根目錄 `MERGE_NOTES.md`。
 - 待辦見 `交接/待辦.md`。
+
+## Sites 發布紀錄
+
+每次部署先核對 GitHub main 和 Sites 現行版本，保留站內專屬資料。執行 tests 下的 auth、game、merge、avatar，建置後跑 release。確認部署成功後，將日期、版本、GitHub 與 Sites 來源 SHA、變更、測試和待驗收項目寫入 [版本更新紀錄](版本更新紀錄.md)，最新放最上面。題庫、附圖與金鑰不進 GitHub。

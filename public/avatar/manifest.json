@@ -103,5 +103,28 @@
       "price": 0
     }
   ],
-  "aura": []
+  "aura": [],
+  "sets": [
+    {
+      "id": "cute-f",
+      "name": "可愛・女",
+      "gender": "f",
+      "style": "cute",
+      "dir": "avatar/cute-f"
+    },
+    {
+      "id": "cute-m",
+      "name": "可愛・男",
+      "gender": "m",
+      "style": "cute",
+      "dir": "avatar/cute-m"
+    },
+    {
+      "id": "classic-m",
+      "name": "古典・男",
+      "gender": "m",
+      "style": "classic",
+      "dir": "avatar"
+    }
+  ]
 }
