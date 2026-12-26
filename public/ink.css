@@ -285,6 +285,7 @@ nav [data-page=dun]:before{content:"";width:1.36em;height:1.36em;background:curr
 .dunCard[data-action='enter:pulse']{--painting:url('/ink/pulse.webp')}
 .dunCard[data-action='enter:fire']{--painting:url('/ink/fire.webp')}
 .dunCard[data-action='enter:child']{--painting:url('/ink/child.webp')}
+.dunCard[data-action='enter:y115']{--painting:url('/ink/y115.webp')}
 .dunCard[data-action='enter:y114']{--painting:url('/ink/y114.webp')}
 .dunCard[data-action='enter:y113']{--painting:url('/ink/y113.webp')}
 .dunCard[data-action='enter:y112']{--painting:url('/ink/y112.webp')}
