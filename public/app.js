@@ -162,7 +162,7 @@ function stats() {
   }).join("")}`);
 }
 function settings() {
-  return panel(`<h2>洞府 · 角色</h2><div class="avatar">${avatar()}</div><label>道號<input id="name" type="text" maxlength="32" value="${E(s.profile.name)}"></label><label>本命靈根 <select id="root"><option value="">未選擇</option>${Object.entries(cats).map(([k, l]) => `<option value="${k}" ${s.profile.root === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>${btn(`成就與稱號 · ${Core.achievements(s).filter((a) => a.done).length}${titleName() ? "（佩戴：" + E(titleName()) + "）" : ""}`, "go:feats", "full")}${wardrobe()}<p class="muted">${WARDROBE ? "造型隨境界解鎖，部分可在此以靈石購得。" : "白衣：煉氣；墨鶴：築基；朱衣：金丹。"}</p>${btn("儲存角色", "profile", "primary full")}`) + shop() + panel(`<h3>存檔管理</h3><p>已登入 ${E(account)}。使用同一個 ChatGPT 帳號即可跨裝置續玩。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`);
+  return panel(`<h2>洞府 · 角色</h2><div class="avatar">${avatar()}</div><label>道號<input id="name" type="text" maxlength="32" value="${E(s.profile.name)}"></label><label>本命靈根 <select id="root"><option value="">未選擇</option>${Object.entries(cats).map(([k, l]) => `<option value="${k}" ${s.profile.root === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>${btn(`成就與稱號 · ${Core.achievements(s).filter((a) => a.done).length}${titleName() ? "（佩戴：" + E(titleName()) + "）" : ""}`, "go:feats", "full")}${wardrobe()}<p class="muted">${WARDROBE ? "造型隨境界解鎖，部分可在此以靈石購得。" : "白衣：煉氣；墨鶴：築基；朱衣：金丹。"}</p>${btn("儲存角色", "profile", "primary full")}`) + shop();
 }
 
 // ── 合併版新增：閉關、天劫、秘境、坊市 ──
@@ -480,10 +480,10 @@ async function testNotification() {
   const button = document.querySelector('[data-action="enableNotice"]');
   if (button && window.Notification?.permission === "granted") button.textContent = "傳送測試通知";
 }
-// 設定（右下角齒輪）：開發人員工具集中在這裡，正式玩法不放測試按鈕
+// 系統（標題列齒輪）：存檔、題庫來源、開發人員工具；正式玩法不放測試按鈕
 function gear() {
   const inv = s.sect?.id ? panel(`<h3>測試：宗門緊急任務</h3><p class="muted">手動觸發一次入侵，獎懲與正式版相同。觸發後會跳出通知，${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，逾時扣 ${Core.INVADE.penalty} 靈氣。</p>${s.invasion?.status === "active" ? btn("迎戰入侵中的異獸", "invgo", "primary full") : `<div class="row">${btn("立即入侵", "invade:0", "primary")}${btn("10 秒後入侵", "invade:10")}</div><p class="muted">選「10 秒後」可先切到別的 App 或關螢幕，看通知會不會跳出來。</p>`}`) : panel(`<h3>測試：宗門緊急任務</h3><p class="muted">先拜入宗門才能測試異獸入侵。</p>`);
-  return panel(`<h2>設定</h2><div class="row">${btn(s.theme === "dark" ? "改為淺色" : "改為深色", "themeset")}</div>`) + `<h2 class="dev-h">開發人員</h2><p class="muted">以下為測試工具，正式玩法不需要使用。</p>` + notificationPanel() + inv;
+  return `<h2 class="sys-h">系統</h2>` + panel(`<h3>存檔管理</h3><p>已登入 ${E(account)}。使用同一個 ChatGPT 帳號即可跨裝置續玩。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`) + `<h2 class="dev-h">開發人員</h2><p class="muted">以下為測試工具，正式玩法不需要使用。</p>` + notificationPanel() + inv;
 }
 function sect() {
   const d = Core.day(), st = Core.dayStats(s, d), my = s.sect;
@@ -623,10 +623,10 @@ function render() {
   invExpire();
   document.body.classList?.toggle("invaded", page === "quiz" && session?.mode === "inv");
   app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals, sect, feats, gear }[page] || home)();
-  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.page === page));
+  document.querySelectorAll("nav button, .tools [data-page]").forEach((b) => b.classList.toggle("active", b.dataset.page === (page === "filter" ? "home" : page)));
   document.querySelector("#nav").hidden = page === "quiz";
   updatePage();
-  if (page === "save") {
+  if (page === "gear") {
     document.querySelector("#import").onchange = async (e) => {
       try {
         let b = JSON.parse(await e.target.files[0].text());
@@ -769,9 +769,6 @@ document.addEventListener("click", (e) => {
     const at = Date.now();
     if (Core.apply.shield(s, { at })) { save("shield", { at }); toast("宗門大陣已啟動"); render(); invShieldPush(); }
     else toast((s.wallet || 0) < Core.SHIELD.price ? "靈石不足" : "大陣最多預存 " + Core.SHIELD.max + " 天");
-  } else if (a === "themeset") {
-    document.querySelector("#theme").click();
-    render();
   } else if (a === "invon") {
     invTurnOn();
   } else if (a === "invoff") {

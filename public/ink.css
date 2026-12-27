@@ -22,8 +22,9 @@ nav button:hover,.tools button:hover{color:var(--accent)}
 .tools{gap:20px}
 .tools button{font-size:.91rem;gap:7px;color:var(--muted);justify-content:center}
 #cloud[data-ok=false]{color:var(--accent)}
-#theme{width:44px;color:var(--ink);font-size:1.05rem;position:relative}
-#theme:before{content:"";width:1px;height:19px;position:absolute;left:-4px;background:var(--line)}
+#sys,#theme{width:44px;color:var(--ink);font-size:1.05rem;position:relative}
+#sys:before{content:"";width:1px;height:19px;position:absolute;left:-4px;background:var(--line)}
+.tools #theme{margin-left:-14px}
 main{padding:32px 20px 125px;max-width:900px}
 [data-page=home] main{padding:0 0 60px;max-width:none}
 .landscape{isolation:isolate;position:relative;min-height:clamp(435px,36vw,585px);display:grid;align-items:center;overflow:hidden}
@@ -143,8 +144,9 @@ button.primary,.panel button.primary:hover:not(:disabled){background:#a22e20;col
  .brand{font-size:1.55rem;gap:5px;letter-spacing:.06em}
  .brand img{width:23px;height:23px}
  #cloud{font-size:.83rem;gap:4px}
- #theme{width:32px}
- #theme:before{left:-6px}
+ #sys,#theme{width:32px}
+ #sys:before{left:-6px}
+ .tools #theme{margin-left:-12px}
  main{padding:18px 14px calc(100px + env(safe-area-inset-bottom))}
  .landscape{min-height:0}
  .scene:before{background-size:auto 100%;background-position:74% center;inset:0 0 15% 0}
@@ -355,7 +357,6 @@ body.invaded main:before{content:"山門遭異獸入侵";display:block;text-alig
 .sect-art{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:5px;margin-bottom:10px}
 /* 上一題／先寫下一題 */
 .qnav{gap:8px;margin:2px 0 10px}.qnav button{flex:1;padding:8px 10px;font-size:.92rem}
-/* 設定齒輪：導覽列最右邊，窄一點 */
-nav .gear{flex:0 0 auto;margin-left:auto;padding-left:12px;padding-right:12px}
-@media(max-width:620px){nav .gear{flex:.7 1 0;margin-left:0;padding-left:0;padding-right:0}}
-.dev-h{margin-top:26px}
+/* 系統齒輪：標題列右側、深淺色旁 */
+#sys.active{color:var(--accent)}
+.sys-h{margin:4px 0 14px}.dev-h{margin-top:26px}
