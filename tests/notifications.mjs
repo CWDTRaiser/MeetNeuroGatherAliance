@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const src=fs.readFileSync('public/app.js','utf8');
+const calls=[], events={}, Notification={permission:'default',async requestPermission(){this.permission='granted'}};
+const ctx={window:{Notification},Notification,navigator:{serviceWorker:{ready:Promise.resolve({showNotification:(t,o)=>calls.push(o)})}},setTimeout:()=>{},document:{querySelector:()=>null}};
+vm.runInNewContext(src.slice(src.indexOf('function notificationPanel'),src.indexOf('function sect()'))+src.slice(src.indexOf('async function notify('),src.indexOf('async function invadeTest')),ctx);
+await ctx.testNotification();
+assert.equal(calls[0].data.url,'/');
+Notification.permission='denied';
+await ctx.testNotification();
+assert.equal(calls.length,1);
+let message,opened,windows=[{url:'https://example.org/',focus:async()=>{},postMessage:m=>message=m}];
+vm.runInNewContext(fs.readFileSync('public/sw.js','utf8'),{URL,self:{location:{origin:'https://example.org'},addEventListener:(k,f)=>events[k]=f,clients:{matchAll:async()=>windows,openWindow:u=>opened=u}}});
+async function click(url){let job;events.notificationclick({notification:{data:{url},close(){}},waitUntil:p=>job=p});await job}
+await click('/');
+assert.equal(message,undefined);
+await click('/?invade=1');
+assert.equal(message.type,'invade');
+windows=[];
+await click('/?invade=1');
+assert.equal(opened,'https://example.org/?invade=1');
+console.log('Notification mocks passed');

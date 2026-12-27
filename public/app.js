@@ -406,15 +406,31 @@ function feats() {
   const row = (a) => `<div class="task ${a.done ? "" : "locked"}"><div><b>${E(a.name)}</b><span class="muted">${E(a.text)} · ${a.have} / ${a.need}</span>${bar(a.have / a.need * 100)}</div>${a.done ? (s.profile.title === a.id ? btn("取下", "settitle:") : btn("佩戴", "settitle:" + a.id, "primary")) : ""}</div>`;
   return panel(`${btn("← 洞府", "go:save")}<h2>成就與稱號 · ${done.length} / ${list.length}</h2><p class="muted">達成成就即得稱號，佩戴後會顯示在山門與神道榜。</p>${titleName() ? `<p>目前稱號：<span class="feat-title">${E(titleName())}</span></p>` : ""}`) + panel(`<h3>已達成</h3>${done.length ? done.map(row).join("") : `<p class="muted">還沒有成就。</p>`}`) + panel(`<h3>修行中</h3>${list.filter((a) => !a.done).sort((x, y) => y.have / y.need - x.have / x.need).map(row).join("")}`);
 }
+function notificationPanel() {
+  const permission = window.Notification?.permission;
+  const help = !permission ? "此環境無法使用通知。iPhone 請用 Safari 加入主畫面，再從主畫面開啟。" :
+    permission === "denied" ? "通知已封鎖。請在系統通知或瀏覽器網站設定中允許，再重新載入。" :
+    permission === "granted" ? "此裝置已允許通知。" : "開啟後會傳送一則測試通知，不會觸發入侵或扣靈氣。";
+  return panel(`<h3>宗門通知</h3><p role="status" id="notice-state">${help}</p>${permission && permission !== "denied" ? btn(permission === "granted" ? "傳送測試通知" : "開啟通知", "enableNotice", "primary full") : ""}<p class="muted">僅限本機。關閉遊戲後不會發送，切到背景時可能延遲。</p>`);
+}
+async function testNotification() {
+  const ok = await notify("神峰問道錄", "宗門通知測試成功，無須應戰。", "/");
+  const el = document.querySelector("#notice-state");
+  if (!el) return;
+  el.textContent = ok ? "已送出測試通知，請查看通知中心。" :
+    window.Notification?.permission === "granted" ? "已授權但無法送出。請確認網路，重新載入後再試。" : "尚未授權。請在系統或網站設定中允許通知。";
+  const button = document.querySelector('[data-action="enableNotice"]');
+  if (button && window.Notification?.permission === "granted") button.textContent = "傳送測試通知";
+}
 function sect() {
   const d = Core.day(), st = Core.dayStats(s, d), my = s.sect;
-  if (!my?.id) return panel(`<h2>拜入宗門</h2><p class="muted">入門後每天有宗門任務，完成可換貢獻點；以貢獻晉升內門、核心、真傳弟子。境界夠高還能擔任執事、長老。各宗門的任務偏重不同科別。</p>${Object.entries(Core.SECTS).map(([id, x]) => `<button class="sect-pick" data-action="join:${id}"><b>${x.name}</b><span>${x.motto}</span><span class="muted">${x.cats.map((c) => cats[c]).join("、")}</span></button>`).join("")}<div class="found"><h3>自創宗門</h3><p class="muted">自己取名、定宗旨，選 2–5 個擅長科別；宗門任務會從這些科別出題。</p><label>宗門名稱<input id="sectname" maxlength="12" placeholder="例如：神峰派"></label><label>宗旨<input id="sectmotto" maxlength="24" placeholder="一句話，可留白"></label><div class="label">擅長科別</div><div class="cats-pick">${Object.entries(cats).map(([k, v]) => `<label><input type="checkbox" value="${k}">${v}</label>`).join("")}</div>${btn("開宗立派", "found", "primary full")}</div><p class="muted">拜入或自創後不能更換。</p>`);
+  if (!my?.id) return notificationPanel() + panel(`<h2>拜入宗門</h2><p class="muted">入門後每天有宗門任務，完成可換貢獻點；以貢獻晉升內門、核心、真傳弟子。境界夠高還能擔任執事、長老。各宗門的任務偏重不同科別。</p>${Object.entries(Core.SECTS).map(([id, x]) => `<button class="sect-pick" data-action="join:${id}"><img class="sect-art" alt="" src="/ink/sect-${id}.webp"><b>${x.name}</b><span>${x.motto}</span><span class="muted">${x.cats.map((c) => cats[c]).join("、")}</span></button>`).join("")}<div class="found"><img class="sect-art" alt="" src="/ink/sect-custom.webp"><h3>自創宗門</h3><p class="muted">自己取名、定宗旨，選 2–5 個擅長科別；宗門任務會從這些科別出題。</p><label>宗門名稱<input id="sectname" maxlength="12" placeholder="例如：神峰派"></label><label>宗旨<input id="sectmotto" maxlength="24" placeholder="一句話，可留白"></label><div class="label">擅長科別</div><div class="cats-pick">${Object.entries(cats).map(([k, v]) => `<label><input type="checkbox" value="${k}">${v}</label>`).join("")}</div>${btn("開宗立派", "found", "primary full")}</div><p class="muted">拜入或自創後不能更換。</p>`);
   const info = Core.sectInfo(s), rank = Core.RANKS[my.rank], next = Core.RANKS[my.rank + 1], post = Core.POSTS[my.post];
   const posts = Object.entries(Core.POSTS).map(([id, p]) => {
     const ok = s.level >= p.level && my.rank >= p.rank;
     return my.post === id ? btn(`卸任${p.name}`, "post:") : `<button data-action="post:${id}" ${ok ? "" : "disabled"}>${p.name}<span class="muted">　${C.names[p.level]}境・${Core.RANKS[p.rank].name}・任務貢獻 +${p.bonus * 100}%</span></button>`;
   }).join("");
-  return panel(`<h2 class="user-text">${E(info.name)}</h2><p class="muted"><span class="user-text">${E(info.motto || "")}</span>${my.id === "custom" ? "　·　擅長：" + info.cats.map((c) => cats[c]).join("、") : ""}</p><div class="sect-head"><div><span class="muted">身分</span><b>${rank.name}${post ? "・" + post.name : ""}</b></div><div><span class="muted">貢獻</span><b>${my.contrib.toLocaleString()}</b></div><div><span class="muted">簽到俸祿</span><b>${rank.stipend} 靈石</b></div></div>${next ? btn(`以 ${next.cost} 貢獻晉升${next.name}`, "promote:" + (my.rank + 1), my.contrib >= next.cost ? "primary full" : "full") : `<p class="muted">已是真傳弟子。</p>`}`) + panel(`<h3>今日宗門任務</h3>${Core.sectTasks(s, d).map((t) => taskRow("sect", t, st, d)).join("")}<p class="muted">任務每天更換；位階越高、擔任職位，任務越多。</p>`) + panel(`<h3>宗門職位</h3><div class="posts">${posts}</div>`) + panel(`<h3>測試：宗門緊急任務</h3><p class="muted">正式版會由伺服器隨機派發；測試版先手動觸發。觸發後會跳出通知，${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，逾時扣 ${Core.INVADE.penalty} 靈氣。</p>${s.invasion?.status === "active" ? btn("迎戰入侵中的異獸", "invgo", "primary full") : `<div class="row">${btn("立即入侵", "invade:0", "primary")}${btn("10 秒後入侵", "invade:10")}</div><p class="muted">選「10 秒後」可先切到別的 App 或關螢幕，看通知會不會跳出來。</p>`}`);
+  return notificationPanel() + panel(`<img class="sect-art" alt="" src="/ink/sect-${E(my.id)}.webp"><h2 class="user-text">${E(info.name)}</h2><p class="muted"><span class="user-text">${E(info.motto || "")}</span>${my.id === "custom" ? "　·　擅長：" + info.cats.map((c) => cats[c]).join("、") : ""}</p><div class="sect-head"><div><span class="muted">身分</span><b>${rank.name}${post ? "・" + post.name : ""}</b></div><div><span class="muted">貢獻</span><b>${my.contrib.toLocaleString()}</b></div><div><span class="muted">簽到俸祿</span><b>${rank.stipend} 靈石</b></div></div>${next ? btn(`以 ${next.cost} 貢獻晉升${next.name}`, "promote:" + (my.rank + 1), my.contrib >= next.cost ? "primary full" : "full") : `<p class="muted">已是真傳弟子。</p>`}`) + panel(`<h3>今日宗門任務</h3>${Core.sectTasks(s, d).map((t) => taskRow("sect", t, st, d)).join("")}<p class="muted">任務每天更換；位階越高、擔任職位，任務越多。</p>`) + panel(`<h3>宗門職位</h3><div class="posts">${posts}</div>`) + panel(`<h3>測試：宗門緊急任務</h3><p class="muted">正式版會由伺服器隨機派發；測試版先手動觸發。觸發後會跳出通知，${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，逾時扣 ${Core.INVADE.penalty} 靈氣。</p>${s.invasion?.status === "active" ? btn("迎戰入侵中的異獸", "invgo", "primary full") : `<div class="row">${btn("立即入侵", "invade:0", "primary")}${btn("10 秒後入侵", "invade:10")}</div><p class="muted">選「10 秒後」可先切到別的 App 或關螢幕，看通知會不會跳出來。</p>`}`);
 }
 // ── 異獸入侵（宗門緊急任務）──
 const invLeft = () => s.invasion?.status === "active" ? s.invasion.deadline - Date.now() : 0;
@@ -444,9 +460,9 @@ async function notify(title, body, url) {
     if (Notification.permission === "default") await Notification.requestPermission();
     if (Notification.permission !== "granted") return false;
     const reg = navigator.serviceWorker ? await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 3e3))]) : null;
-    const opt = { body, tag: "invade", renotify: true, requireInteraction: true, icon: "/favicon.svg", badge: "/favicon.svg", data: { url } };
+    const opt = { body, tag: url === "/" ? "notice-test" : "invade", renotify: true, requireInteraction: true, icon: "/mark-192.png", badge: "/favicon.svg", data: { url } };
     if (reg) await reg.showNotification(title, opt);
-    else new Notification(title, opt).onclick = () => { focus(); invEnter(); };
+    else new Notification(title, opt).onclick = () => { focus(); if (url !== "/") invEnter(); };
     return true;
   } catch { return false; }
 }
@@ -591,6 +607,8 @@ document.addEventListener("click", (e) => {
     else if (Core.apply.join(s, { sect: "custom", date: Core.day(), custom })) { save("join", { sect: "custom", date: Core.day(), custom }); toast("開宗立派：" + custom.name); render(); }
   } else if (a === "settitle") {
     if (Core.apply.title(s, { id: v || "" })) { save("title", { id: v || "" }); toast(v ? "稱號：" + titleName() : "已取下稱號"); render(); }
+  } else if (a === "enableNotice") {
+    testNotification();
   } else if (a === "invade") {
     invadeTest(+v || 0);
   } else if (a === "invgo") {
@@ -946,7 +964,7 @@ async function init() {
     }
     restore(data);
     ready = true;
-    try { navigator.serviceWorker?.register("/sw.js"); navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.type === "invade") invEnter(); }); } catch {}
+    try { navigator.serviceWorker?.register("/sw.js").catch(() => {}); navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.type === "invade") invEnter(); }); } catch {}
     if (new URLSearchParams(location.search).has("invade")) { history.replaceState(null, "", "/"); if (s.invasion?.status === "active") { invEnter(); sync(); return; } }
     render();
     sync();
