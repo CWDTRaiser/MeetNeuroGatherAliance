@@ -45,6 +45,7 @@ yarn-error.log*
 .DS_Store
 
 # 題庫與附圖不進 git
-/bank/
+# 題庫放進 repo（使用者 2026-12-27 指示），備份檔不放
+/bank/board.backup.json
 /public/plates/
 .dev.vars

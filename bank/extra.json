@@ -1,0 +1,1199 @@
+[
+{
+"id": "p105-50",
+"c": "ped",
+"d": 1,
+"q": "A protein called mTOR (mammalian target of rapamycin) was identified as one of the master regulators of cell growth in which one of the following neurocutaneous syndromes？",
+"o": [
+"Neurofibromatosis I。",
+"Neurofibromatosis II。",
+"Sturge Weber syndrome。",
+"Tuberous sclerosis complex。",
+"Neuromelanosis。"
+],
+"a": 3,
+"e": "結節硬化症（TSC1/TSC2 → hamartin/tuberin）失去對 mTOR 的抑制，mTOR 過度活化；治療可用 mTOR 抑制劑（everolimus、sirolimus）處理 SEGA、腎血管肌脂瘤、癲癇。",
+"r": "Nelson Textbook of Pediatrics 22e：Tuberous Sclerosis；Northrup H, Int TSC Consensus (Pediatr Neurol 2021)",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=tuberous+sclerosis+mTOR+everolimus",
+"k": "past",
+"src": "105 年兒專第 50 題"
+},
+{
+"id": "p105-51",
+"c": "ped",
+"d": 1,
+"q": "The hallmark of Rett syndrome is？",
+"o": [
+"male dominance。",
+"repetitive hand wringing movements。",
+"autistic behavior。",
+"cardiac arrhythmias。",
+"kinky hair。"
+],
+"a": 1,
+"e": "Rett syndrome 的標誌是重複性手部刻板動作（洗手、搓手、拍手），合併 6–18 個月後的退化、頭圍成長減緩；好發女性（MECP2，X-linked 顯性）。Kinky hair 為 Menkes 病。",
+"r": "Nelson Textbook of Pediatrics 22e：Rett Syndrome",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=Rett+syndrome+hand+wringing+stereotypies",
+"k": "past",
+"src": "105 年兒專第 51 題"
+},
+{
+"id": "p105-52",
+"c": "ped",
+"d": 2,
+"q": "In DSM V, a tic was described by the following adjectives EXCEPT？",
+"o": [
+"sudden。",
+"rapid。",
+"involuntary。",
+"recurrent。",
+"nonrhythmic。"
+],
+"a": 2,
+"e": "DSM-5 將 tic 定義為突然、快速、反覆、非節律性的動作或發聲；DSM-5 刪除了「involuntary（不自主）」一詞，因許多患者可短暫壓抑並有前驅衝動。",
+"r": "DSM-5 Tic Disorders definition",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=DSM-5+tic+definition+sudden+rapid+recurrent+nonrhythmic",
+"k": "past",
+"src": "105 年兒專第 52 題"
+},
+{
+"id": "p105-55",
+"c": "ped",
+"d": 2,
+"q": "The following statements about neurologic form of Wilson disease are correct, except？",
+"o": [
+"Wilson disease is an autosomal recessive inborn error of copper transport。",
+"The neurologic manifestations usually appear before age of 10 years。",
+"The initial symptom is progressive dystonia and followed by tremors of extremities。",
+"Kayser-Fleischer rings are present in 95% of patients with neurologic symptoms。",
+"The serum “free” copper level may be elevated and urinary copper excretion is increased。"
+],
+"a": 1,
+"e": "Wilson 病神經學表現通常在 10–20 歲以後（青少年至成年早期）出現，兒童較常以肝病表現；10 歲前出現神經症狀少見。其餘：AR、肌張力不全與震顫、神經型 K-F ring 約 95–100%、游離銅與尿銅上升。",
+"r": "AASLD 2022 Wilson Disease Practice Guidance",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=Wilson+disease+neurologic+presentation+age",
+"k": "past",
+"src": "105 年兒專第 55 題"
+},
+{
+"id": "p105-58",
+"c": "ped",
+"d": 1,
+"q": "下列何種疾病可以使用生酮飲食(ketogenic diet)方法治療？",
+"o": [
+"腦血管屏障葡萄糖輸送缺陷 (glucose transporter protein 1 deficiency)。",
+"雷氏症 (Reye syndrome)。",
+"高雪氏症 (Gaucher’s disease)。",
+"腎上腺腦白質失養症 (Adrenoleukodystrophy)。",
+"Prader-Willi 氏症候群 (Prader-Willi syndrome)。"
+],
+"a": 0,
+"e": "GLUT1 缺乏症（腦部葡萄糖運輸障礙、CSF 葡萄糖低）首選治療為生酮飲食，提供酮體作為大腦替代能量。PDH 缺乏症亦適用。",
+"r": "Nelson Textbook of Pediatrics 22e：GLUT1 deficiency；Ketogenic diet indications",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=GLUT1+deficiency+syndrome+ketogenic+diet",
+"k": "past",
+"src": "105 年兒專第 58 題"
+},
+{
+"id": "p105-59",
+"c": "ped",
+"d": 3,
+"q": "關於脊髓牽扯症候群（tethered cord syndrome）的診斷是指在嬰兒前期之後（3個月大後），脊髓圓錐（cornus medullaris）的位置低於？",
+"o": [
+"T12。",
+"L1。",
+"L2。",
+"L3。",
+"L4。"
+],
+"a": 2,
+"e": "脊髓圓錐正常位置在 3 個月後應位於 L1–L2 椎間或以上；低於 L2（L2 以下）視為低位脊髓（tethered cord）。",
+"r": "Nelson Textbook of Pediatrics 22e：Tethered cord syndrome；Spinal dysraphism imaging",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=conus+medullaris+level+infants+tethered+cord+below+L2",
+"k": "past",
+"src": "105 年兒專第 59 題"
+},
+{
+"id": "p105-60",
+"c": "ped",
+"d": 2,
+"q": "小婕，5歲女孩，因為意識不清被送到醫學中心診治。意識評估對刺激無反應，瞳孔放大，光照反射微弱；臉部和肢體無明顯抽動。詢問病史發現最近無外傷、感染發燒、及不明藥物或食物攝取；半年多前曾經痙攣發作一次。抽血顯示血糖和離子正常，頭部MRI無病變，床邊腦電圖(EEG)顯示右側顳葉持續放電。下列何者敘述正確？",
+"o": [
+"診斷為convulsive status epilepticus。",
+"診斷為nonconvulsive status epilepticus。",
+"診斷為epilepsia partialis continua (EPC)。",
+"因臨床上並無痙攣發作的動作，因此不須治療。",
+"急性治療效果極差，一般抗癲癇藥物無效，治療與預後無關。"
+],
+"a": 1,
+"e": "意識不清但無明顯抽搐動作，EEG 顯示持續癲癇放電，為非抽搐性癲癇重積（NCSE），需積極治療（benzodiazepine + 第二線 ASM）。EPC 為持續局部肌陣攣且意識清楚。",
+"r": "Nelson Textbook of Pediatrics 22e：Status Epilepticus – Nonconvulsive",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=nonconvulsive+status+epilepticus+children+EEG",
+"k": "past",
+"src": "105 年兒專第 60 題"
+},
+{
+"id": "p105-61",
+"c": "ped",
+"d": 2,
+"q": "下列何者較不易引起小腦症(microcephaly)？",
+"o": [
+"Down syndrome。",
+"先天性巨細胞病毒感染。",
+"平腦迴(lissencephaly)。",
+"結節性硬化症。",
+"缺氧性腦病變。"
+],
+"a": 3,
+"e": "結節硬化症較常合併「巨頭」或正常頭圍，不以小頭症為特徵。Down 症（輕度小頭）、先天 CMV、平腦迴、缺氧性腦病變皆可致小頭。",
+"r": "Nelson Textbook of Pediatrics 22e：Microcephaly – Causes",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=microcephaly+causes+congenital+CMV+lissencephaly",
+"k": "past",
+"src": "105 年兒專第 61 題"
+},
+{
+"id": "p106-73",
+"c": "ped",
+"d": 1,
+"q": "下列何者為嬰幼兒細菌性腦膜炎後，最需留意安排之檢查項目？",
+"o": [
+"腦波。",
+"電腦斷層。",
+"聽力檢查。",
+"視力檢查。",
+"智力檢查。"
+],
+"a": 2,
+"e": "細菌性腦膜炎最常見後遺症為感音性聽力喪失（尤其肺炎鏈球菌），所有病童應在出院前或發病後 4–6 週內做聽力檢查。",
+"r": "Nelson Textbook of Pediatrics 22e：Bacterial Meningitis – Sequelae；AAP Red Book",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=bacterial+meningitis+hearing+loss+audiologic+evaluation",
+"k": "past",
+"src": "106 年兒專第 73 題"
+},
+{
+"id": "p106-74",
+"c": "ped",
+"d": 1,
+"q": "小智，七歲男孩，因為下肢疼痛合併無力求診。經病史詢問發現發病一週前曾有上呼吸道感染，神經學檢查發現下肢近端、遠端肌力分別為4/5、1/5分、四肢肌腱反射消失，神經傳導檢查有周邊神經傳導明顯延長現象，脊髓液之蛋白質升高、白血球正常，脊髓MRI為正常，請問其診斷最可能為何？",
+"o": [
+"Acute transverse myelitis。",
+"Guillain-Barre syndrome。",
+"Miller-Fisher syndrome。",
+"Neuromyeltis optica。",
+"Poliomyelitis。"
+],
+"a": 1,
+"e": "感染後上行性下肢無力（遠端較重）、反射消失、神經傳導延長、腦脊液蛋白細胞分離、脊髓 MRI 正常，為 Guillain-Barré syndrome（AIDP）。Miller Fisher 為眼肌麻痺+運動失調+反射消失。",
+"r": "Nelson Textbook of Pediatrics 22e：Guillain-Barré Syndrome",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=Guillain-Barre+syndrome+nerve+conduction+albuminocytologic+dissociation",
+"k": "past",
+"src": "106 年兒專第 74 題"
+},
+{
+"id": "p106-75",
+"c": "ped",
+"d": 2,
+"q": "根據國際頭痛協會（IHS）2013年的分類，關於18歲以下孩童，無前兆的偏頭痛（migraine without aura）診斷條件，下列敘述何者是錯誤的？",
+"o": [
+"要有5次以上的發作。",
+"頭痛發作持續4至72小時。",
+"搏動性（pulsating）的頭痛。",
+"會畏光（photophoia）及怕吵（phonophobia）。",
+"會噁心、嘔吐。"
+],
+"a": 1,
+"e": "ICHD-3 兒童與青少年（<18 歲）無前兆偏頭痛，發作持續時間可為 2–72 小時（成人 4–72 小時）。其他：≥5 次發作、搏動性、畏光怕吵、噁心嘔吐（符合其一）。",
+"r": "ICHD-3 International Classification of Headache Disorders (2018)；IHS ICHD-3 beta 2013",
+"u": "https://ichd-3.org/1-migraine/1-1-migraine-without-aura/",
+"k": "past",
+"src": "106 年兒專第 75 題"
+},
+{
+"id": "p106-77",
+"c": "ped",
+"d": 2,
+"q": "關於兒童癲癇 (pediatric epilepsy) 的敘述，下列何者錯誤？",
+"o": [
+"青少年肌陣攣癲癇 (Juvenile myoclonic epilepsy) 是年輕成年人 (young adults) 最常見(most common)的全面發作癲癇(generalized epilepsy)。",
+"新生兒抽搐 (neonatal seizures) 最常見的原因 (the most common cause)是缺氧缺血腦病變，約佔50-60%。",
+"典型失神發作 (absence seizures) 通常從5-8歲開始。",
+"SUDEP (癲癇突發非預期死亡, sudden unexpected death in epilepsy)是慢性癲癇病人的主要死亡原因。",
+"癲癇的定義是: 相隔2周發生2次以上非誘發性抽搐(unprovoked seizures)。"
+],
+"a": 4,
+"e": "ILAE 定義：兩次非誘發性發作間隔 >24 小時（並非 2 週）。",
+"r": "Fisher RS et al. ILAE practical definition of epilepsy (Epilepsia 2014)",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=ILAE+definition+epilepsy+24+hours+apart",
+"k": "past",
+"src": "106 年兒專第 77 題"
+},
+{
+"id": "p106-78",
+"c": "ped",
+"d": 2,
+"q": "關於熱性痙攣（febrile seizure），下列敘述何者是錯誤的？",
+"o": [
+"第一次發生熱性痙攣，再發生機率為30％。",
+"熱性痙攣病童將來發生癲癇的百分比為2％ 至7％。",
+"再發的危險因子為發病年齡大於1歲。",
+"再發的危險因子為發燒38至39 0C。",
+"複雜性熱性痙攣（complex febrile seizure) 較容易復發。"
+],
+"a": 2,
+"e": "熱性痙攣再發的危險因子：首發年齡 <18 個月（小於 1 歲）、低溫（38–39 °C）即抽搐、發燒到抽搐時間短（<1 小時）、熱性痙攣家族史。發病年齡大於 1 歲反而再發率較低。",
+"r": "AAP 2008/2011 Febrile Seizures Guidelines；Nelson 22e",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=febrile+seizure+recurrence+risk+factors+age+less+than+18+months",
+"k": "past",
+"src": "106 年兒專第 78 題"
+},
+{
+"id": "p106-79",
+"c": "ped",
+"d": 2,
+"q": "七歲學童因為行為退化(常躲牆角，害怕與人接觸)而被父母帶到兒心科診治，住院後發生肢體僵直、頭頸後仰但神智仍可溝通的情況，轉至兒童加護病房後進展為全身痙攣、意識喪失的大發作，EEG顯示廣泛性腦功能失調，CSF有輕微白血球上升及蛋白質上升，磁振掃描顯示於顳葉海馬體處訊號增加。經高劑量類固醇脈衝治療 (steroid pulse therapy) 及免疫球蛋白治療後患者明顯改善，之後檢查室報告其血液中的自體免疫抗體為陽性反應。最有可能之診斷為何？",
+"o": [
+"HSV encephalitis。",
+"EBV encephalitis。",
+"Mycoplasma encephalitis。",
+"Anti-NMDA receptor encephalitis。",
+"Acute necrotizing encephalitis of childhood。"
+],
+"a": 3,
+"e": "行為改變與精神症狀、運動異常、抽搐、腦脊液輕度發炎、MRI 顳葉海馬訊號、對類固醇/IVIG 反應佳且自體抗體陽性，最符合 anti-NMDAR 腦炎。",
+"r": "Graus F et al. Clinical approach to autoimmune encephalitis (Lancet Neurol 2016)",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=anti-NMDA+receptor+encephalitis+children+behavioral+change",
+"k": "past",
+"src": "106 年兒專第 79 題"
+},
+{
+"id": "p107-40",
+"c": "ped",
+"d": 2,
+"q": "關於anti–N-methyl-d-aspartate receptor (NMDAR)腦炎的描述，下列何者有誤？",
+"o": [
+"通常以精神疾病症狀為主要表現，如焦慮(anxiety)，激動(agitation)，妄想(delusional thoughts)，奇怪行為(bizarre behavior)等等。",
+"12歲以上女性患者中，有40%被檢查出卵巢畸胎瘤(teratoma of the ovary)。",
+"經過適當治療後，病情得以迅速控制和復原，一週內都可以完全康復。",
+"好發於女性。",
+"目前第一線治療大多採免疫治療，例如類固醇(steroid)、免疫球蛋白(Intravenous immunoglobulin, IVIG)或是血漿置換術(plasma exchange)。"
+],
+"a": 2,
+"e": "Anti-NMDAR 腦炎雖約 80% 預後良好，但恢復緩慢，常需數月至 2 年（部分復發），並非一週內完全康復。",
+"r": "Titulaer MJ et al. Lancet Neurol 2013 (anti-NMDAR encephalitis outcome)；Nelson 22e",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=anti-NMDA+receptor+encephalitis+recovery+months",
+"k": "past",
+"src": "107 年兒專第 40 題"
+},
+{
+"id": "p107-41",
+"c": "ped",
+"d": 1,
+"q": "關於腦性麻痺(Cerebral Palsy)的描述，下列哪一項描述是錯誤的？",
+"o": [
+"是指永久的運動和姿勢障礙進而導致日常生活活動受限。",
+"造成早產兒腦性麻痺的原因主要有腦內出血(intracerebral hemorrhage)和周腦室白質軟化症(periventricula leukomalacia)r。",
+"Spastic diplegia這類型的腦性麻痺，下肢(legs)嚴重程度會比上肢(arms)還明顯。",
+"早產兒的腦性麻痺中，最常見的型態是spastic hemiplegia。",
+"Spastic quadriplegia這類型的腦性麻痺，通常會伴隨智力受損。"
+],
+"a": 3,
+"e": "早產兒腦性麻痺最常見為痙攣型雙邊麻痺（spastic diplegia，與 PVL 相關），而非偏癱。",
+"r": "Nelson Textbook of Pediatrics 22e：Cerebral Palsy",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=preterm+cerebral+palsy+spastic+diplegia",
+"k": "past",
+"src": "107 年兒專第 41 題"
+},
+{
+"id": "p107-42",
+"c": "ped",
+"d": 2,
+"q": "關於熱性痙孿（Febrile Seizure）病人將來發生癲癇的危險機率，下列何者最高？",
+"o": [
+"多發性（multiple）。",
+"發作時間超過15分鐘的複雜性熱性痙攣（complex febrile seizure）。",
+"局部發作型（focal）的複雜性熱性痙攣（complex febrile seizure）。",
+"24小時內發生2次以上發作（recurrent within 24 hours）的複雜性熱性痙攣（complex febrile seizure）。",
+"發燒一小時之內發作的熱性痙攣。"
+],
+"a": 2,
+"e": "複雜性熱性痙攣中，局部發作型（focal）與日後癲癇（尤其顳葉）關聯最強；持續 >15 分鐘亦是風險，但 24 小時內反覆發作風險相對最低。",
+"r": "Nelson Textbook of Pediatrics 22e：Febrile Seizures；Annegers JF, N Engl J Med 1987",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=febrile+seizure+focal+features+epilepsy+risk",
+"k": "past",
+"src": "107 年兒專第 42 題"
+},
+{
+"id": "p107-43",
+"c": "ped",
+"d": 2,
+"q": "一個五歲男孩本是聽話乖巧兒童，但近2個月開始出現過動現象、情緒衝動，以及學習狀況每況愈下，帶至診間，發現牙齦、手掌有色素沉積現象，關於此個案可能的診斷為何？",
+"o": [
+"性聯隱性腎上腺白質失養症(X-link Adrenoleukodystrophy)。",
+"第一型神經纖維瘤 (Type 1 Neurofibromatosis)。",
+"纖維性骨失養症 (McCune Albright syndrome)。",
+"珀茨－傑格斯症候群（Peutz–Jeghers syndrome，PJS）。",
+"黑色棘皮症（Acanthosis nigricans）。"
+],
+"a": 0,
+"e": "學齡男孩出現行為改變（過動、注意力差）、學業退步，合併皮膚與牙齦色素沉著（腎上腺功能不足、ACTH 上升），為 X-linked 腎上腺白質失養症（ABCD1，極長鏈脂肪酸上升）。",
+"r": "Nelson Textbook of Pediatrics 22e：X-linked Adrenoleukodystrophy",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=X-linked+adrenoleukodystrophy+behavioral+changes+hyperpigmentation",
+"k": "past",
+"src": "107 年兒專第 43 題"
+},
+{
+"id": "p107-44",
+"c": "ped",
+"d": 1,
+"q": "一位8歲兒童，因癲癇重積發作(status epilepticus)送至急診室，但點滴一直打不上，下列何種藥物可以用來做為肌肉注射，以達到緊急用藥處置？",
+"o": [
+"Valproate。",
+"Levetiracetam。",
+"Midazolam。",
+"Lorazepam。",
+"Pentobarbital。"
+],
+"a": 2,
+"e": "無靜脈路徑時，midazolam 可肌肉注射（IM 13–40 kg 5 mg，>40 kg 10 mg），也可經鼻或頰黏膜給予。Lorazepam IM 吸收慢不建議；valproate、levetiracetam、pentobarbital 需靜脈。",
+"r": "AES 2016 Status Epilepticus Guideline；RAMPART trial (N Engl J Med 2012)",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=intramuscular+midazolam+status+epilepticus+no+IV+access",
+"k": "past",
+"src": "107 年兒專第 44 題"
+},
+{
+"id": "p107-45",
+"c": "ped",
+"d": 2,
+"q": "有關兒童神經學檢查， 下列何者為非？",
+"o": [
+"一般在二歲大的兒童， 可以堆疊六塊積木。",
+"頭圍生長在出生足月兒約34～35公分。",
+"痙攣(spasticity) 與上運動神經元功能受損有關。",
+"高爾氏徵象(Gowers’ sign) 與遠端肌肉無力有關，特指在裘馨氏肌肉失養症(Duchenne muscular dystrophy)之臨床表現。",
+"肌強直(rigidity)表現， 可見於基底核(the basal ganglia)受損之病童。"
+],
+"a": 3,
+"e": "Gowers' sign 反映近端肌肉（骨盆帶/大腿）無力，見於 DMD 等多種近端肌病，並非遠端肌肉無力、也不限於 DMD。其他：2 歲堆 6 塊積木、足月頭圍 34–35 cm、痙攣為上運動神經元、僵直為基底核受損。",
+"r": "Nelson Textbook of Pediatrics 22e：Neuromuscular evaluation – Gowers sign",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=Gowers+sign+proximal+weakness",
+"k": "past",
+"src": "107 年兒專第 45 題"
+},
+{
+"id": "p107-46",
+"c": "ped",
+"d": 2,
+"q": "一新生兒出生後胸部外觀有鐘型胸（bell-shape chest）, 有輕微呼吸窘迫，無發燒，全身肌無力，四肢反射張力消失，但感覺並無喪失，你覺得下列何者最為可能？",
+"o": [
+"粒線體肌肉病變 (mitochondrial myopathy)。",
+"裘馨氏肌肉失養症 (Duchenne muscular dystrophy)。",
+"先天性重症肌無力 （Congenital myasthenia gravis）。",
+"脊髓肌肉萎縮症 (Spinal muscular atrophy)。",
+"先天性肉毒桿菌中毒 (congenital botulism toxication)。"
+],
+"a": 3,
+"e": "新生兒鐘形胸（肋間肌無力、橫膈相對保留）、全身無力、反射消失、感覺正常、眼神靈活，為 SMA 第 0/1 型（前角細胞）。",
+"r": "Nelson Textbook of Pediatrics 22e：Spinal Muscular Atrophies",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=spinal+muscular+atrophy+bell-shaped+chest+areflexia+newborn",
+"k": "past",
+"src": "107 年兒專第 46 題"
+},
+{
+"id": "p108-67",
+"c": "ped",
+"d": 1,
+"q": "關於腦性麻痺（Cerebral palsy, CP）發生率及臨床表現的敘述，下列何者是錯誤的？",
+"o": [
+"CP的發生率約為3.6/1000。",
+"產前原因所佔比率大於生產過程中及生產後之原因。",
+"小於 10％的病人有生產過程中的新生兒窒息（intrapartum asphyxia）的證據。",
+"早產兒週腦室白質軟化症（Periventricular leukomalacia）主要的後遺症表現是半身偏癱（Hemiplegia）。",
+"腦性麻痺的病人足月生（term）的佔的比率比早產兒多。"
+],
+"a": 3,
+"e": "PVL 主要後遺症為痙攣型雙邊麻痺（spastic diplegia，下肢為主），因靠近腦室的皮質脊髓徑下肢纖維受損；偏癱多與周產期中風相關。",
+"r": "Nelson Textbook of Pediatrics 22e：Cerebral Palsy",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=periventricular+leukomalacia+spastic+diplegia",
+"k": "past",
+"src": "108 年兒專第 67 題"
+},
+{
+"id": "p108-68",
+"c": "ped",
+"d": 1,
+"q": "關於妥瑞氏症（Tourette disorder）的敘述，下列何者是錯誤的？",
+"o": [
+"根據DSM-5 的診斷標準，妥瑞氏症的症狀需持續1年以上。",
+"妥瑞氏症常見的共病症（comorbidity）有強迫症（obsessive-compulsive disorder）。",
+"腦波對於妥瑞氏症的病人並不是常規推薦的檢查。",
+"妥瑞氏症常見的共病症（comorbidity）有注意力不足過動症（ADHD）。",
+"根據DSM-5 的診斷標準，妥瑞氏症的發病年齡小於21歲。"
+],
+"a": 4,
+"e": "DSM-5 妥瑞氏症需於 18 歲前發病，而非 21 歲。其他：持續 >1 年、常見共病 ADHD 與 OCD、不需常規腦波。",
+"r": "DSM-5 Tic Disorders",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=Tourette+disorder+onset+before+18+DSM-5",
+"k": "past",
+"src": "108 年兒專第 68 題"
+},
+{
+"id": "p108-69",
+"c": "ped",
+"d": 1,
+"q": "關於Guillain-Barré syndrome的描述，下列哪一項描述是錯誤的？",
+"o": [
+"通常發病前10天左右會有呼吸道或是胃腸道感染病史。",
+"無力的表現會先從下肢開始，逐漸往上延伸至軀幹和上肢。",
+"肌腱反射通常都會消失。",
+"脊髓液檢查結果會呈現出蛋白質含量上升，葡萄糖含量正常。",
+"治療方式主要是立刻給予高劑量的類固醇。"
+],
+"a": 4,
+"e": "GBS 治療為 IVIG 或血漿置換；類固醇無效，不建議使用。",
+"r": "Nelson Textbook of Pediatrics 22e：Guillain-Barré Syndrome – Treatment",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=Guillain-Barre+syndrome+corticosteroids+ineffective+IVIG",
+"k": "past",
+"src": "108 年兒專第 69 題"
+},
+{
+"id": "p108-70",
+"c": "ped",
+"d": 2,
+"q": "關於兒童癲癇 (pediatric epilepsy) 的敘述，何者錯誤？",
+"o": [
+"癲癇的定義是: 相隔2周發生2次以上非誘發性抽搐(unprovoked seizures)。",
+"新生兒抽搐 (neonatal seizures) 最常見的原因 (the most common cause)是缺氧缺血腦病變，約佔50-60%。",
+"青少年肌陣攣癲癇 (Juvenile myoclonic epilepsy) 是年輕成年人 (young adults) 最常見(most common)的全面發作癲癇(generalized epilepsy)。",
+"SUDEP (癲癇突發非預期死亡, sudden unexpected death in epilepsy)是慢性癲癇病人的主要死亡原因。",
+"典型失神發作 (absence seizures) 通常從5-8歲開始。"
+],
+"a": 0,
+"e": "ILAE 定義癲癇：間隔 >24 小時的兩次（含以上）非誘發性發作；或一次非誘發性發作且未來 10 年再發風險 ≥60%；或診斷癲癇症候群。並非「相隔 2 週」。",
+"r": "Fisher RS et al. ILAE official report: A practical clinical definition of epilepsy (Epilepsia 2014)",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=ILAE+practical+definition+of+epilepsy+24+hours",
+"k": "past",
+"src": "108 年兒專第 70 題"
+},
+{
+"id": "p108-71",
+"c": "ped",
+"d": 2,
+"q": "下列何者非為急性無力肢體麻痺(Acute flaccid paralysis)之可能原因？",
+"o": [
+"急性瀰漫性腦脊髓炎(Acute disseminated encephalomyelitis)。",
+"急性前角細胞灰質炎(poliomyelitis)。",
+"Guillain-Barré氏症候群。",
+"重症肌無力症(Myasthenia gravis)。",
+"急性發炎性肌炎(inflammatory myopathy)。"
+],
+"a": 0,
+"e": "與 110-89 同：ADEM 為中樞神經多發脫髓鞘，以腦病變與多灶症狀表現，不屬典型急性無力肢體麻痺原因。",
+"r": "Nelson Textbook of Pediatrics 22e：Acute flaccid paralysis",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=acute+flaccid+paralysis+causes",
+"k": "past",
+"src": "108 年兒專第 71 題"
+},
+{
+"id": "p109-73",
+"c": "ped",
+"d": 2,
+"q": "有關兒童腦膜炎之敘述，下列何者最不合適？",
+"o": [
+"Kernig sign不能成為診斷上必要的徵候。",
+"每位病童施行腰椎穿刺前均應實施腦部CT檢查。",
+"可能會合併畏光現象。",
+"病童常以發燒、抽搐來表現。",
+"從臨床症狀不易區辨感染源(pathogen)時，先投予抗生素是可接受的。"
+],
+"a": 1,
+"e": "腰椎穿刺前不需常規做腦部 CT，只有在有顱內壓上升徵象（視乳突水腫、局部神經學缺損、意識嚴重改變）、免疫低下等情況才先做影像。Kernig/Brudzinski 非必要徵候；可有畏光、發燒抽搐；臨床疑似時可先給經驗性抗生素。",
+"r": "IDSA Practice Guidelines for Bacterial Meningitis (Clin Infect Dis 2004)；Nelson 22e",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=lumbar+puncture+CT+before+indications+bacterial+meningitis",
+"k": "past",
+"src": "109 年兒專第 73 題"
+},
+{
+"id": "p109-74",
+"c": "ped",
+"d": 2,
+"q": "關於腦性麻痺（Cerebral palsy, CP）發生率及臨床表現的敘述，下列何者是錯誤的？",
+"o": [
+"小於 10％的病人有生產過程中的新生兒窒息（intrapartum asphyxia）的證據。",
+"造成腦性麻痺的發生，產前原因所佔比率約有80％。",
+"CP的發生率約為3.6/1000。",
+"早產兒週腦室白質軟化症（Periventricular leukomalacia）最主要的後遺症表現是痙攣型雙邊麻痺兒童(Spastic  diplegia)。",
+"腦性麻痺的病人，早產兒所佔的比率比足月兒（term）多。"
+],
+"a": 4,
+"e": "雖然早產兒罹患 CP 的「比率」（風險）較高，但足月兒人數遠多於早產兒，所以 CP 病人中足月兒所占比例較多（約 50–60%），故 E 錯。",
+"r": "Nelson Textbook of Pediatrics 22e：Cerebral Palsy – Epidemiology",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=cerebral+palsy+proportion+term+versus+preterm",
+"k": "past",
+"src": "109 年兒專第 74 題"
+},
+{
+"id": "p109-75",
+"c": "ped",
+"d": 3,
+"q": "關於熱性痙孿（Febrile Seizure）病人將來發生癲癇的危險機率，下列何者最低？",
+"o": [
+"熱性痙攣前發燒時間小於1小時（Fever <1hr before febrile seizure）。",
+"有神經發育異常（Neurodevelopmental abnormality）。",
+"24小時內發作2次以上的複雜性熱性痙攣（complex febrile seizure）。",
+"有癲癇的家族史（Family history of epilepsy）。",
+"局部發作型（focal）的複雜性熱性痙攣（complex febrile seizure）。"
+],
+"a": 2,
+"e": "熱性痙攣後發展成癲癇的風險因子：神經發展異常（最強）、局部型複雜性熱性痙攣、癲癇家族史、發燒到抽搐時間短。24 小時內發作 2 次以上（叢集型）雖屬複雜型，但對未來癲癇的預測力最弱。（官方答案 C）",
+"r": "Nelson Textbook of Pediatrics 22e：Febrile Seizures – Risk of epilepsy",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=febrile+seizure+risk+factors+subsequent+epilepsy",
+"k": "past",
+"src": "109 年兒專第 75 題"
+},
+{
+"id": "p109-76",
+"c": "ped",
+"d": 2,
+"q": "下列何者為目前最常見的兒童及青少年自體免疫性腦炎(autoimmune encephalitis)？",
+"o": [
+"Anti-NMDA receptor encephalitis。",
+"Neuromyelitis optica spectrum disorder (NMOSD)。",
+"Limbic encephalitis。",
+"Rasmussen encephalitis。",
+"Acute disseminated encephalomyelitis。"
+],
+"a": 4,
+"e": "兒童最常見的免疫介導性腦炎為急性播散性腦脊髓炎（ADEM），其次為 anti-NMDAR 腦炎。",
+"r": "Nelson Textbook of Pediatrics 22e：Acute Disseminated Encephalomyelitis；Autoimmune encephalitis in children",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=most+common+autoimmune+encephalitis+children+ADEM",
+"k": "past",
+"src": "109 年兒專第 76 題"
+},
+{
+"id": "p109-77",
+"c": "ped",
+"d": 1,
+"q": "小華出生前就被發現有心臟腫瘤，五個月大時開始有點頭癲癇症狀，求助兒科醫師時身體檢查發現皮膚有4塊菸葉型白斑，請問下列何者為治療其點頭癲癇的第一線用藥？",
+"o": [
+"Vigabatrin。",
+"Oxcarbazepine。",
+"Topiramate。",
+"ACTH (Adrenocorticotropin)。",
+"Valproic acid。"
+],
+"a": 0,
+"e": "結節硬化症（心臟橫紋肌瘤、灰葉斑）合併嬰兒痙攣（點頭癲癇），第一線用藥為 vigabatrin；非 TSC 嬰兒痙攣則以 ACTH 或高劑量類固醇為首選。",
+"r": "AAN/CNS Evidence-based Guideline: Treatment of Infantile Spasms (2012)；Nelson 22e",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=infantile+spasms+tuberous+sclerosis+vigabatrin+first+line",
+"k": "past",
+"src": "109 年兒專第 77 題"
+},
+{
+"id": "p109-78",
+"c": "ped",
+"d": 1,
+"q": "十歲男童近一個月來有不定時右側顳葉疼痛的情形，發作前常有看到閃光的感覺，神經學檢查均正常，懷疑有偏頭痛的情形。下列關於偏頭痛的敘述，何者為非？",
+"o": [
+"偏頭痛常以週期性發作在頭部單側，常伴隨有噁心嘔吐及閃光或聲音；但在兒童常以雙側(多額葉)來表現且持續時間較短。",
+"偏頭痛發生率在5-15歲兒童約為11%，在青少年則可達28%。",
+"用餐不定時、睡眠不足或不規律、脫水、氣候改變等是容易誘發偏頭痛的因子。",
+"若出現不正常神經學症狀、頭痛在早晨醒來或剛睡醒的時最嚴重、神經學檢查異常等情形應安排影像學檢查做進一步評估。",
+"若偏頭痛頻繁發作(一週1-2次)、對日常生活造成影響，也不需考慮使用預防性藥物。"
+],
+"a": 4,
+"e": "偏頭痛頻繁發作（一般每月 ≥4 次或每週 1–2 次）且影響日常生活時，應考慮預防性治療（如 propranolol、topiramate、amitriptyline 合併 CBT、flunarizine）。",
+"r": "AAN/AHS 2019 Practice Guideline: Pharmacologic Treatment for Pediatric Migraine Prevention (Neurology 2019)",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=pediatric+migraine+preventive+treatment+indications",
+"k": "past",
+"src": "109 年兒專第 78 題"
+},
+{
+"id": "p109-79",
+"c": "ped",
+"d": 1,
+"q": "關於Guillain-Barré syndrome的描述，下列敘描述何者錯誤？",
+"o": [
+"常在出現無力症狀的前一陣子有腸胃道或是呼吸道的感染。",
+"一開始的症狀常以感覺異常及麻木為主，之後出現肌肉無力的情形。肌肉無力的症狀常以上肢開始，逐漸往驅幹和下肢延伸。",
+"腰椎穿刺可以幫助我們診斷Guillain-Barré syndrome，腦脊髓液中的蛋白質通常會上升2倍以上，葡萄糖正常，沒有腦脊髓液細胞增多(pleocytosis)的情形。",
+"Guillain-Barré syndrome通常會在2-3週自行復原，但有些人可能會到好幾個月才恢復。",
+"使用IVIG可以加快復原的速度但不會影響長期的預後。"
+],
+"a": 1,
+"e": "GBS 無力通常由下肢開始，呈對稱「上行性」進展至軀幹、上肢與顱神經，而非從上肢開始。其他敘述正確（前驅感染、蛋白細胞分離、IVIG 加速恢復）。",
+"r": "Nelson Textbook of Pediatrics 22e：Guillain-Barré Syndrome",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=Guillain-Barre+ascending+weakness+lower+limbs+first",
+"k": "past",
+"src": "109 年兒專第 79 題"
+},
+{
+"id": "p109-80",
+"c": "ped",
+"d": 1,
+"q": "在兒童神經學檢查中，發現小肌肉呈現肌顫(fasciculation)，在神經學上可能之病灶會出現於？",
+"o": [
+"骨骼肌。",
+"神經肌肉接界處。",
+"大腦。",
+"脊髓之前角細胞處。",
+"末稍神經。"
+],
+"a": 3,
+"e": "肌束震顫（fasciculation）代表下運動神經元（脊髓前角細胞）病變，如 SMA（嬰兒常見舌頭肌束震顫）。",
+"r": "Nelson Textbook of Pediatrics 22e：Neuromuscular Disorders – Evaluation",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=fasciculations+anterior+horn+cell+disease",
+"k": "past",
+"src": "109 年兒專第 80 題"
+},
+{
+"id": "p110-72",
+"c": "ped",
+"d": 1,
+"q": "兩個月大的小妹妹因肺炎入院，身體診察發現四肢肌肉無力、下肢比上肢更無力、肌腱反射低下，出生史為正常，父母均為正常，最可能之診斷為何？",
+"o": [
+"Mucopolysaccharidoses。",
+"Fabry disease。",
+"Gaucher disease。",
+"Sphingolipidoses。",
+"Spinal muscular atrophy。"
+],
+"a": 4,
+"e": "2 個月大嬰兒近端（下肢重於上肢）對稱無力、反射消失、肺炎（呼吸肌/吞嚥無力），父母正常（隱性），最符合 SMA 第一型。",
+"r": "Nelson Textbook of Pediatrics 22e：Spinal Muscular Atrophies",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=spinal+muscular+atrophy+type+1+infant+hypotonia+areflexia",
+"k": "past",
+"src": "110 年兒專第 72 題"
+},
+{
+"id": "p110-89",
+"c": "ped",
+"d": 2,
+"q": "下列急性無力肢體麻痺(acute flaccid paralysis)之原因，何者最不可能？",
+"o": [
+"急性瀰漫性腦脊髓炎(acute disseminated encephalomyelitis) 。",
+"急性前角細胞灰質炎(poliomyelitis)。",
+"Guillain-Barré氏症候群。",
+"重症肌無力症(myasthenia gravis)。",
+"急性發炎性肌炎(inflammatory myopathy)。"
+],
+"a": 0,
+"e": "急性無力肢體麻痺（AFP）屬下運動神經元/周邊病因：小兒麻痺/AFM（前角細胞）、GBS、重症肌無力（神經肌肉接合）、肌炎、橫貫性脊髓炎早期等。ADEM 為中樞多發性脫髓鞘，以腦病變與多灶神經症狀表現，較不以 AFP 表現。",
+"r": "Nelson Textbook of Pediatrics 22e：Acute flaccid paralysis differential diagnosis",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=acute+flaccid+paralysis+differential+diagnosis+children",
+"k": "past",
+"src": "110 年兒專第 89 題"
+},
+{
+"id": "p110-90",
+"c": "ped",
+"d": 1,
+"q": "裘馨氏肌肉失養症 (Duchenne muscular dystrophy) 的「主要特徵」，下列何者為非？",
+"o": [
+"舌頭肌束震顫 (tongue fasciculations)。",
+"腓肌假性肥大 (calves pseudohypertrophy)。",
+"高爾現象 (Gowers’ sign)。",
+"X染色體性聯遺傳隱性疾病。",
+"常合併智能障礙。"
+],
+"a": 0,
+"e": "舌頭肌束震顫為下運動神經元（前角細胞）病變特徵，見於 SMA，不是 DMD。DMD：X-linked 隱性、腓腸肌假性肥大、Gowers sign、約 1/3 合併智能障礙、CK 極高。",
+"r": "Nelson Textbook of Pediatrics 22e：Duchenne and Becker Muscular Dystrophies",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=Duchenne+muscular+dystrophy+features+tongue+fasciculations+SMA",
+"k": "past",
+"src": "110 年兒專第 90 題"
+},
+{
+"id": "p110-91",
+"c": "ped",
+"d": 2,
+"q": "有關Febrile seizure (熱痙攣)，下列何者最正確？",
+"o": [
+"發作時體溫超過39ﾟC，熱痙攣易再發。",
+"好發年齡小於6個月大。",
+"Simple (單純型) febrile seizure將來發展成癲癇的機會較高。",
+"初次發生單純型熱痙攣，應馬上安排腦波(EEG) 及Image study (CT or MRI) 檢查。",
+"以Febrile seizure為初始表現之癲癇，可見於Generalized epilepsy with febrile seizures plus (GEFS+)，Severe myoclonic epilepsy of infancy (Dravet syndrome)，Temporal lobe epilepsy secondary to mesial temporal sclerosis。"
+],
+"a": 4,
+"e": "以熱性痙攣起始的癲癇症候群：GEFS+、Dravet syndrome（SCN1A）、內側顳葉硬化的顳葉癲癇。熱性痙攣好發 6 個月–5 歲；低溫（38–39 °C）抽搐較易再發；單純型日後癲癇風險僅 1–2%；首次單純型不需 EEG 或影像。",
+"r": "AAP 2011 Febrile Seizures Clinical Practice Guideline；Nelson 22e",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=febrile+seizures+epilepsy+syndromes+GEFS%2B+Dravet+mesial+temporal+sclerosis",
+"k": "past",
+"src": "110 年兒專第 91 題"
+},
+{
+"id": "p110-92",
+"c": "ped",
+"d": 2,
+"q": "一位七歲男童，近三個月出現漸漸無力，且有複視(diplopia)、虛弱吞嚥漸有問題，面部表情障礙，請問最可能是何部位的腦瘤？",
+"o": [
+"小腦半球(Cerebellar hemisphere)。",
+"小腦蚓部(Cerebellar vermis) 。",
+"松果體(Pineal gland)。",
+"橋腦(Pons)。",
+"腦下垂體(Pituitary gland) 。"
+],
+"a": 3,
+"e": "數月內進行性多條腦神經麻痺（複視-VI、顏面-VII、吞嚥-IX/X）合併長徑路徵象（無力），典型為橋腦瀰漫性內生型膠質瘤（DIPG/DMG，H3K27M）。",
+"r": "Nelson Textbook of Pediatrics 22e：Brain Tumors – Brainstem gliomas",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=diffuse+intrinsic+pontine+glioma+cranial+nerve+palsies+children",
+"k": "past",
+"src": "110 年兒專第 92 題"
+},
+{
+"id": "p110-93",
+"c": "ped",
+"d": 2,
+"q": "下列何種疾病的臨床症狀或是疾病的過程中，沒有顏面神經麻痺（facial palsy）的相關性？",
+"o": [
+"Guillain-Barré 症候群（Guillain-Barré syndrome）。",
+"哭泣臉不對稱症（Asymmetric crying face）。",
+"Möbius症候群（Möbius syndrome）。",
+"貝爾氏麻痺（Bell palsy）。",
+"神經纖維瘤症第二型（Neurofibromatosis type 2, NF2）。"
+],
+"a": 1,
+"e": "哭泣臉不對稱症（asymmetric crying face）是先天性降口角肌（depressor anguli oris）發育不全，哭時嘴角歪斜但額紋、閉眼正常，非顏面神經麻痺（常合併心臟畸形，CAFS）。GBS、Möbius（VI、VII）、Bell palsy、NF2（前庭神經鞘瘤）皆與顏面麻痺相關。",
+"r": "Nelson Textbook of Pediatrics 22e：Facial nerve palsy – Asymmetric crying facies",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=asymmetric+crying+facies+congenital+hypoplasia+depressor+anguli+oris",
+"k": "past",
+"src": "110 年兒專第 93 題"
+},
+{
+"id": "p111-91",
+"c": "ped",
+"d": 1,
+"q": "關於妥瑞氏症的診斷，下列何者最不正確？",
+"o": [
+"必須同時間出現聲音（vocal tics）及動作（motor tics）的症狀。",
+"要先排除非藥物或其他疾病引起的症狀。",
+"出現在18歲以前。",
+"症狀反覆超過1年以上。",
+"症狀出現的頻率會隨時間明顯起伏。"
+],
+"a": 0,
+"e": "DSM-5 妥瑞氏症：病程中出現多種動作型 tic 與至少一種聲語型 tic，但「不必同時出現」；首次 tic 後持續 >1 年；18 歲前發病；排除藥物或其他疾病；症狀起伏。",
+"r": "DSM-5 Tourette's disorder criteria；Nelson 22e：Tic Disorders",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=DSM-5+Tourette+disorder+criteria+motor+vocal+tics+not+necessarily+concurrently",
+"k": "past",
+"src": "111 年兒專第 91 題"
+},
+{
+"id": "p111-92",
+"c": "ped",
+"d": 2,
+"q": "熱性痙攣是一個常見良性的疾病，以下何者最不正確？",
+"o": [
+"complex febrile seizure未來發生癲癇的機會是simple febrile seizure 的4倍。",
+"DRAVAT syndrome常會早期以熱性痙攣來表現。",
+"有癲癇家族史比有神經異常更容易未來有癲癇。",
+"與熱性痙攣有關的基因為SCN1A, SCN1B, SCN9A。",
+"在38到39度時發生熱性痙攣的病童以後比較容易再發生熱性痙攣。"
+],
+"a": 2,
+"e": "熱性痙攣後發生癲癇最強風險因子為神經發展異常，其次為複雜型熱性痙攣、癲癇家族史；有家族史的風險低於神經異常，故 C 錯。Dravet syndrome（SCN1A）常以熱性痙攣起始；38–39 °C 低燒即抽搐者較易再發。",
+"r": "Nelson Textbook of Pediatrics 22e：Febrile Seizures",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=febrile+seizure+epilepsy+risk+factors+neurodevelopmental+abnormality",
+"k": "past",
+"src": "111 年兒專第 92 題"
+},
+{
+"id": "p111-94",
+"c": "ped",
+"d": 1,
+"q": "一個出生時為正常的二歲女童，出生時頭圍、體重、身高皆約在50%，但在一歲時接種疫苗發現頭圍成長速度漸緩，只有同年齡的10%，之後出現語言退步，手部固著洗手樣行為，請問下列何者是最可能的疾病？",
+"o": [
+"雷諾氏症 (Raynaud's syndrome)。",
+"雷氏症候群 (Reye syndrome)。",
+"蕾特氏症(Rett syndrome)。",
+"貝登氏症 (Batten disease)。",
+"龐貝氏症 (Pompe disease)。"
+],
+"a": 2,
+"e": "女童 6–18 個月正常發展後頭圍成長減緩、語言與手部技能退化、出現洗手樣刻板動作，為 Rett syndrome（MECP2）。",
+"r": "Nelson Textbook of Pediatrics 22e：Rett Syndrome",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=Rett+syndrome+MECP2+hand+wringing+regression",
+"k": "past",
+"src": "111 年兒專第 94 題"
+},
+{
+"id": "p111-99",
+"c": "ped",
+"d": 3,
+"q": "一名15天大男嬰因進食困難與活力差住院，身體診察發現低張力但無明顯先天畸形。實驗室檢查結果pH 7.30, pCO2 20.9 mmHg, pO2 96.6 mmHg, HCO3 7 mmol/L, BE -11.8 mmol/L;血漿 Na: 139 mEq/L, K: 4.5 mEq/L, Cl: 107 mEq/L, urine/serum ketone(-), glucose: 92 mg/dL, NH3 75 mEq/L, lactate 2.2 µmol/L, creatine kinase activity 400 IU/L , WBC: 6.2 x1000/µL, platelet: 175x1000/µL。下列何者為最可能之診斷？",
+"o": [
+"Prader-Willi syndrome。",
+"Spinal muscular atrophy。",
+"Glycogen storage disease Ia。",
+"Glycogen storage disease II。",
+"Duchenne muscular dystrophy。"
+],
+"a": 1,
+"e": "官方答案為脊髓肌肉萎縮症：新生兒低張力、餵食困難、無畸形、CK 僅輕度上升（SMA 正常或輕度升高）、血糖正常（排除 GSD Ia 低血糖與高乳酸）、無心肌肥大證據（GSD II/Pompe CK 常明顯上升合併心肌病變）。本題代謝性酸中毒（呼吸代償）為非特異表現（可能與餵食不佳、灌流相關），題目設計以排除法作答。",
+"r": "Nelson Textbook of Pediatrics 22e：Spinal Muscular Atrophies；Floppy infant evaluation",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=floppy+infant+differential+diagnosis+spinal+muscular+atrophy+type+1",
+"k": "past",
+"src": "111 年兒專第 99 題"
+},
+{
+"id": "p112-12",
+"c": "ped",
+"d": 3,
+"q": "裘馨氏肌肉失養症(Duchenne muscular dystrophy)，可能直接導致死亡，最可能的因素為何？",
+"o": [
+"呼吸衰竭 (Respiratory failure)。",
+"缺氧性腦病變 (Hypoxic-ischemic encephalopathy)。",
+"心衰竭或心律不整 (Heart failure or dysrythmia)。",
+"腎功能衰竭 (Renal failure)。",
+"敗血性休克 (Septic shock)。"
+],
+"a": 2,
+"e": "DMD 隨著呼吸照護（夜間 NIV、咳嗽輔助）進步，目前主要死因已轉為心肌病變造成的心衰竭或心律不整；過去以呼吸衰竭為主。官方答案 C。",
+"r": "Birnkrant DJ et al. DMD Care Considerations (Lancet Neurol 2018)；Nelson 22e：Duchenne muscular dystrophy",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=Duchenne+muscular+dystrophy+cause+of+death+cardiomyopathy",
+"k": "past",
+"src": "112 年兒專第 12 題"
+},
+{
+"id": "p112-13",
+"c": "ped",
+"d": 2,
+"q": "關於癲癇重積狀態(Status epilepticus)的給藥方式，以下何者為最不建議選項？",
+"o": [
+"Intravnouse(靜脈注射) diazepam。",
+"Intravenous(靜脈注射) lorazepam。",
+"Rectal(經直腸) diazepam。",
+"Rectal(經直腸) midazolam。",
+"Intramuscular(肌肉注射) midazolam。"
+],
+"a": 3,
+"e": "院前/無靜脈路徑時可用 IM midazolam、鼻/頰黏膜 midazolam、直腸 diazepam；IV lorazepam/diazepam 為首選。Rectal midazolam 吸收不佳，不建議。",
+"r": "AES 2016 Guideline on Convulsive Status Epilepticus；Nelson 22e：Status epilepticus",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=status+epilepticus+benzodiazepine+routes+rectal+diazepam+intramuscular+midazolam",
+"k": "past",
+"src": "112 年兒專第 13 題"
+},
+{
+"id": "p112-14",
+"c": "ped",
+"d": 2,
+"q": "熱性痙攣之後造成癲癇，下列何者風險最高？",
+"o": [
+"複雜型熱性痙攣。",
+"有癲癇家族史。",
+"神經發展異常。",
+"復發熱性痙攣。",
+"開始發燒一小時內發生熱性痙攣。"
+],
+"a": 2,
+"e": "熱性痙攣後發展為癲癇的最強風險因子是神經發展異常（如腦性麻痺、發展遲緩），其次為複雜型熱性痙攣、癲癇家族史、發燒到抽搐時間短。",
+"r": "Nelson Textbook of Pediatrics 22e：Febrile Seizures；AAP 2011 Febrile Seizures Guideline",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=febrile+seizures+risk+of+epilepsy+neurodevelopmental+abnormality",
+"k": "past",
+"src": "112 年兒專第 14 題"
+},
+{
+"id": "p112-15",
+"c": "ped",
+"d": 2,
+"q": "關於典型格林-巴利症候群 (Guillain-Barré syndrome) 的「主要特徵」，下列何者最不正確？",
+"o": [
+"腦脊髓液典型特徵為細胞蛋白質分離。",
+"大部分會影響眼外肌。",
+"對稱上行四肢無力。",
+"深部肌腱反射減低或消失。",
+"4%兒童會復發。"
+],
+"a": 1,
+"e": "典型 GBS 為對稱上行性無力、反射消失、CSF 蛋白細胞分離；眼外肌受影響是 Miller Fisher 變異型（眼肌麻痺、運動失調、反射消失），並非大部分 GBS 會影響。兒童約 4% 復發。",
+"r": "Nelson Textbook of Pediatrics 22e：Guillain-Barré Syndrome",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=Guillain-Barre+syndrome+children+clinical+features+Miller+Fisher",
+"k": "past",
+"src": "112 年兒專第 15 題"
+},
+{
+"id": "p113-14",
+"c": "ped",
+"d": 2,
+"q": "一位七歲男童過去有癲癇史體重25公斤，近三日因輕微感冒家長忘記給小朋友服用抗痙攣藥物(Anti-Seizure Medication, ASM)，發生癲癇重積症，到急診從開始算已經痙攣有十分鐘，裝上生理監視器穩定氣道後，下列處置應建議優先？",
+"o": [
+"立即給予Hypothermia。",
+"立即給予IV phenytoin 75mg。",
+"立即給予IM Diazepam 10mg。",
+"立即給予IV Ketamine (loading 25mg, maintenance 1-5mg/kg/hr)。",
+"立即給予IM Midazolam 5mg。"
+],
+"a": 4,
+"e": "癲癇重積 5 分鐘以上第一線用 benzodiazepine：無 IV 時 IM midazolam（13–40 kg 給 5 mg，>40 kg 給 10 mg）或 IV lorazepam/diazepam。IM diazepam 吸收不穩不建議；phenytoin 為第二線且劑量應 20 mg/kg；ketamine、低溫非優先。",
+"r": "AES 2016 Guideline: Treatment of Convulsive Status Epilepticus in Children and Adults (Epilepsy Curr 2016)",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=convulsive+status+epilepticus+guideline+intramuscular+midazolam",
+"k": "past",
+"src": "113 年兒專第 14 題"
+},
+{
+"id": "p113-15",
+"c": "ped",
+"d": 3,
+"q": "下列何種神經肌肉疾病，要避免使用去極化肌肉鬆弛劑Succinylcholine？",
+"o": [
+"Spinal Muscular Atrophy。",
+"Duchenne Muscular Dystrophy。",
+"Myotonic Muscular Dystrophy。",
+"Limb-Girdle Muscular Dystrophy。",
+"Nemaline Rod Myopathy。"
+],
+"a": 2,
+"e": "Myotonic dystrophy 使用 succinylcholine 會誘發強直性肌肉收縮（myotonic contracture）使插管、通氣困難；肌肉失養症（如 DMD）亦有高血鉀/橫紋肌溶解風險。官方答案為 C。",
+"r": "Nelson Textbook of Pediatrics 22e：Myotonic Muscular Dystrophy；Anesthesia considerations",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=myotonic+dystrophy+succinylcholine+contraindication",
+"k": "past",
+"src": "113 年兒專第 15 題"
+},
+{
+"id": "p113-16",
+"c": "ped",
+"d": 1,
+"q": "一名13歲青少女，三個禮拜前有發燒及呼吸道感染症狀現已經恢復，但這三天出現失眠、臉部與肢體出現動作異常(dyskinesia)，今天發生痙攣(seizure)、且持續出現精神異常的現象包括語言表達失常送急診就醫，因有出現尿失禁，腹部骨盆腔超音波有異常發現，請問最可能的發現為何？",
+"o": [
+"Renal cell carcinoma。",
+"Hepatoma。",
+"Wilm’s tumor。",
+"Ovarian teratoma。",
+"Splenomegaly。"
+],
+"a": 3,
+"e": "青少女感染後出現精神症狀、運動異常（口臉 dyskinesia）、抽搐、語言障礙、自律神經失調，最符合 anti-NMDA receptor encephalitis，常合併卵巢畸胎瘤，應做骨盆影像並切除腫瘤。",
+"r": "Nelson Textbook of Pediatrics 22e：Autoimmune Encephalitis；Dalmau J, Lancet Neurol 2011",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=anti-NMDA+receptor+encephalitis+ovarian+teratoma+adolescent",
+"k": "past",
+"src": "113 年兒專第 16 題"
+},
+{
+"id": "p113-18",
+"c": "ped",
+"d": 2,
+"q": "關於腦性麻痺（Cerebral palsy, CP）發生率的敘述，下列何者最不正確？",
+"o": [
+"CP的發生率約為3.6/1000。",
+"產前原因約佔80％。",
+"生產中的新生兒窒息（intrapartum asphyxia）佔15-20％。",
+"雙胞胎發生腦性麻痺比單胞胎發生的比率大5至8倍。",
+"腦性麻痺的病人足月生（term）佔的比率比早產兒多。"
+],
+"a": 2,
+"e": "產程中窒息（intrapartum asphyxia）僅約占腦性麻痺的 6–10%（<10%），並非 15–20%；大多數為產前因素。CP 盛行率約 2–3.6/1000，多胞胎風險較高，絕對數上足月兒占多數。",
+"r": "Nelson Textbook of Pediatrics 22e：Cerebral Palsy – Etiology",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=cerebral+palsy+intrapartum+asphyxia+proportion",
+"k": "past",
+"src": "113 年兒專第 18 題"
+},
+{
+"id": "p114-15",
+"c": "ped",
+"d": 2,
+"q": "對於脊髓肌肉萎縮症 (spinal muscular atrophy, SMA)描述， 下列何者最不正確？",
+"o": [
+"為體染色體隱性遺傳疾病，病變主要發生在脊髓的前角神經細胞 (antrior horn cells)。",
+"疾病嚴重度與 SMN2 copy number 有關，SMN2 copy number 越多則愈輕微。",
+"目前健保通過至少已有三種藥物可以治療。",
+"現在主要以孕婦懷孕時的產前篩檢來做診斷。",
+"臉部會有正常表情出現。"
+],
+"a": 3,
+"e": "SMA 為 SMN1 缺失的體染色體隱性疾病，病變在前角細胞；SMN2 套數越多越輕。健保給付 nusinersen、risdiplam、onasemnogene。台灣已納入新生兒篩檢，診斷主要靠新生兒篩檢與基因檢測，而非產前篩檢。病童臉部表情通常保留、智力正常。",
+"r": "Nelson Textbook of Pediatrics 22e：Spinal Muscular Atrophies；國健署 SMA 新生兒篩檢",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=spinal+muscular+atrophy+newborn+screening+SMN2+copy+number",
+"k": "past",
+"src": "114 年兒專第 15 題"
+},
+{
+"id": "p114-17",
+"c": "ped",
+"d": 1,
+"q": "下列敘述何者最不是失神性癲癇 (absence epilepsy)的特點？",
+"o": [
+"常見開始發作於5-8歲。",
+"會表現出先兆 (aura)。",
+"大部分發作持續數秒鐘。",
+"不會有癲癇發作後時期 (postictal period)。",
+"過度換氣3-5 分鐘會誘發發作。"
+],
+"a": 1,
+"e": "兒童失神癲癇：好發 4–10 歲（高峰 5–8 歲），數秒的意識中斷、無 aura、無 postictal，過度換氣誘發，EEG 3 Hz spike-wave。有先兆者應考慮局部（focal）發作。",
+"r": "Nelson Textbook of Pediatrics 22e：Generalized Seizures – Absence seizures",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=childhood+absence+epilepsy+features",
+"k": "past",
+"src": "114 年兒專第 17 題"
+},
+{
+"id": "p114-18",
+"c": "ped",
+"d": 2,
+"q": "下列的神經皮膚症候群(Neurocutanous Syndrome)疾病中，何者的遺傳方式最不同於其他疾病？",
+"o": [
+"結節硬化症第一型Tuberous sclerosis complex TSC1 (tuberous sclerosis 1)。",
+"結節硬化症第二型 TSC2 (tuberous sclerosis 2)。",
+"神經纖維瘤症第一型Neurofibromatosis type 1。",
+"Von Hippel-Lindau症 (Von Hippel-Lindau disease)。",
+"色素失調症 (Incontinentia pigmenti)。"
+],
+"a": 4,
+"e": "TSC1、TSC2、NF1、VHL 皆為體染色體顯性遺傳；Incontinentia pigmenti（IKBKG/NEMO）為 X-linked 顯性，男性多胎死腹中。",
+"r": "Nelson Textbook of Pediatrics 22e：Neurocutaneous Syndromes",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=incontinentia+pigmenti+X-linked+dominant",
+"k": "past",
+"src": "114 年兒專第 18 題"
+},
+{
+"id": "p114-19",
+"c": "ped",
+"d": 1,
+"q": "關於腦性麻痺 (Cerebral Palsy) 中的痙攣型雙邊麻痺 (Spastic diplegia) ，下列敘述何者最正確？",
+"o": [
+"主要影響為雙側上肢，腿部較少受影響。",
+"典型為單側肢體運動障礙，常因產前腦中風所致。",
+"常見於因核黃疸 (Kernicterus) 所致的嬰兒。",
+"與早產有關，典型神經影像為周腦室白質軟化症 (Periventricular leukomalacia)。",
+"以腋下支撐懸起嬰兒時，可見下肢外展（Abduction of lower limbs）。"
+],
+"a": 3,
+"e": "痙攣型雙邊麻痺主要影響下肢、上肢較輕，與早產相關，典型影像為 PVL；懸吊時雙下肢呈剪刀腳（內收）。單側為偏癱；核黃疸致 dyskinetic CP。",
+"r": "Nelson Textbook of Pediatrics 22e：Cerebral Palsy",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=spastic+diplegia+periventricular+leukomalacia+preterm",
+"k": "past",
+"src": "114 年兒專第 19 題"
+},
+{
+"id": "p114-20",
+"c": "ped",
+"d": 2,
+"q": "有關兒童癲癇抗癲癇藥物停藥(discontinuation)的敘述，何者最不正確？",
+"o": [
+"目前的共識是當無發作時間超過1年時，可考慮停藥。",
+"對於所謂”自限性癲癇症候群(self-limited epilepsy syndrome)”的病人，可提前於治療6個月後停藥。",
+"停藥後再發的最大風險因子是停藥前尚具異常的腦波。",
+"Valproic acid服用中的正常腦波可能會有”偽正常”的可能性, 即異常波的消失是藥物的暫時性抑制。",
+"停藥後的再發作多發生於停藥後6個月內。"
+],
+"a": 0,
+"e": "一般共識為無發作 ≥2 年才考慮停藥（部分自限性症候群可較早）；最大再發風險因子為停藥前 EEG 仍異常；再發多在停藥後 6–12 個月內。",
+"r": "Nelson Textbook of Pediatrics 22e：Treatment of Seizures and Epilepsy – Discontinuing therapy",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=antiseizure+medication+withdrawal+children+seizure+free+2+years",
+"k": "past",
+"src": "114 年兒專第 20 題"
+},
+{
+"id": "p115-7",
+"c": "ped",
+"d": 2,
+"q": "一位 1 歲 4 個月的男孩，身高 80 cm (約 50th -85th percentile)、體重 11 kg (約 50th -85th  percentile)，頭圍51 cm (超過 97th percentile)，會說有意義的字：狗狗、爸爸、媽媽…，目前還不會走路、坐不穩。媽媽主訴家裡的人頭都較大，下一步最適當的處置為何？",
+"o": [
+"轉介至牙科檢查是否因為乳牙萌出過慢影響整體發育。",
+"身高體重均正常，告知家長孩子只是發展較慢，再觀察三個月。",
+"建議家長加強營養攝取，改善體重以利行走。",
+"安排腦部影像檢查，以排除水腦症或神經病變。",
+"為家族性頭圍較大先觀察三個月。"
+],
+"a": 3,
+"e": "頭圍 >97 百分位，同時有明顯動作發展遲緩（16 個月不會走、坐不穩），不能只以「家族性大頭」解釋。良性家族性巨頭症的發展應該正常，且父母頭圍也偏大。合併發展遲緩時，應安排腦部影像（超音波／MRI）以排除水腦、結構異常或代謝/遺傳疾病。",
+"r": "Nelson Textbook of Pediatrics 22e：Macrocephaly",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=macrocephaly+developmental+delay+neuroimaging+evaluation",
+"k": "past",
+"src": "115 年兒專第 7 題"
+},
+{
+"id": "p115-62",
+"c": "ped",
+"d": 2,
+"q": "有關熱性痙攣( Febrile seizure )後續發展成癲癇( Epilepsy )之高風險因子，下列敘述何者最正確？",
+"o": [
+"單純型熱性痙攣較有癲癇家族史者之風險為高。",
+"複雜型熱性痙攣中，若出現局部性抽搐，其風險較痙攣持續超過15分鐘者為高。",
+"熱性痙攣後EEG若無異常，即可完全排除未來發展成癲癇。",
+"神經發展異常者後續不可能發展成癲癇。",
+"開始發燒一小時內發生熱性痙攣，則後續發展成癲癇之風險高達五成。"
+],
+"a": 1,
+"e": "熱性痙攣後發生癲癇的危險因子：神經發展異常、複雜型熱性痙攣（局部發作、24 小時內重複、>15 分鐘）、癲癇家族史、發燒到抽搐時間短。其中局部性發作的風險最高，高於持續時間長者。EEG 正常不能排除日後的癲癇；即使有危險因子，整體風險多在 10% 以內，不是五成。",
+"r": "Nelson Textbook of Pediatrics 22e：Febrile Seizures",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=febrile+seizure+risk+factors+subsequent+epilepsy+focal+complex",
+"k": "past",
+"src": "115 年兒專第 62 題"
+},
+{
+"id": "p115-63",
+"c": "ped",
+"d": 2,
+"q": "對於有腦性麻痺(Cerebral Palsy)症狀的病人，有些臨床特徵 (Clinical Features)出現時，會考慮做遺傳和代謝疾病的檢查，這些臨床特徵最不包括下列何者？",
+"o": [
+"不正常動作症狀在初期一段時間正常發育後出現 (Motor symptom onset after an initial period of normal development)。",
+"家族中有兄弟姊妹表現相同神經症狀。",
+"神經發育倒退 (Developmental regression)。",
+"進行性神經系統症狀 (Progressive neurologic symptoms)。",
+"動作症狀臨床上沒有波動性 (No fluctuation of motor symptoms)。"
+],
+"a": 4,
+"e": "腦性麻痺是「非進行性」的腦損傷。出現以下「紅旗」時應懷疑遺傳或代謝疾病（CP mimics）：先有一段正常發展後才出現症狀、退化、進行性神經症狀、手足同胞有相同症狀、症狀有波動性（如多巴反應性肌張力不全）、沒有周產期危險因子、影像正常。「沒有波動性」不是紅旗。",
+"r": "Nelson Textbook of Pediatrics 22e：Cerebral Palsy: differential diagnosis",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=cerebral+palsy+mimics+genetic+metabolic+red+flags",
+"k": "past",
+"src": "115 年兒專第 63 題"
+},
+{
+"id": "p115-64",
+"c": "ped",
+"d": 3,
+"q": "下列敘述何者最不是抗-NMDA受體腦炎 (Anti-N-Methyl-D- Aspartate receptor encephalitis) (Anti-NMDA encephalitis)的特點？",
+"o": [
+"在孩童及青少年時期是第二常見的自體免疫腦炎(autoimmune encephalitis)。",
+"整體來說女性佔百分之八十。",
+"在青少年及年輕成人的群體一開始的表現常以明顯的精神病學的表現 (prominent psychiatric manifestation)。",
+"約有百分之二十可能會復發。",
+"治療主要以移除腫瘤 (若有發現腫瘤) 及適當的免疫治療為主。"
+],
+"a": 3,
+"e": "Anti-NMDAR 腦炎是兒童第二常見的自體免疫腦炎（僅次於 ADEM），約 80% 為女性。青少年常以精神症狀開始，接著出現運動異常、癲癇、自律神經失調。治療以免疫治療加上切除腫瘤（卵巢畸胎瘤）為主。復發率約 12%（Titulaer 2013），而非 20%，所以官方答案為 (D)。",
+"r": "Titulaer MJ et al. Treatment and prognostic factors in anti-NMDAR encephalitis (Lancet Neurol 2013;12:157)",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=anti-NMDA+receptor+encephalitis+relapse+rate+children+Titulaer",
+"k": "past",
+"src": "115 年兒專第 64 題"
+},
+{
+"id": "p115-66",
+"c": "ped",
+"d": 3,
+"q": "一位一歲六個月男童家族有熱痙攣病史，在六個月大接種疫苗體溫上升到攝氏38度，出現熱痙攣達二十分鐘，當時發展評估為正常，但近半年反覆型局部熱痙攣發作，在體溫正常時也發作，神經學正常但是語言與認知發展能力停滯甚至退步，下列處置何者最不合適？",
+"o": [
+"建議腦波檢查。",
+"建議SCN1A基因檢測。",
+"建議神經發展評估複查。",
+"建議家長應要考慮個案應是熱痙攣相關癲癇症，例如卓飛氏症候群 (Dravet syndrome)。",
+"建議應投與局部抗痙攣藥物例如 oxacarbazepine (OXC)。"
+],
+"a": 4,
+"e": "1 歲前發燒（含疫苗後）引起長時間抽搐，之後出現反覆半側或局部抽搐、無熱抽搐，並伴隨發展停滯或退化，高度懷疑 Dravet 症候群（SCN1A）。鈉離子通道阻斷劑（carbamazepine、oxcarbazepine、lamotrigine、phenytoin）會加重發作，應避免使用。建議用 valproate、clobazam、stiripentol、fenfluramine、cannabidiol。",
+"r": "ILAE / International Consensus on Dravet Syndrome Diagnosis and Management (Epilepsia Open 2022;7:678)",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=Dravet+syndrome+sodium+channel+blockers+contraindicated+SCN1A",
+"k": "past",
+"src": "115 年兒專第 66 題"
+},
+{
+"id": "p115-67",
+"c": "ped",
+"d": 2,
+"q": "一位五歲女童發燒、意識漸變化甚至混亂，之後發生反覆痙攣(seizure)，住院後血液及脊髓液檢查無任何病原體被發現，腦部核磁共振發現大腦多處白質大小不等範圍的病灶，基底核也有顯著病灶，經免疫治療及症狀藥物治療後，一周後順利出院，之後追蹤臨床與影像也漸恢復正常，她最可能的疾病是？",
+"o": [
+"Multiple Sclerosis (MS)。",
+"Lupus encephalitis。",
+"Acute disseminated encephalomyelitis (ADEM)。",
+"Neuromyelitis optica spectrum disorder (NMOSD)。",
+"Clinically isolated syndrome (CIS)。"
+],
+"a": 2,
+"e": "ADEM 的典型表現：病毒感染或疫苗接種後出現腦病變（意識改變）、多灶性神經症狀，MRI 可見多處大小不一的白質病灶，常侵犯基底核與視丘。為單相病程，對類固醇反應好，影像會逐漸消退。MS 則是復發性，病灶多在腦室周圍。",
+"r": "Nelson Textbook of Pediatrics 22e：Acute Disseminated Encephalomyelitis",
+"u": "https://pubmed.ncbi.nlm.nih.gov/?term=acute+disseminated+encephalomyelitis+children+MRI+basal+ganglia+monophasic",
+"k": "past",
+"src": "115 年兒專第 67 題"
+}
+]
