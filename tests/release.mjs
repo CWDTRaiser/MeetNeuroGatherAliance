@@ -17,7 +17,4 @@ assert.ok(fs.readFileSync('app/page.tsx','utf8').includes('await getChatGPTUser'
 console.log('Client package checked. No preview fixtures, plaintext questions, or original JPEGs.');
 assert.ok(fs.readFileSync('app/page.tsx','utf8').includes('if (!user)'));
 assert.ok(fs.readFileSync('app/api/[resource]/route.ts','utf8').includes('await getChatGPTUser'));
-for (const f of fs.readdirSync('dist/server',{recursive:true}).filter(n=>n.endsWith('.js'))) {
- const source=fs.readFileSync('dist/server/'+f,'utf8');
- assert.ok(!source.includes('/signin-with-chatgpt?return_to='));
-}
+assert.match(fs.readFileSync('app/page.tsx','utf8'),/href="\/signin-with-chatgpt\?return_to=%2F" target="_top"/);

@@ -28,7 +28,7 @@ export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
 
   return {
     userId,
-    displayName: fullName ?? email,
+    displayName: fullName || email || "修行者",
     email,
     fullName,
   };

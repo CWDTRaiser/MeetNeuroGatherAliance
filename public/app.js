@@ -1207,6 +1207,10 @@ const urls = /* @__PURE__ */ new Map();
 async function loadPlate(img) {
   const path = img.dataset.plate, n = path.match(/^p\/(\d+)\.jpg$/)?.[1];
   if (!n) return;
+  if (["95","123","138"].includes(n)) {
+    img.replaceWith(document.createTextNode("此附圖待去識別化，暫不顯示。"));
+    return;
+  }
   try {
     if (!urls.has(path)) {
       const endpoint = "/api/figure?n=" + n;
