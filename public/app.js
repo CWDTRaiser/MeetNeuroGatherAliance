@@ -548,7 +548,7 @@ async function testNotification() {
 // 系統（標題列齒輪）：存檔、題庫來源、開發人員工具；正式玩法不放測試按鈕
 function gear() {
   const inv = s.sect?.id ? panel(`<h3>測試：宗門緊急任務</h3><p class="muted">手動觸發一次入侵，獎懲與正式版相同。觸發後會跳出通知，${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，逾時扣 ${Core.INVADE.penalty} 靈氣。</p>${s.invasion?.status === "active" ? btn("迎戰入侵中的異獸", "invgo", "primary full") : `<div class="row">${btn("立即入侵", "invade:0", "primary")}${btn("10 秒後入侵", "invade:10")}</div><p class="muted">選「10 秒後」可先切到別的 App 或關螢幕，看通知會不會跳出來。</p>`}`) : panel(`<h3>測試：宗門緊急任務</h3><p class="muted">先拜入宗門才能測試異獸入侵。</p>`);
-  return `<h2 class="sys-h">系統</h2>` + newsPrefPanel() + panel(`<h3>存檔管理</h3><p>已登入 ${E(account)}。使用同一個 ChatGPT 帳號即可跨裝置續玩。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`) + `<h2 class="dev-h">開發人員</h2><p class="muted">以下為測試工具，正式玩法不需要使用。</p>` + notificationPanel() + inv;
+  return `<h2 class="sys-h">系統</h2>` + accountPanel() + newsPrefPanel() + panel(`<h3>存檔管理</h3><p>${gauth?.google ? "使用同一個 Google 帳號即可跨裝置續玩。" : "使用同一個 ChatGPT 帳號即可跨裝置續玩。"}可匯出備份，或把舊帳號的匯出檔匯入合併。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`) + `<h2 class="dev-h">開發人員</h2><p class="muted">以下為測試工具，正式玩法不需要使用。</p>` + notificationPanel() + inv;
 }
 function sect() {
   const d = Core.day(), st = Core.dayStats(s, d), my = s.sect;
@@ -832,6 +832,15 @@ document.addEventListener("click", (e) => {
     testNotification();
   } else if (a === "invade") {
     invadeTest(+v || 0);
+  } else if (a === "glogin") {
+    googleLogin();
+  } else if (a === "glogout") {
+    googleLogout();
+  } else if (a === "gadd") {
+    const v2 = document.querySelector("#gmail")?.value.trim();
+    if (v2) playerEdit("add", v2);
+  } else if (a === "gdel") {
+    playerEdit("remove", v);
   } else if (a === "newspub") {
     newsPublish();
   } else if (a === "cheer") {
@@ -1156,9 +1165,57 @@ document.addEventListener("visibilitychange", () => {
 setInterval(() => {
   if (!document.hidden && !captureForm()) sync(true);
 }, 2e4);
+// ── Google 帳號登入（存檔在玩家自己的 Google 雲端硬碟）──
+let gauth = null;
+async function gauthInfo() {
+  try { gauth = await (await fetch("/api/gauth", { cache: "no-store" })).json(); } catch { gauth = null; }
+  return gauth;
+}
+function gsiLoad() {
+  if (window.google?.accounts?.oauth2) return Promise.resolve();
+  return new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
+}
+async function googleLogin() {
+  const say = (t) => { const el = document.querySelector("#login-state"); if (el) el.textContent = t; };
+  try {
+    if (!gauth?.configured) return say("Google 登入尚未設定。");
+    say("開啟 Google 登入視窗…");
+    await gsiLoad();
+    const client = google.accounts.oauth2.initCodeClient({ client_id: gauth.clientId, scope: gauth.scope, ux_mode: "popup", callback: async (res) => {
+      if (!res.code) return say("登入已取消。");
+      say("登入中…");
+      const r = await fetch("/api/gauth", { method: "POST", headers: { "x-game": "v1", "Content-Type": "application/json" }, body: JSON.stringify({ code: res.code }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok) return location.reload();
+      say(d.error === "not invited" ? `${d.email || "這個帳號"} 還沒受邀。請請站主把你的 Gmail 加入名單。` : d.error === "scope" ? "需要勾選「Google 雲端硬碟」權限才能存檔，請再登入一次並勾選。" : d.error === "consent" ? "請到 Google 帳戶的「第三方應用程式」移除神峰問道錄後再登入一次。" : "登入失敗，請再試一次。");
+    }, error_callback: () => say("登入視窗被關閉或被擋下，請允許彈出視窗後再試。") });
+    client.requestCode();
+  } catch { say("無法載入 Google 登入，請確認網路。"); }
+}
+async function loginScreen() {
+  await gauthInfo();
+  app.innerHTML = panel(`<h2>登入神峰問道錄</h2><p>使用 ChatGPT 帳號開啟本站，或用受邀的 Google 帳號登入。</p>${gauth?.configured ? `${btn("用 Google 帳號登入", "glogin", "primary full")}<p class="muted">Google 登入的存檔會放在你自己的 Google 雲端硬碟（本遊戲專用的隱藏資料夾），換手機登入同一個帳號即可接續。</p>` : '<p class="muted">Google 登入尚未開放。</p>'}<p id="login-state" role="status"></p>`);
+}
+async function googleLogout() {
+  await fetch("/api/gauth", { method: "POST", headers: { "x-game": "v1", "Content-Type": "application/json" }, body: JSON.stringify({ action: "logout" }) }).catch(() => {});
+  location.reload();
+}
+async function playerEdit(action, email) {
+  const r = await fetch("/api/gauth", { method: "POST", headers: { "x-game": "v1", "Content-Type": "application/json" }, body: JSON.stringify({ action, email }) }).catch(() => null);
+  toast(r?.ok ? (action === "add" ? "已加入名單" : "已移出名單") : "名單更新失敗");
+  await gauthInfo();
+  render();
+}
+function accountPanel() {
+  const g = gauth?.google;
+  const who = g ? `<p>以 Google 帳號 ${E(g.email)} 登入。存檔放在你的 Google 雲端硬碟（本遊戲專用的隱藏資料夾，可在雲端硬碟「設定 → 管理應用程式」查看或刪除）。</p>${btn("登出", "glogout", "full")}` : `<p>以 ChatGPT 帳號 ${E(account)} 登入，存檔在本站雲端。</p>`;
+  const list = gauth?.owner && gauth.configured ? `<div class="label">受邀的 Google 帳號</div><p class="muted">名單內的 Gmail 可以用 Google 登入，存檔在他們自己的雲端硬碟。</p>${(gauth.players || []).map((e) => `<div class="row player-row"><span class="user-text">${E(e)}</span>${btn("移除", "gdel:" + e)}</div>`).join("") || '<p class="muted">名單是空的。</p>'}<div class="row"><input id="gmail" type="email" placeholder="someone@gmail.com" autocomplete="off">${btn("加入", "gadd", "primary")}</div>` : "";
+  return panel(`<h3>帳號</h3>${who}${list}`);
+}
 async function init() {
   try {
     const [br, sr] = await Promise.all(["/api/bank", "/api/save"].map((path) => fetch(path, { cache: "no-store" })));
+    if (br.status === 401 || sr.status === 401) return loginScreen();
     if (!br.ok || !sr.ok) throw Error();
     bank = (await br.json()).flat();
     bankMap = new Map(bank.map((q) => [q.id, q]));
@@ -1208,6 +1265,7 @@ async function init() {
     globalThis.navigator?.serviceWorker?.addEventListener("message", (e) => { if (e.data?.type === "news") { newsSync(); go("home"); } });
     if (new URLSearchParams(location.search).has("news")) history.replaceState(null, "", "/");
     newsSync();
+    gauthInfo().then(() => { if (page === "gear") render(); });
     const fromPush = new URLSearchParams(location.search).has("invade");
     if (fromPush) { history.replaceState(null, "", "/"); await invSync(); if (s.invasion?.status === "active") { invEnter(); sync(); return; } }
     else invSync();

@@ -364,3 +364,6 @@ body.invaded main:before{content:"山門遭異獸入侵";display:block;text-alig
 .news-board{margin:18px 0 6px}.news-pub,.news-item{border:1px solid var(--line);background:var(--paper,#fffdf8);padding:14px 16px;margin:10px 0}
 .news-pub{border-color:var(--accent);background:linear-gradient(90deg,#fff6ea,#fffdf8)}.news-item p{margin:0 0 8px;line-height:1.7}
 .news-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}.news-meta button{padding:6px 16px}
+/* 帳號與受邀名單 */
+.player-row{justify-content:space-between;align-items:center;gap:10px;margin:6px 0}.player-row span{overflow-wrap:anywhere}
+#gmail{flex:1;min-width:0}
