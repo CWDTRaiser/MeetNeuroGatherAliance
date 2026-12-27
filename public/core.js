@@ -66,6 +66,17 @@ const Core = (() => {
   // 異獸入侵：時限內作答 3 題（不必答對）即擊退；逾時扣靈氣
   const INVADE = { need: 3, minutes: 30, qi: 150, stones: 150, items: 3, penalty: 60 };
   const invReward = (k) => ({ qi: Math.round(INVADE.qi * k / INVADE.need), stones: Math.round(INVADE.stones * k / INVADE.need), items: Math.round(INVADE.items * k / INVADE.need) });
+  // 境界層次：煉體、煉氣、築基以十等份分「第一層」到「第十層」，靈氣達到渡劫門檻為「圓滿」；
+  // 金丹以上分前期、中期、後期與圓滿；飛升不分。層次只是顯示，層與層之間不必渡劫。
+  const LAYER_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'], LAYERS = 10;
+  function stage(s, x = xp(s)) {
+    const n = s.level, lo = C.levels[n], hi = C.levels[n + 1], name = C.names[n];
+    if (hi === undefined) return { name, label: name, full: false };
+    if (x >= hi) return { name, label: name + '圓滿', full: true };
+    const f = Math.max(0, (x - lo) / (hi - lo));
+    if (n <= 2) return { name, label: `${name}第${LAYER_NUM[Math.min(LAYERS - 1, Math.floor(f * LAYERS))]}層`, full: false };
+    return { name, label: name + ['前期', '中期', '後期'][Math.min(2, Math.floor(f * 3))], full: false };
+  }
   // 尬廣：恭喜別人得 5 靈石（每天前 5 次），自己的公告每多一位道友恭喜得 2 靈石
   const CHEER = { give: 5, got: 2, daily: 5, max: 200 };
   const twDay = (t) => new Date(t + 8 * 3600e3).toISOString().slice(0, 10);
@@ -384,6 +395,6 @@ const Core = (() => {
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
-  return { CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+  return { stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

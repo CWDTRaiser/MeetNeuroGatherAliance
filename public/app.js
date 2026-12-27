@@ -73,7 +73,7 @@ function home() {
  <div class="heroText"><div class="identity"><b>${E(s.profile.name)}</b><span class="seal">${C.titles[n]}</span></div>${titleName() ? `<div class="feat-line"><span class="feat-title">${E(titleName())}</span></div>` : ""}
  <div class="realm">${C.names[n]}<span>境</span></div>
  <div class="root">${icon("leaf")}${s.profile.root ? E(cats[s.profile.root]) + "靈根" : "未立靈根"}</div>
- <div class="xp"><div><b>靈氣</b><span><strong>${x.toLocaleString()}</strong>${next ? " / " + next.toLocaleString() : ""}</span></div>
+ <div class="xp"><div><b>${Core.stage(s, x).label}</b><span>靈氣 <strong>${x.toLocaleString()}</strong>${next ? " / " + next.toLocaleString() : ""}</span></div>
  ${bar(next ? (x - C.levels[n]) / (next - C.levels[n]) * 100 : 100)}
  <div class="distance">${next ? x >= next ? "靈氣已滿，可突破至" + C.names[n + 1] + "境" : "距" + C.names[n + 1] + "境尚需 " + (next - x).toLocaleString() + " 靈氣" : "已達飛升"}</div></div>
  <div class="heroBtns">${next && x >= next ? btn("渡劫突破", "trib", "paint") : ""}${btn(icon("sword") + (canResume ? "繼續修煉" : "開始修煉"), canResume ? "go:" + resumePage() : "go:filter", next && x >= next ? "secondary" : "paint")}</div>
@@ -86,7 +86,7 @@ function home() {
  </div>
  ${todayPanel()}
  <h2 class="ways-h"><i></i>修行法門<span></span><time>${icon("stone")} 靈石 ${(s.wallet || 0).toLocaleString()}</time></h2>
- <div class="overview ways">${[["ret", "閉關", "最長 " + (s.retreat?.best || 0) + " 題", "連續作答，靈氣漸增"], ["go:dun", "秘境", Object.values(s.clears || {}).reduce((a, b) => a + b, 0) + " 次通關", "選門探索，各科題目"], ["go:sect", "宗門", s.sect?.id ? `<span class="user-text">${E(Core.sectInfo(s).name)}</span>` : "尚未拜入", s.sect?.id ? Core.RANKS[s.sect.rank].name + "・貢獻 " + s.sect.contrib : "接任務、換貢獻"], ["go:save", "坊市", "行囊 " + Object.values(Core.bag(s)).reduce((a, b) => a + b, 0) + " 件", "以靈石換符籙丹藥"]].map(([k, name, num, label]) => `<button data-action="${k}" class="quick way ${k.replace("go:", "")}"><div><b>${name}</b><div class="sub">${num}</div><span>${label}</span></div></button>`).join("")}</div>
+ <div class="overview ways">${[["ret", "閉關", "最長 " + (s.retreat?.best || 0) + " 題", "連續作答，靈氣漸增"], ["go:dun", "秘境", Object.values(s.clears || {}).reduce((a, b) => a + b, 0) + " 次通關", "選門探索，各科題目"], ["go:sect", "宗門", s.sect?.id ? `<span class="user-text">${E(Core.sectInfo(s).name)}</span>` : "尚未拜入", s.sect?.id ? Core.RANKS[s.sect.rank].name + "・貢獻 " + s.sect.contrib : "接任務、換貢獻"], ["go:board", "神道榜", boardState ? boardState.cards.length + " 位道友上榜" : "同門排行", "境界、名片與動態"], ["go:save", "坊市", "行囊 " + Object.values(Core.bag(s)).reduce((a, b) => a + b, 0) + " 件", "以靈石換符籙丹藥"]].map(([k, name, num, label]) => `<button data-action="${k}" class="quick way ${k.replace("go:", "")}"><div><b>${name}</b><div class="sub">${num}</div><span>${label}</span></div></button>`).join("")}</div>
  </div>`;
 }
 function resumable() {
@@ -162,7 +162,7 @@ function stats() {
   }).join("")}`);
 }
 function settings() {
-  return panel(`<h2>洞府 · 角色</h2><div class="avatar">${avatar()}</div><label>道號<input id="name" type="text" maxlength="32" value="${E(s.profile.name)}"></label><label>本命靈根 <select id="root"><option value="">未選擇</option>${Object.entries(cats).map(([k, l]) => `<option value="${k}" ${s.profile.root === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>${btn(`成就與稱號 · ${Core.achievements(s).filter((a) => a.done).length}${titleName() ? "（佩戴：" + E(titleName()) + "）" : ""}`, "go:feats", "full")}${wardrobe()}<p class="muted">${WARDROBE ? "造型隨境界解鎖，部分可在此以靈石購得。" : "白衣：煉氣；墨鶴：築基；朱衣：金丹。"}</p>${btn("儲存角色", "profile", "primary full")}`) + shop();
+  return panel(`<h2>洞府 · 角色</h2><div class="avatar">${avatar()}</div><label>道號<input id="name" type="text" maxlength="32" value="${E(s.profile.name)}"></label><label>本命靈根 <select id="root"><option value="">未選擇</option>${Object.entries(cats).map(([k, l]) => `<option value="${k}" ${s.profile.root === k ? "selected" : ""}>${l}</option>`).join("")}</select></label><label>簽名檔<input id="sign" type="text" maxlength="60" value="${E(s.profile.sign || "")}" placeholder="一句話，顯示在神道榜名片上"></label><div class="card-opts"><label class="check"><input id="listed" type="checkbox" ${s.profile.listed !== false ? "checked" : ""}> 登上神道榜</label><label class="check"><input id="showst" type="checkbox" ${s.profile.showStatus !== false ? "checked" : ""}> 顯示上線狀態（關閉時別人看到「離線中」）</label></div>${btn(`成就與稱號 · ${Core.achievements(s).filter((a) => a.done).length}${titleName() ? "（佩戴：" + E(titleName()) + "）" : ""}`, "go:feats", "full")}${wardrobe()}<p class="muted">${WARDROBE ? "造型隨境界解鎖，部分可在此以靈石購得。" : "白衣：煉氣；墨鶴：築基；朱衣：金丹。"}</p>${btn("儲存角色", "profile", "primary full")}`) + shop();
 }
 
 // ── 合併版新增：閉關、天劫、秘境、坊市 ──
@@ -418,8 +418,54 @@ function taskRow(kind, t, st, date) {
   const [have, need] = Core.progress(t.need, st), done = s.done?.[`${date}:${kind}:${t.id}`], reward = kind === "daily" ? (t.reward.stones ? t.reward.stones + " 靈石" : Core.items[t.reward.item].name) : "貢獻 " + Core.contribOf(s, t);
   return `<div class="task ${done ? "done" : ""}"><div><b>${E(t.text)}</b><span class="muted">${Math.min(have, need)} / ${need} · ${reward}</span>${bar(Math.min(100, have / need * 100))}</div>${done ? `<span class="muted">已領</span>` : btn("領取", `claim:${kind}:${t.id}`, have >= need ? "primary" : "")}</div>`;
 }
+// ── 神道榜：名片與上線狀態 ──
+let boardState = null, cardSent = "";
+const STATUS_NAME = { online: "上線中", ret: "閉關中", quiz: "修煉中", dun: "秘境中", trib: "渡劫中", inv: "抵禦異獸", offline: "離線中" };
+async function boardApi(body) {
+  const opt = body ? { method: "POST", headers: { "x-game": "v1", "Content-Type": "application/json" }, body: JSON.stringify(body) } : { headers: { "x-game": "v1" }, cache: "no-store" };
+  const r = await fetch("/api/board", opt);
+  if (!r.ok) throw Error("board " + r.status);
+  return r.json();
+}
+function myCard() {
+  const o = WARDROBE ? outfit() : {}, set = WARDROBE ? avatarSet() : null;
+  return { name: s.profile.name, title: titleName() || C.titles[s.level], level: s.level, xp: Core.xp(s), stage: Core.stage(s).label, root: s.profile.root ? cats[s.profile.root] : "", sign: s.profile.sign || "", avatar: set ? { dir: set.dir, pet: o.pet || "", robe: o.robe || "", hair: o.hair || "", gear: o.gear || "" } : {} };
+}
+async function cardPush(force) {
+  const body = { action: "card", card: myCard(), listed: s.profile.listed !== false, showStatus: s.profile.showStatus !== false }, text = JSON.stringify(body);
+  if (!force && text === cardSent) return;
+  try { await boardApi(body); cardSent = text; } catch {}
+}
+function myStatus() {
+  if (page === "quiz" && session) return { ret: "ret", trib: "trib", dun: "dun", inv: "inv" }[session.mode] || "quiz";
+  if (page === "dun") return "dun";
+  return "online";
+}
+async function beat() {
+  if (!ready || document.hidden) return;
+  await cardPush(false);
+  try { await boardApi({ action: "beat", status: myStatus() }); } catch {}
+}
+setInterval(beat, 6e4);
+async function boardSync() {
+  try { boardState = await boardApi(); } catch {}
+  if (page === "board" || page === "home") render();
+}
+function cardFigure(a) {
+  if (!a?.dir) return '<div class="card-fig blank"></div>';
+  const src = (k, id) => `/${a.dir}/${k}_${id}.png`;
+  const layers = [a.pet && src("pet", a.pet), `/${a.dir}/body.png`, a.robe && src("robe", a.robe), a.hair && src("hair", a.hair), a.gear && src("gear", a.gear)].filter(Boolean);
+  return `<div class="card-fig">${layers.map((u) => `<img src="${E(u)}" alt="" loading="lazy" decoding="async">`).join("")}</div>`;
+}
+function board() {
+  const b = boardState;
+  if (!b) { boardSync(); return panel(`<h2>神道榜</h2><p class="muted">讀取中…（離線時無法查看）</p>`); }
+  const rows = b.cards.map((c, i) => `<div class="card-row${c.mine ? " mine" : ""}"><span class="rank">${i + 1}</span>${cardFigure(c.avatar)}<div class="card-body"><div class="card-top"><b class="user-text">${E(c.name)}</b><span class="status ${E(c.status)}">${STATUS_NAME[c.status] || "離線中"}</span></div><div class="card-sub"><span class="seal">${E(c.title || C.titles[c.level] || "")}</span> ${E(c.stage || C.names[c.level] || "")}${c.root ? ` · <span class="user-text">${E(c.root)}靈根</span>` : ""}</div>${c.sign ? `<p class="card-sign user-text">${E(c.sign)}</p>` : ""}</div></div>`).join("");
+  const off = s.profile.listed === false ? `<p class="muted">你目前沒有上榜，可在洞府開啟。</p>` : "";
+  return `<h2 class="sys-h">神道榜</h2><p class="muted">同門道友的境界與動態（自行回報）。名片在洞府編輯。</p>${off}${panel(rows || '<p class="muted">還沒有人上榜。</p>')}${btn("編輯我的名片", "go:save", "full")}`;
+}
 // ── 尬廣（突破公告）──
-let newsState = null, newsTpl = null;
+let newsState = null, newsTpl = null, newsAuto = false;
 async function newsApi(body, q = "") {
   const opt = body ? { method: "POST", headers: { "x-game": "v1", "Content-Type": "application/json" }, body: JSON.stringify(body) } : { headers: { "x-game": "v1" }, cache: "no-store" };
   const r = await fetch("/api/news" + q, opt);
@@ -434,7 +480,11 @@ async function newsSync() {
     const d = await newsApi();
     newsState = d;
     for (const lv of d.posted || []) if (Core.apply.posted(s, { level: lv })) save("posted", { level: lv });
-    for (const x of d.items || []) if (x.mine && Core.apply.cheered(s, { id: x.id, n: x.cheers })) { save("cheered", { id: x.id, n: x.cheers }); toast(`${x.cheers} 位道友恭喜你`); }
+    for (const x of d.items || []) {
+      if (x.kind !== "msg" && x.mine && Core.apply.cheered(s, { id: x.id, n: x.cheers })) { save("cheered", { id: x.id, n: x.cheers }); toast(`${x.cheers} 位道友恭喜你`); }
+      if (x.kind !== "msg" && !x.mine && x.cheered && !s.cheer?.gave?.[x.id]) { const at = Date.now(); if (Core.apply.cheer(s, { id: x.id, at })) save("cheer", { id: x.id, at }); }   // 在通知上按的恭喜
+    }
+    if (d.enabled && !newsAuto && globalThis.Notification?.permission === "granted") { newsAuto = true; newsTurn(true, true); }   // 預設開啟：已授權通知就自動登記這台裝置
   } catch {}
   if (page === "home" || page === "gear") render();
 }
@@ -450,21 +500,49 @@ async function newsPublish() {
 async function newsCheer(id) {
   try {
     await newsApi({ action: "cheer", id, name: s.profile.name });
-    const at = Date.now(), before = s.wallet || 0;
-    if (Core.apply.cheer(s, { id, at })) { save("cheer", { id, at }); toast(s.wallet > before ? `恭喜送出，得 ${Core.CHEER.give} 靈石` : "恭喜送出（今日賞賜已滿）"); }
+    const at = Date.now(), before = s.wallet || 0, x = newsState?.items?.find((n) => n.id === id);
+    if (x?.kind === "msg") toast("已按讚");
+    else if (Core.apply.cheer(s, { id, at })) { save("cheer", { id, at }); toast(s.wallet > before ? `恭喜送出，得 ${Core.CHEER.give} 靈石` : "恭喜送出（今日賞賜已滿）"); }
   } catch { toast("恭喜失敗，請稍後再試"); }
   newsSync();
 }
+async function newsFocus(id, reply) {
+  await newsSync();
+  go("home");
+  if (!id) return;
+  setTimeout(() => { document.querySelector("#n-" + CSS.escape(id))?.scrollIntoView({ block: "center" }); if (reply) document.querySelector("#r-" + CSS.escape(id))?.focus(); }, 300);
+}
+async function newsReply(id) {
+  const el = document.querySelector("#r-" + CSS.escape(id)), text = el?.value.trim();
+  if (!text) return;
+  try { await newsApi({ action: "reply", id, text, name: s.profile.name }); toast("已回覆"); } catch { return toast("回覆失敗，請稍後再試"); }
+  newsSync();
+}
+async function newsMessage() {
+  const el = document.querySelector("#bc-text"), text = el?.value.trim();
+  if (!text) return toast("先輸入要傳音的內容");
+  try { await newsApi({ action: "message", text, name: s.profile.name }); el.value = ""; toast("傳音已送出，開啟通知的道友會收到"); } catch (e) { toast(e.status === 403 ? "只有站主可以傳音" : "傳音失敗"); }
+  newsSync();
+}
+function broadcastPanel() {
+  if (!newsState?.owner) return "";
+  return panel(`<h3>神峰傳音（尬廣訊息）</h3><p class="muted">輸入訊息後送出，所有開啟尬廣通知的道友會立刻收到推播，通知上可以按讚或回覆。訊息也會出現在山門的同門尬廣。</p><textarea id="bc-text" maxlength="120" rows="3" placeholder="神道榜現世！現在立刻開啟神道榜爭鋒模式！"></textarea>${btn("傳音給所有道友", "broadcast", "primary full")}`);
+}
 function newsPanel() {
   const can = s.level >= 2 && !(s.posted || []).includes(s.level);
+  const ask = newsState?.enabled && globalThis.Notification?.permission === "default" ? `<div class="news-pub ask"><b>開啟同門通知</b><p class="muted">道友突破、站主傳音時，遊戲沒開也會收到通知。</p>${btn("開啟通知", "newson", "primary full")}</div>` : "";
   const items = (newsState?.items || []).filter((x) => Date.now() - x.created < 3 * 864e5).slice(0, 5);
-  if (!can && !items.length) return "";
+  if (!can && !items.length && !ask) return "";
   const ago = (t) => { const m = Math.round((Date.now() - t) / 6e4); return m < 60 ? `${Math.max(1, m)} 分鐘前` : m < 1440 ? `${Math.round(m / 60)} 小時前` : `${Math.round(m / 1440)} 天前`; };
-  const list = items.map((x) => `<div class="news-item"><p class="user-text">${E(newsText(x))}</p><div class="news-meta"><span class="muted">${ago(x.created)} · ${x.cheers} 位道友恭喜</span>${x.mine ? "" : x.cheered || s.cheer?.gave?.[x.id] ? '<span class="muted">已恭喜</span>' : btn("恭喜", "cheer:" + x.id, "primary")}</div>${x.mine && x.from?.length ? `<p class="muted user-text">恭喜你的道友：${x.from.map(E).join("、")}</p>` : ""}</div>`).join("");
+  const list = items.map((x) => {
+    const msg = x.kind === "msg", word = msg ? "讚" : "恭喜", done = x.cheered || s.cheer?.gave?.[x.id];
+    const reps = (x.replies || []).map((r) => `<li><b class="user-text">${E(r.name)}</b>：<span class="user-text">${E(r.text)}</span></li>`).join("");
+    return `<div class="news-item${msg ? " msg" : ""}" id="n-${E(x.id)}">${msg ? `<div class="news-tag">📣 神峰傳音 · <span class="user-text">${E(x.name)}</span></div><p class="user-text">${E(x.text)}</p>` : `<p class="user-text">${E(newsText(x))}</p>`}<div class="news-meta"><span class="muted">${ago(x.created)} · ${x.cheers} 位道友${word}</span>${x.mine ? "" : done ? `<span class="muted">已${word}</span>` : btn(msg ? "👍 讚" : "恭喜", "cheer:" + x.id, "primary")}</div>${x.mine && x.from?.length ? `<p class="muted user-text">${word}你的道友：${x.from.map(E).join("、")}</p>` : ""}${reps ? `<ul class="news-replies">${reps}</ul>` : ""}<div class="row news-reply"><input id="r-${E(x.id)}" type="text" maxlength="100" placeholder="回覆…">${btn("回覆", "nreply:" + x.id)}</div></div>`;
+  }).join("");
   const pub = can ? `<div class="news-pub"><b>你已踏入${C.names[s.level]}境</b><p class="muted">發布尬廣後，開啟通知的同門道友即使沒開遊戲也會收到。每個境界只能發一次。</p>${btn("發布尬廣", "newspub", "primary full")}</div>` : "";
-  return `<div class="news-board"><h2><i></i>同門尬廣</h2>${pub}${list}</div>`;
+  return `<div class="news-board"><h2><i></i>同門尬廣</h2>${ask}${pub}${list}</div>`;
 }
-async function newsTurn(on) {
+async function newsTurn(on, quiet) {
   const el = document.querySelector("#news-state"), say = (t) => { if (el) el.textContent = t; };
   try {
     if (!on) { await newsApi({ action: "off" }); toast("已關閉尬廣通知"); return newsSync(); }
@@ -475,6 +553,7 @@ async function newsTurn(on) {
     const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(Error()), 7e3))]);
     const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(VAPID_KEY), (c) => c.charCodeAt(0)) });
     await newsApi({ action: "on", endpoint: sub.endpoint });
+    if (quiet) return;
     toast("已開啟尬廣通知");
     newsSync();
   } catch (e) { say(e.status === 503 ? "伺服器尚未設定推播金鑰。" : "開啟失敗，請確認網路後再試。"); }
@@ -548,7 +627,7 @@ async function testNotification() {
 // 系統（標題列齒輪）：存檔、題庫來源、開發人員工具；正式玩法不放測試按鈕
 function gear() {
   const inv = s.sect?.id ? panel(`<h3>測試：宗門緊急任務</h3><p class="muted">手動觸發一次入侵，獎懲與正式版相同。觸發後會跳出通知，${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，逾時扣 ${Core.INVADE.penalty} 靈氣。</p>${s.invasion?.status === "active" ? btn("迎戰入侵中的異獸", "invgo", "primary full") : `<div class="row">${btn("立即入侵", "invade:0", "primary")}${btn("10 秒後入侵", "invade:10")}</div><p class="muted">選「10 秒後」可先切到別的 App 或關螢幕，看通知會不會跳出來。</p>`}`) : panel(`<h3>測試：宗門緊急任務</h3><p class="muted">先拜入宗門才能測試異獸入侵。</p>`);
-  return `<h2 class="sys-h">系統</h2>` + accountPanel() + newsPrefPanel() + panel(`<h3>存檔管理</h3><p>${gauth?.google ? "使用同一個 Google 帳號即可跨裝置續玩。" : "使用同一個 ChatGPT 帳號即可跨裝置續玩。"}可匯出備份，或把舊帳號的匯出檔匯入合併。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`) + `<h2 class="dev-h">開發人員</h2><p class="muted">以下為測試工具，正式玩法不需要使用。</p>` + notificationPanel() + inv;
+  return `<h2 class="sys-h">系統</h2>` + accountPanel() + newsPrefPanel() + panel(`<h3>存檔管理</h3><p>${gauth?.google ? "使用同一個 Google 帳號即可跨裝置續玩。" : "使用同一個 ChatGPT 帳號即可跨裝置續玩。"}可匯出備份，或把舊帳號的匯出檔匯入合併。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`) + `<h2 class="dev-h">開發人員</h2><p class="muted">以下為站主與測試工具，正式玩法不需要使用。</p>` + broadcastPanel() + notificationPanel() + inv;
 }
 function sect() {
   const d = Core.day(), st = Core.dayStats(s, d), my = s.sect;
@@ -687,7 +766,7 @@ function render() {
   }
   invExpire();
   document.body.classList?.toggle("invaded", page === "quiz" && session?.mode === "inv");
-  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals, sect, feats, gear }[page] || home)();
+  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals, sect, feats, gear, board }[page] || home)();
   document.querySelectorAll("nav button, .tools [data-page]").forEach((b) => b.classList.toggle("active", b.dataset.page === (page === "filter" ? "home" : page)));
   document.querySelector("#nav").hidden = page === "quiz";
   updatePage();
@@ -724,6 +803,8 @@ function validate(b) {
   if (b.sect !== undefined && (!b.sect || !(b.sect.id in Core.SECTS || b.sect.id === "custom" && Core.validCustom(b.sect.custom)) || !day(b.sect.joined) || !count(b.sect.contrib) || !Number.isInteger(b.sect.rank) || b.sect.rank < 0 || b.sect.rank >= Core.RANKS.length || !(b.sect.post === "" || b.sect.post in Core.POSTS))) throw Error("宗門紀錄不合法");
   if (b.sign !== undefined && (!b.sign || !day(b.sign.last) || !count(b.sign.streak) || !count(b.sign.total) || b.sign.best !== undefined && !count(b.sign.best))) throw Error("簽到紀錄不合法");
   if (b.combo !== undefined && (!b.combo || !count(b.combo.cur) || !count(b.combo.best))) throw Error("連對紀錄不合法");
+  if (b.profile.sign !== undefined && (typeof b.profile.sign !== "string" || b.profile.sign.length > 60)) throw Error("簽名不合法");
+  if (b.profile.listed !== undefined && typeof b.profile.listed !== "boolean" || b.profile.showStatus !== undefined && typeof b.profile.showStatus !== "boolean") throw Error("名片設定不合法");
   if (b.profile.title !== undefined && (typeof b.profile.title !== "string" || b.profile.title.length > 40)) throw Error("稱號不合法");
   if (b.done !== undefined && (!b.done || typeof b.done !== "object" || Object.entries(b.done).some(([k, n]) => !/^\d{4}-\d{2}-\d{2}:(daily|sect):[a-z0-9]{1,12}$/.test(k) || n !== 1))) throw Error("任務紀錄不合法");
   if (b.boon !== undefined && !Number.isSafeInteger(b.boon)) throw Error("靈氣紀錄不合法");
@@ -743,6 +824,9 @@ function profileFields() {
   if (page === "save") {
     s.profile.name = document.querySelector("#name").value.trim() || "無名劍客";
     s.profile.root = document.querySelector("#root").value;
+    s.profile.sign = (document.querySelector("#sign")?.value || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 60);
+    s.profile.listed = document.querySelector("#listed")?.checked !== false;
+    s.profile.showStatus = document.querySelector("#showst")?.checked !== false;
   }
 }
 document.addEventListener("click", (e) => {
@@ -841,6 +925,10 @@ document.addEventListener("click", (e) => {
     if (v2) playerEdit("add", v2);
   } else if (a === "gdel") {
     playerEdit("remove", v);
+  } else if (a === "nreply") {
+    newsReply(v);
+  } else if (a === "broadcast") {
+    newsMessage();
   } else if (a === "newspub") {
     newsPublish();
   } else if (a === "cheer") {
@@ -967,6 +1055,7 @@ document.addEventListener("click", (e) => {
   } else if (a === "profile") {
     profileFields();
     save("profile");
+    cardPush(true);
     render();
     toast("已儲存角色");
   } else if (a === "export") {
@@ -1261,10 +1350,12 @@ async function init() {
     restore(data);
     ready = true;
     try { navigator.serviceWorker?.register("/sw.js").catch(() => {}); navigator.serviceWorker?.addEventListener("message", async (e) => { if (e.data?.type === "invade") { await invSync(); invEnter(); } }); } catch {}
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { invSync(); newsSync(); } });
-    globalThis.navigator?.serviceWorker?.addEventListener("message", (e) => { if (e.data?.type === "news") { newsSync(); go("home"); } });
-    if (new URLSearchParams(location.search).has("news")) history.replaceState(null, "", "/");
-    newsSync();
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { invSync(); newsSync(); beat(); if (page === "board") boardSync(); } });
+    globalThis.navigator?.serviceWorker?.addEventListener("message", (e) => { if (e.data?.type === "news") newsFocus(e.data.id, e.data.reply); });
+    const qs = new URLSearchParams(location.search), focus = qs.get("news"), wantReply = qs.has("reply");
+    if (focus) history.replaceState(null, "", "/");
+    if (focus) newsFocus(focus, wantReply); else newsSync();
+    boardSync(); setTimeout(beat, 3e3);
     gauthInfo().then(() => { if (page === "gear") render(); });
     const fromPush = new URLSearchParams(location.search).has("invade");
     if (fromPush) { history.replaceState(null, "", "/"); await invSync(); if (s.invasion?.status === "active") { invEnter(); sync(); return; } }

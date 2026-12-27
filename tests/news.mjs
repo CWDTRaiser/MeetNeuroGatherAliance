@@ -21,21 +21,24 @@ const jwk = await crypto.subtle.exportKey('jwk', (await crypto.subtle.generateKe
 const env = {DB: d1(), VAPID_JWK: JSON.stringify(jwk)};
 let clock = Date.UTC(2026, 11, 28, 2);
 const sent = [], post = async (url) => { sent.push(url.href); return {status: url.href.endsWith('gone') ? 410 : 201}; };
-const call = (user, method, body, q = '', headers = {}) => newsApi(new Request('https://site.example/api/news' + q, {method, headers: {'x-game': 'v1', 'content-type': 'application/json', ...headers}, body: body && JSON.stringify(body)}), env, user && {userId: user}, null, clock, post);
+env.GAME_OWNER_EMAIL = 'owner@example.com';
+const call = (user, method, body, q = '', headers = {}) => newsApi(new Request('https://site.example/api/news' + q, {method, headers: {'x-game': 'v1', 'content-type': 'application/json', ...headers}, body: body && JSON.stringify(body)}), env, user && {userId: user, email: user === 'a' ? 'Owner@example.com' : user + '@x.com'}, null, clock, post);
 const json = async (p) => (await p).json();
 
 assert.equal((await call(null, 'GET')).status, 401);
 assert.equal((await call('a', 'GET', null, '', {'sec-fetch-site': 'cross-site'})).status, 403);
-// 三位玩家：A 發布者；B 開通知（兩台，其中一台失效）；C 只開異獸入侵、沒開尬廣
+// 三位玩家：A 發布者（站主）；B 開通知（兩台，其中一台失效）；C 只開異獸入侵（尬廣預設開啟，所以也收得到）；D 關閉尬廣
 assert.equal((await call('b', 'POST', {action: 'on', endpoint: 'https://fcm.googleapis.com/fcm/send/b1'})).status, 200);
 assert.equal((await call('b', 'POST', {action: 'on', endpoint: 'https://fcm.googleapis.com/fcm/send/gone'})).status, 200);
 assert.equal((await call('a', 'POST', {action: 'on', endpoint: 'https://fcm.googleapis.com/fcm/send/a1'})).status, 200);
 await invasionApi(new Request('https://site.example/api/invasion', {method: 'POST', headers: {'x-game': 'v1', 'content-type': 'application/json'}, body: JSON.stringify({action: 'on', endpoint: 'https://web.push.apple.com/c1'})}), env, {userId: 'c'}, null, clock);
+await invasionApi(new Request('https://site.example/api/invasion', {method: 'POST', headers: {'x-game': 'v1', 'content-type': 'application/json'}, body: JSON.stringify({action: 'on', endpoint: 'https://web.push.apple.com/d1'})}), env, {userId: 'd'}, null, clock);
+await call('d', 'POST', {action: 'off'});
 assert.equal((await call('a', 'POST', {action: 'publish', level: 9, name: 'A'})).status, 400);
 assert.equal((await call('a', 'POST', {action: 'publish', level: 4, name: ''})).status, 400);
 const pub = await json(call('a', 'POST', {action: 'publish', level: 4, name: '<b>青雲子</b>\n', pronoun: '他'}));
 assert.ok(pub.id.startsWith('news-'));
-assert.deepEqual(sent.sort(), ['https://fcm.googleapis.com/fcm/send/b1', 'https://fcm.googleapis.com/fcm/send/gone']);  // 不推作者、不推沒開尬廣的人
+assert.deepEqual(sent.sort(), ['https://fcm.googleapis.com/fcm/send/b1', 'https://fcm.googleapis.com/fcm/send/gone', 'https://web.push.apple.com/c1']);  // 不推作者、不推關掉的人；沒設定的預設開啟
 assert.equal((await call('a', 'POST', {action: 'publish', level: 4, name: '青雲子'})).status, 409);           // 同境界只能一次
 let gb = await json(call('b', 'GET'));
 assert.equal(gb.devices, 1);                                     // 410 的裝置已刪
@@ -55,6 +58,20 @@ assert.deepEqual([ga.items[0].mine, ga.items[0].cheers, ga.items[0].from], [true
 assert.deepEqual(ga.posted, [4]);
 clock += 31 * 60e3;
 assert.equal((await json(call('b', 'GET', null, '?wake=1'))).latest, null);
+assert.equal((await json(call('c', 'GET'))).enabled, true);   // 預設開啟
+// 站主傳音：只有站主能發；推給大家；可讚、可回覆；不佔每境界一次
+assert.equal((await call('b', 'POST', {action: 'message', text: '偷發'})).status, 403);
+sent.length = 0; clock += 60e3;
+const msg = await json(call('a', 'POST', {action: 'message', text: '神道榜現世！現在立刻開啟神道榜爭鋒模式！', name: '站主'}));
+assert.ok(msg.id); assert.deepEqual(sent.sort(), ['https://fcm.googleapis.com/fcm/send/b1', 'https://web.push.apple.com/c1']);   // B 的失效裝置已刪
+const wake = (await json(call('c', 'GET', null, '?wake=1'))).latest;
+assert.deepEqual([wake.kind, wake.text], ['msg', '神道榜現世！現在立刻開啟神道榜爭鋒模式！']);
+assert.equal((await json(call('c', 'POST', {action: 'cheer', id: msg.id}))).fresh, true);   // 通知上按讚：不帶名字也可
+assert.equal((await call('c', 'POST', {action: 'reply', id: msg.id, text: ''})).status, 400);
+assert.equal((await call('c', 'POST', {action: 'reply', id: msg.id, text: '衝！', name: '小蓮'})).status, 200);
+const gm = (await json(call('a', 'GET'))).items.find((x) => x.id === msg.id);
+assert.deepEqual([gm.kind, gm.cheers, gm.replies[0].name, gm.replies[0].text, gm.mine], ['msg', 1, '小蓮', '衝！', true]);
+assert.equal((await json(call('a', 'GET'))).owner, true); assert.equal((await json(call('b', 'GET'))).owner, false);
 // 關閉尬廣：C 有開異獸入侵，所以 C 的裝置保留；B 兩種都沒開，裝置刪除
 await call('b', 'POST', {action: 'off'});
 assert.equal((await json(call('b', 'GET'))).devices, 0);
@@ -67,6 +84,7 @@ const res = (d) => ({ok: true, json: async () => d});
 vm.runInNewContext(fs.readFileSync('public/sw.js', 'utf8'), {Date, Math, String, fetch: async (u) => u.startsWith('/api/invasion') ? res({latest: null, now: 0}) : u.startsWith('/api/news') ? res({latest: {id: pub.id, level: 4, name: '青雲子', pronoun: '他'}}) : res(JSON.parse(fs.readFileSync('public/news.json', 'utf8'))), self: {addEventListener: (n, f) => { if (n === 'push') push = f; }, registration: {showNotification: (t, o) => notice = {t, o}}}});
 let job; push({data: null, waitUntil(p) { job = p; }}); await job;
 assert.equal(notice.t, '🎉 同門尬廣'); assert.match(notice.o.body, /青雲子.*元嬰.*他/); assert.equal(notice.o.data.url, '/?news=' + pub.id);
+assert.equal(notice.o.actions.map((a) => a.action).join(), 'like,reply');
 
 // 存檔：恭喜每天前 5 次得 5 靈石；被恭喜依人數補差額；發布紀錄不重複
 const ctx = {console}; vm.createContext(ctx); vm.runInContext(fs.readFileSync('public/core.js', 'utf8') + ';globalThis.Core=Core', ctx);

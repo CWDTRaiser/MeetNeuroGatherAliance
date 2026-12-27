@@ -367,3 +367,14 @@ body.invaded main:before{content:"山門遭異獸入侵";display:block;text-alig
 /* 帳號與受邀名單 */
 .player-row{justify-content:space-between;align-items:center;gap:10px;margin:6px 0}.player-row span{overflow-wrap:anywhere}
 #gmail{flex:1;min-width:0}
+/* 神峰傳音、回覆 */
+.news-item.msg{border-color:#b3261e}.news-tag{font-size:.85rem;color:#b3261e;margin-bottom:6px}
+.news-replies{margin:8px 0 0;padding-left:18px;font-size:.92rem;line-height:1.7}.news-reply{margin-top:8px;gap:8px}.news-reply input{flex:1;min-width:0}.news-reply button{padding:6px 14px}
+#bc-text{width:100%;box-sizing:border-box;margin:8px 0;font:inherit;padding:10px}
+/* 神道榜 */
+.card-row{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}.card-row:last-child{border-bottom:0}.card-row.mine{background:rgba(179,38,30,.05)}
+.card-row .rank{width:22px;text-align:center;font-weight:700;color:var(--muted)}
+.card-fig{position:relative;width:56px;height:56px;flex:none;border-radius:50%;overflow:hidden;background:#f1ebdf}.card-fig img{position:absolute;inset:0;width:100%;height:auto;object-fit:cover;object-position:top;transform:scale(1.9) translateY(18%)}
+.card-body{flex:1;min-width:0}.card-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.card-sub{font-size:.88rem;margin-top:3px}.card-sign{margin:4px 0 0;font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
+.status{font-size:.78rem;padding:1px 8px;border-radius:10px;background:#eee;color:#777;white-space:nowrap}.status.online,.status.quiz{background:#e6f4ea;color:#1e7a3c}.status.ret{background:#e8f0fe;color:#1a56b8}.status.dun,.status.trib,.status.inv{background:#fdecea;color:#b3261e}
+.card-opts{display:flex;flex-direction:column;gap:6px;margin:10px 0}.check{display:flex;gap:8px;align-items:center;font-size:.92rem}
