@@ -78,7 +78,7 @@ function home() {
  <div class="distance">${next ? x >= next ? "靈氣已滿，可突破至" + C.names[n + 1] + "境" : "距" + C.names[n + 1] + "境尚需 " + (next - x).toLocaleString() + " 靈氣" : "已達飛升"}</div></div>
  <div class="heroBtns">${next && x >= next ? btn("渡劫突破", "trib", "paint") : ""}${btn(icon("sword") + (canResume ? "繼續修煉" : "開始修煉"), canResume ? "go:" + resumePage() : "go:filter", next && x >= next ? "secondary" : "paint")}</div>
  </div></div></section>
- <div class="wrap dashboard">${invBanner()}${newsPanel()}<h2><i></i>今日修行<span></span><time>${Core.day().replaceAll("-", " · ")}</time></h2>
+ <div class="wrap dashboard">${invBanner()}<h2><i></i>今日修行<span></span><time>${Core.day().replaceAll("-", " · ")}</time></h2>
  <div class="overview"><section class="ledger">
  <div><span>${icon("scroll")}今日答題</span><div class="digits">${today}<small>題</small></div></div>
  <div><span>${icon("book")}題庫探索</span><div class="digits">${done}<small>/ ${bank.length.toLocaleString()}</small></div>${bar(percent)}</div></section>
@@ -86,7 +86,7 @@ function home() {
  </div>
  ${todayPanel()}
  <h2 class="ways-h"><i></i>修行法門<span></span><time>${icon("stone")} 靈石 ${(s.wallet || 0).toLocaleString()}</time></h2>
- <div class="overview ways">${[["ret", "閉關", "最長 " + (s.retreat?.best || 0) + " 題", "連續作答，靈氣漸增"], ["go:dun", "秘境", Object.values(s.clears || {}).reduce((a, b) => a + b, 0) + " 次通關", "選門探索，各科題目"], ["go:sect", "宗門", s.sect?.id ? `<span class="user-text">${E(Core.sectInfo(s).name)}</span>` : "尚未拜入", s.sect?.id ? Core.RANKS[s.sect.rank].name + "・貢獻 " + s.sect.contrib : "接任務、換貢獻"], ["go:board", "神道榜", boardState ? boardState.cards.length + " 位道友上榜" : "同門排行", "境界、名片與動態"], ["go:save", "坊市", "行囊 " + Object.values(Core.bag(s)).reduce((a, b) => a + b, 0) + " 件", "以靈石換符籙丹藥"]].map(([k, name, num, label]) => `<button data-action="${k}" class="quick way ${k.replace("go:", "")}"><div><b>${name}</b><div class="sub">${num}</div><span>${label}</span></div></button>`).join("")}</div>
+ <div class="overview ways">${[["ret", "閉關", "最長 " + (s.retreat?.best || 0) + " 題", "連續作答，靈氣漸增"], ["go:dun", "秘境", Object.values(s.clears || {}).reduce((a, b) => a + b, 0) + " 次通關", "選門探索，各科題目"], ["go:sect", "宗門", s.sect?.id ? `<span class="user-text">${E(Core.sectInfo(s).name)}</span>` : "尚未拜入", s.sect?.id ? Core.RANKS[s.sect.rank].name + "・貢獻 " + s.sect.contrib : "接任務、換貢獻"], ["go:chuan", "傳音", newsUnread() ? newsUnread() + " 則新訊息" : (newsState?.items?.length || 0) + " 則訊息", "同門尬廣與站主傳音"], ["go:board", "神道榜", boardState ? boardState.cards.length + " 位道友上榜" : "同門排行", "境界、名片與動態"], ["go:save", "坊市", "行囊 " + Object.values(Core.bag(s)).reduce((a, b) => a + b, 0) + " 件", "以靈石換符籙丹藥"]].map(([k, name, num, label]) => `<button data-action="${k}" class="quick way ${k.replace("go:", "")}"><div><b>${name}</b><div class="sub">${num}</div><span>${label}</span></div></button>`).join("")}</div>
  </div>`;
 }
 function resumable() {
@@ -447,6 +447,7 @@ async function beat() {
   try { await boardApi({ action: "beat", status: myStatus() }); } catch {}
 }
 setInterval(beat, 6e4);
+setInterval(() => { if (ready && !document.hidden) newsSync(); }, 6e4);
 async function boardSync() {
   try { boardState = await boardApi(); } catch {}
   if (page === "board" || page === "home") render();
@@ -486,7 +487,7 @@ async function newsSync() {
     }
     if (d.enabled && !newsAuto && globalThis.Notification?.permission === "granted") { newsAuto = true; newsTurn(true, true); }   // 預設開啟：已授權通知就自動登記這台裝置
   } catch {}
-  if (page === "home" || page === "gear") render();
+  if (page === "home" || page === "gear" || page === "chuan") render(); else bubbleRender();
 }
 async function newsPublish() {
   const level = s.level;
@@ -528,11 +529,100 @@ function broadcastPanel() {
   if (!newsState?.owner) return "";
   return panel(`<h3>神峰傳音（尬廣訊息）</h3><p class="muted">輸入訊息後送出，所有開啟尬廣通知的道友會立刻收到推播，通知上可以按讚或回覆。訊息也會出現在山門的同門尬廣。</p><textarea id="bc-text" maxlength="120" rows="3" placeholder="神道榜現世！現在立刻開啟神道榜爭鋒模式！"></textarea>${btn("傳音給所有道友", "broadcast", "primary full")}`);
 }
+// ── 傳音浮球：像聊天泡泡一樣浮在左下角，可拖曳，拖到下方中央的 ✕ 收起；有新訊息會再出現 ──
+const UI = (() => { let v = {}; try { v = JSON.parse(localStorage.getItem("sf-ui") || "{}"); } catch {} return v; })();
+const uiSave = () => { try { localStorage.setItem("sf-ui", JSON.stringify(UI)); } catch {} };
+const bubbleOn = () => UI.bubble !== false;          // 預設開啟
+const dotOn = () => UI.dot === true;                 // 紅點預設關閉
+let bubbleOpen = false;
+function newsUnread() {
+  const seen = UI.seen || 0;
+  return (newsState?.items || []).filter((x) => !x.mine && x.created > seen).length;
+}
+function chuan() {
+  newsSeen();
+  return `<h2 class="sys-h">傳音</h2><p class="muted">同門的突破尬廣與站主傳音。${bubbleOn() ? "" : "浮球已關閉，可在系統頁重新開啟。"}</p>${newsPanel()}`;
+}
+function newsSeen() {
+  const last = Math.max(0, ...(newsState?.items || []).map((x) => x.created));
+  if (last > (UI.seen || 0)) { UI.seen = last; uiSave(); }
+}
+function bubbleHidden() {
+  if (!ready || !bubbleOn()) return true;
+  if (session?.mode === "ret" && page === "quiz") return true;                                  // 閉關不能傳音
+  if (session?.mode === "dun" && (page === "quiz" || page === "dun") && /^y\d+$/.test(session.meta?.id || "")) return true;   // 古戰場
+  if (page === "chuan") return true;
+  return !!UI.gone && newsUnread() === 0;
+}
+function bubbleEls() {
+  let b = document.querySelector("#bubble");
+  if (!b) {
+    b = document.createElement("button");
+    b.id = "bubble"; b.type = "button"; b.setAttribute("aria-label", "傳音");
+    b.innerHTML = '<img src="/ink/chuan.png" alt=""><i class="dot" hidden></i>';
+    document.body.append(b);
+    const pop = document.createElement("section");
+    pop.id = "bubble-pop"; pop.hidden = true; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "傳音");
+    document.body.append(pop);
+    const zone = document.createElement("div");
+    zone.id = "bubble-zone"; zone.hidden = true; zone.textContent = "✕";
+    document.body.append(zone);
+    bubbleDrag(b, zone);
+  }
+  return [b, document.querySelector("#bubble-pop"), document.querySelector("#bubble-zone")];
+}
+function bubblePlace(b) {
+  const p = UI.pos, w = innerWidth, h = innerHeight;
+  if (p) { b.style.left = Math.min(Math.max(8, p.x * w), w - 64) + "px"; b.style.top = Math.min(Math.max(70, p.y * h), h - 64) + "px"; b.style.bottom = "auto"; }
+  else { b.style.left = "14px"; b.style.top = "auto"; b.style.bottom = (document.querySelector("#nav")?.hidden ? 20 : 92) + "px"; }
+}
+function bubbleRender() {
+  try { bubbleDraw(); } catch {}
+}
+function bubbleDraw() {
+  const [b, pop] = bubbleEls(), hide = bubbleHidden();
+  b.hidden = hide;
+  if (hide) bubbleOpen = false;
+  bubblePlace(b);
+  const n = newsUnread();
+  b.querySelector(".dot").hidden = !(dotOn() && n > 0);
+  b.classList.toggle("ping", n > 0 && !bubbleOpen);
+  pop.hidden = !bubbleOpen;
+  if (!bubbleOpen) pop.innerHTML = "";
+  if (bubbleOpen && !pop.contains(document.activeElement)) {
+    pop.innerHTML = `<header><b>傳音</b><button type="button" class="pop-x" data-action="bubbleclose" aria-label="關閉">✕</button></header><div class="pop-body">${newsPanel()}</div>`;
+    newsSeen();
+  }
+}
+function bubbleDrag(b, zone) {
+  let start = null, moved = false;
+  b.addEventListener("pointerdown", (e) => { start = { x: e.clientX, y: e.clientY, l: b.offsetLeft, t: b.offsetTop }; moved = false; b.setPointerCapture(e.pointerId); });
+  b.addEventListener("pointermove", (e) => {
+    if (!start) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    if (!moved && Math.hypot(dx, dy) < 6) return;
+    moved = true; zone.hidden = false;
+    b.style.left = start.l + dx + "px"; b.style.top = start.t + dy + "px"; b.style.bottom = "auto";
+    const z = zone.getBoundingClientRect(), near = Math.hypot(e.clientX - (z.left + z.width / 2), e.clientY - (z.top + z.height / 2)) < 60;
+    zone.classList.toggle("hot", near);
+  });
+  b.addEventListener("pointerup", (e) => {
+    if (!start) return;
+    const hot = zone.classList.contains("hot");
+    zone.hidden = true; zone.classList.remove("hot"); start = null;
+    if (!moved) { bubbleOpen = !bubbleOpen; UI.gone = false; uiSave(); return bubbleRender(); }
+    if (hot) { UI.gone = true; bubbleOpen = false; uiSave(); toast("傳音浮球已收起，有新訊息時會再出現"); return bubbleRender(); }
+    // 貼齊左右邊
+    const x = e.clientX < innerWidth / 2 ? 8 : innerWidth - 64;
+    UI.pos = { x: x / innerWidth, y: b.offsetTop / innerHeight }; uiSave();
+    bubblePlace(b);
+  });
+}
 function newsPanel() {
   const can = s.level >= 2 && !(s.posted || []).includes(s.level);
   const ask = newsState?.enabled && globalThis.Notification?.permission === "default" ? `<div class="news-pub ask"><b>開啟同門通知</b><p class="muted">道友突破、站主傳音時，遊戲沒開也會收到通知。</p>${btn("開啟通知", "newson", "primary full")}</div>` : "";
   const items = (newsState?.items || []).filter((x) => Date.now() - x.created < 3 * 864e5).slice(0, 5);
-  if (!can && !items.length && !ask) return "";
+  if (!can && !items.length && !ask) return '<p class="muted">目前沒有新的傳音。</p>';
   const ago = (t) => { const m = Math.round((Date.now() - t) / 6e4); return m < 60 ? `${Math.max(1, m)} 分鐘前` : m < 1440 ? `${Math.round(m / 60)} 小時前` : `${Math.round(m / 1440)} 天前`; };
   const list = items.map((x) => {
     const msg = x.kind === "msg", word = msg ? "讚" : "恭喜", done = x.cheered || s.cheer?.gave?.[x.id];
@@ -540,7 +630,7 @@ function newsPanel() {
     return `<div class="news-item${msg ? " msg" : ""}" id="n-${E(x.id)}">${msg ? `<div class="news-tag">📣 神峰傳音 · <span class="user-text">${E(x.name)}</span></div><p class="user-text">${E(x.text)}</p>` : `<p class="user-text">${E(newsText(x))}</p>`}<div class="news-meta"><span class="muted">${ago(x.created)} · ${x.cheers} 位道友${word}</span>${x.mine ? "" : done ? `<span class="muted">已${word}</span>` : btn(msg ? "👍 讚" : "恭喜", "cheer:" + x.id, "primary")}</div>${x.mine && x.from?.length ? `<p class="muted user-text">${word}你的道友：${x.from.map(E).join("、")}</p>` : ""}${reps ? `<ul class="news-replies">${reps}</ul>` : ""}<div class="row news-reply"><input id="r-${E(x.id)}" type="text" maxlength="100" placeholder="回覆…">${btn("回覆", "nreply:" + x.id)}</div></div>`;
   }).join("");
   const pub = can ? `<div class="news-pub"><b>你已踏入${C.names[s.level]}境</b><p class="muted">發布尬廣後，開啟通知的同門道友即使沒開遊戲也會收到。每個境界只能發一次。</p>${btn("發布尬廣", "newspub", "primary full")}</div>` : "";
-  return `<div class="news-board"><h2><i></i>同門尬廣</h2>${ask}${pub}${list}</div>`;
+  return `<div class="news-board">${ask}${pub}${list}</div>`;
 }
 async function newsTurn(on, quiet) {
   const el = document.querySelector("#news-state"), say = (t) => { if (el) el.textContent = t; };
@@ -559,8 +649,11 @@ async function newsTurn(on, quiet) {
   } catch (e) { say(e.status === 503 ? "伺服器尚未設定推播金鑰。" : "開啟失敗，請確認網路後再試。"); }
 }
 function newsPrefPanel() {
-  const p = newsState;
-  return panel(`<h3>通知</h3><div class="label">同門尬廣</div><p class="muted">道友突破境界並發布尬廣時，推播通知到這台裝置（遊戲沒開也會收到）。異獸入侵的通知在「宗門」頁設定。</p><p id="news-state" role="status"></p>${!p ? '<p class="muted">讀取設定中…（離線時無法設定）</p>' : p.enabled ? `<p>已開啟 · ${p.devices} 台裝置</p><div class="row">${btn("也讓這台裝置收到", "newson")}${btn("關閉尬廣通知", "newsoff")}</div>` : btn("開啟尬廣通知", "newson", "primary full")}`);
+  const p = newsState, perm = globalThis.Notification?.permission;
+  const tog = (label, on, act) => `<div class="row tog"><span>${label}</span>${btn(on ? "開" : "關", act + ":" + (on ? 0 : 1), on ? "primary" : "")}</div>`;
+  const ui = `<div class="label">傳音浮球</div>${tog("顯示左下角浮球", bubbleOn(), "uibubble")}${tog("新訊息紅點", dotOn(), "uidot")}<p class="muted">浮球可拖曳，拖到下方中央的 ✕ 會收起，有新訊息時再出現。關閉浮球後，可在山門「修行法門 → 傳音」查看。</p>`;
+  const device = p?.enabled && perm === "default" ? `<p class="muted">這台裝置還沒允許通知。按一下允許，就能收到同門尬廣。</p>${btn("允許這台裝置接收通知", "newson", "primary full")}` : p?.enabled && perm === "denied" ? '<p class="muted">這台裝置封鎖了通知，請到瀏覽器或系統設定允許本站通知。</p>' : "";
+  return panel(`<h3>通知</h3><div class="label">同門尬廣</div><p class="muted">道友突破境界並發布尬廣時，推播通知到這台裝置（遊戲沒開也會收到）。異獸入侵的通知在「宗門」頁設定。</p><p id="news-state" role="status"></p>${!p ? '<p class="muted">讀取設定中…（離線時無法設定）</p>' : p.enabled ? `<p>已開啟（預設）· ${p.devices} 台裝置</p>${device}<div class="row">${perm === "granted" ? btn("重新登記這台裝置", "newson") : ""}${btn("關閉尬廣通知", "newsoff")}</div>` : btn("開啟尬廣通知", "newson", "primary full")}${ui}`);
 }
 function todayPanel() {
   const d = Core.day(), st = Core.dayStats(s, d), signed = s.sign?.last === d, streak = signed ? s.sign.streak : Core.signStreak(s, d);
@@ -766,9 +859,10 @@ function render() {
   }
   invExpire();
   document.body.classList?.toggle("invaded", page === "quiz" && session?.mode === "inv");
-  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals, sect, feats, gear, board }[page] || home)();
+  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals, sect, feats, gear, board, chuan }[page] || home)();
   document.querySelectorAll("nav button, .tools [data-page]").forEach((b) => b.classList.toggle("active", b.dataset.page === (page === "filter" ? "home" : page)));
   document.querySelector("#nav").hidden = page === "quiz";
+  bubbleRender();
   updatePage();
   if (page === "gear") {
     document.querySelector("#import").onchange = async (e) => {
@@ -925,6 +1019,14 @@ document.addEventListener("click", (e) => {
     if (v2) playerEdit("add", v2);
   } else if (a === "gdel") {
     playerEdit("remove", v);
+  } else if (a === "bubbleclose") {
+    bubbleOpen = false;
+    bubbleRender();
+  } else if (a === "uibubble" || a === "uidot") {
+    UI[a === "uibubble" ? "bubble" : "dot"] = v === "1";
+    if (a === "uibubble" && v === "1") UI.gone = false;
+    uiSave();
+    render();
   } else if (a === "nreply") {
     newsReply(v);
   } else if (a === "broadcast") {

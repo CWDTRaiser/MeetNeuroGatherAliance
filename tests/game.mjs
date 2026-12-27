@@ -35,6 +35,7 @@ if(process.argv[2]){
  env.PLATE_KEY=fs.readFileSync(0,'utf8').trim();
  for(let i=0;i<189;i++){
   const path='figure?n='+i;
+  if([95,123,138].includes(i)){assert.equal((await api(path)).status,403);continue;}   // 含病人資料，遮蔽前封鎖（V16）
   assert.equal((await api(path)).status,204);
   const sealed=fs.readFileSync('public/plates/'+i+'.bin');
   const original=fs.readFileSync(process.argv[2]+'/'+i+'.jpg');
@@ -44,7 +45,7 @@ if(process.argv[2]){
   assert.ok(original.equals(Buffer.from(await (await api(path)).arrayBuffer())));
   assert.equal((await api(path,{},null)).status,401);
  }
- console.log('189 original JPEGs verified on insert and read, anonymous access rejected');
+ console.log('186 original JPEGs verified (3 withheld) on insert and read, anonymous access rejected');
 }
 const core=vm.runInNewContext(read('public/core.js')+';Core',{crypto});
 const state=core.fresh();
