@@ -355,3 +355,7 @@ body.invaded main:before{content:"山門遭異獸入侵";display:block;text-alig
 .sect-art{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:5px;margin-bottom:10px}
 /* 上一題／先寫下一題 */
 .qnav{gap:8px;margin:2px 0 10px}.qnav button{flex:1;padding:8px 10px;font-size:.92rem}
+/* 設定齒輪：導覽列最右邊，窄一點 */
+nav .gear{flex:0 0 auto;margin-left:auto;padding-left:12px;padding-right:12px}
+@media(max-width:620px){nav .gear{flex:.7 1 0;margin-left:0;padding-left:0;padding-right:0}}
+.dev-h{margin-top:26px}

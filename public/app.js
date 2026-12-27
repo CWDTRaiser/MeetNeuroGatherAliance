@@ -480,15 +480,20 @@ async function testNotification() {
   const button = document.querySelector('[data-action="enableNotice"]');
   if (button && window.Notification?.permission === "granted") button.textContent = "傳送測試通知";
 }
+// 設定（右下角齒輪）：開發人員工具集中在這裡，正式玩法不放測試按鈕
+function gear() {
+  const inv = s.sect?.id ? panel(`<h3>測試：宗門緊急任務</h3><p class="muted">手動觸發一次入侵，獎懲與正式版相同。觸發後會跳出通知，${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，逾時扣 ${Core.INVADE.penalty} 靈氣。</p>${s.invasion?.status === "active" ? btn("迎戰入侵中的異獸", "invgo", "primary full") : `<div class="row">${btn("立即入侵", "invade:0", "primary")}${btn("10 秒後入侵", "invade:10")}</div><p class="muted">選「10 秒後」可先切到別的 App 或關螢幕，看通知會不會跳出來。</p>`}`) : panel(`<h3>測試：宗門緊急任務</h3><p class="muted">先拜入宗門才能測試異獸入侵。</p>`);
+  return panel(`<h2>設定</h2><div class="row">${btn(s.theme === "dark" ? "改為淺色" : "改為深色", "themeset")}</div>`) + `<h2 class="dev-h">開發人員</h2><p class="muted">以下為測試工具，正式玩法不需要使用。</p>` + notificationPanel() + inv;
+}
 function sect() {
   const d = Core.day(), st = Core.dayStats(s, d), my = s.sect;
-  if (!my?.id) return notificationPanel() + panel(`<h2>拜入宗門</h2><p class="muted">入門後每天有宗門任務，完成可換貢獻點；以貢獻晉升內門、核心、真傳弟子。境界夠高還能擔任執事、長老。各宗門的任務偏重不同科別。</p>${Object.entries(Core.SECTS).map(([id, x]) => `<button class="sect-pick" data-action="join:${id}"><img class="sect-art" alt="" src="/ink/sect-${id}.webp"><b>${x.name}</b><span>${x.motto}</span><span class="muted">${x.cats.map((c) => cats[c]).join("、")}</span></button>`).join("")}<div class="found"><img class="sect-art" alt="" src="/ink/sect-custom.webp"><h3>自創宗門</h3><p class="muted">自己取名、定宗旨，選 2–5 個擅長科別；宗門任務會從這些科別出題。</p><label>宗門名稱<input id="sectname" maxlength="12" placeholder="例如：神峰派"></label><label>宗旨<input id="sectmotto" maxlength="24" placeholder="一句話，可留白"></label><div class="label">擅長科別</div><div class="cats-pick">${Object.entries(cats).map(([k, v]) => `<label><input type="checkbox" value="${k}">${v}</label>`).join("")}</div>${btn("開宗立派", "found", "primary full")}</div><p class="muted">拜入或自創後不能更換。</p>`);
+  if (!my?.id) return panel(`<h2>拜入宗門</h2><p class="muted">入門後每天有宗門任務，完成可換貢獻點；以貢獻晉升內門、核心、真傳弟子。境界夠高還能擔任執事、長老。各宗門的任務偏重不同科別。</p>${Object.entries(Core.SECTS).map(([id, x]) => `<button class="sect-pick" data-action="join:${id}"><img class="sect-art" alt="" src="/ink/sect-${id}.webp"><b>${x.name}</b><span>${x.motto}</span><span class="muted">${x.cats.map((c) => cats[c]).join("、")}</span></button>`).join("")}<div class="found"><img class="sect-art" alt="" src="/ink/sect-custom.webp"><h3>自創宗門</h3><p class="muted">自己取名、定宗旨，選 2–5 個擅長科別；宗門任務會從這些科別出題。</p><label>宗門名稱<input id="sectname" maxlength="12" placeholder="例如：神峰派"></label><label>宗旨<input id="sectmotto" maxlength="24" placeholder="一句話，可留白"></label><div class="label">擅長科別</div><div class="cats-pick">${Object.entries(cats).map(([k, v]) => `<label><input type="checkbox" value="${k}">${v}</label>`).join("")}</div>${btn("開宗立派", "found", "primary full")}</div><p class="muted">拜入或自創後不能更換。</p>`);
   const info = Core.sectInfo(s), rank = Core.RANKS[my.rank], next = Core.RANKS[my.rank + 1], post = Core.POSTS[my.post];
   const posts = Object.entries(Core.POSTS).map(([id, p]) => {
     const ok = s.level >= p.level && my.rank >= p.rank;
     return my.post === id ? btn(`卸任${p.name}`, "post:") : `<button data-action="post:${id}" ${ok ? "" : "disabled"}>${p.name}<span class="muted">　${C.names[p.level]}境・${Core.RANKS[p.rank].name}・任務貢獻 +${p.bonus * 100}%</span></button>`;
   }).join("");
-  return notificationPanel() + panel(`<img class="sect-art" alt="" src="/ink/sect-${E(my.id)}.webp"><h2 class="user-text">${E(info.name)}</h2><p class="muted"><span class="user-text">${E(info.motto || "")}</span>${my.id === "custom" ? "　·　擅長：" + info.cats.map((c) => cats[c]).join("、") : ""}</p><div class="sect-head"><div><span class="muted">身分</span><b>${rank.name}${post ? "・" + post.name : ""}</b></div><div><span class="muted">貢獻</span><b>${my.contrib.toLocaleString()}</b></div><div><span class="muted">簽到俸祿</span><b>${rank.stipend} 靈石</b></div></div>${next ? btn(`以 ${next.cost} 貢獻晉升${next.name}`, "promote:" + (my.rank + 1), my.contrib >= next.cost ? "primary full" : "full") : `<p class="muted">已是真傳弟子。</p>`}`) + panel(`<h3>今日宗門任務</h3>${Core.sectTasks(s, d).map((t) => taskRow("sect", t, st, d)).join("")}<p class="muted">任務每天更換；位階越高、擔任職位，任務越多。</p>`) + panel(`<h3>宗門職位</h3><div class="posts">${posts}</div>`) + invPanel() + panel(`<h3>測試：宗門緊急任務</h3><p class="muted">手動觸發一次入侵，獎懲與正式版相同。觸發後會跳出通知，${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，逾時扣 ${Core.INVADE.penalty} 靈氣。</p>${s.invasion?.status === "active" ? btn("迎戰入侵中的異獸", "invgo", "primary full") : `<div class="row">${btn("立即入侵", "invade:0", "primary")}${btn("10 秒後入侵", "invade:10")}</div><p class="muted">選「10 秒後」可先切到別的 App 或關螢幕，看通知會不會跳出來。</p>`}`);
+  return panel(`<img class="sect-art" alt="" src="/ink/sect-${E(my.id)}.webp"><h2 class="user-text">${E(info.name)}</h2><p class="muted"><span class="user-text">${E(info.motto || "")}</span>${my.id === "custom" ? "　·　擅長：" + info.cats.map((c) => cats[c]).join("、") : ""}</p><div class="sect-head"><div><span class="muted">身分</span><b>${rank.name}${post ? "・" + post.name : ""}</b></div><div><span class="muted">貢獻</span><b>${my.contrib.toLocaleString()}</b></div><div><span class="muted">簽到俸祿</span><b>${rank.stipend} 靈石</b></div></div>${next ? btn(`以 ${next.cost} 貢獻晉升${next.name}`, "promote:" + (my.rank + 1), my.contrib >= next.cost ? "primary full" : "full") : `<p class="muted">已是真傳弟子。</p>`}`) + panel(`<h3>今日宗門任務</h3>${Core.sectTasks(s, d).map((t) => taskRow("sect", t, st, d)).join("")}<p class="muted">任務每天更換；位階越高、擔任職位，任務越多。</p>`) + panel(`<h3>宗門職位</h3><div class="posts">${posts}</div>`) + invPanel();
 }
 // ── 異獸入侵（宗門緊急任務）──
 // 正式版：伺服器在 09:00–22:00 隨機派發並推播；遊戲從 /api/invasion 取回事件，以事件 ID 冪等套用
@@ -613,7 +618,7 @@ function render() {
   }
   invExpire();
   document.body.classList?.toggle("invaded", page === "quiz" && session?.mode === "inv");
-  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals, sect, feats }[page] || home)();
+  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals, sect, feats, gear }[page] || home)();
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.page === page));
   document.querySelector("#nav").hidden = page === "quiz";
   updatePage();
@@ -760,6 +765,9 @@ document.addEventListener("click", (e) => {
     const at = Date.now();
     if (Core.apply.shield(s, { at })) { save("shield", { at }); toast("宗門大陣已啟動"); render(); invShieldPush(); }
     else toast((s.wallet || 0) < Core.SHIELD.price ? "靈石不足" : "大陣最多預存 " + Core.SHIELD.max + " 天");
+  } else if (a === "themeset") {
+    document.querySelector("#theme").click();
+    render();
   } else if (a === "invon") {
     invTurnOn();
   } else if (a === "invoff") {
