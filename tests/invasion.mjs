@@ -106,3 +106,8 @@ assert.equal(C.apply.invade(s, {id: g.latest.id, at: g.latest.at, qids: pick}), 
 s.invasion.status = 'won';
 assert.equal(C.apply.invade(s, {id: g.latest.id, at: g.latest.at, qids: pick}), false);
 console.log('Invasion schedule, dispatch, claim, cleanup, auth and idempotency passed');
+
+// 每天一次時，即使上午派發也不能重排到同一天。
+const morning = Date.UTC(2026, 11, 27, 2);
+assert.equal(nextTime(morning,1,()=>0,true),Date.UTC(2026,11,28,1));
+assert.equal(nextTime(morning,2,()=>0,true),Date.UTC(2026,11,27,7,30));

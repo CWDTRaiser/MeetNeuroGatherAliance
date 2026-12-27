@@ -505,7 +505,11 @@ async function invApi(body) {
   if (!r.ok) throw Object.assign(Error("invasion " + r.status), { status: r.status });
   return r.json();
 }
-async function invSync() {
+setInterval(() => {
+  if (ready && invPref?.enabled && document.visibilityState === "visible") invSync(true);
+}, 5 * 60 * 1000);
+async function invSync(background = false) {
+  const prior = s.invasion?.id;
   try {
     const d = await invApi();
     invPref = { enabled: d.enabled, freq: d.freq, devices: d.devices, shield: d.shield_until || 0 };
@@ -517,7 +521,7 @@ async function invSync() {
       if (Core.apply.invade(s, op)) save("invade", op);
     }
   } catch { invPref ||= null; }
-  if (page === "sect" || page === "home") render();
+  if ((!background || prior !== s.invasion?.id) && (page === "sect" || page === "home")) render();
 }
 async function invShieldPush() {
   if (!s.shield) return;
@@ -548,11 +552,11 @@ async function invFreq(n) {
 function invPanel() {
   const p = invPref, on = p?.enabled;
   const body = !p ? `<p class="muted">讀取設定中…（離線時無法設定）</p>` : on
-    ? `<p>已開啟 · 每天約 ${p.freq} 次 · ${p.devices} 台裝置會收到通知</p><div class="row">${[1, 2, 3].map((n) => btn(`每天 ${n} 次`, "invfreq:" + n, n === p.freq ? "active" : "")).join("")}</div><div class="row">${btn("也讓這台裝置收到", "invon")}${btn("關閉異獸入侵", "invoff")}</div>`
+    ? `<p>已開啟 · 每天最多 ${p.freq} 次 · ${p.devices} 台裝置會收到通知</p><div class="row">${[1, 2, 3].map((n) => btn(`每天 ${n} 次`, "invfreq:" + n, n === p.freq ? "active" : "")).join("")}</div><div class="row">${btn("也讓這台裝置收到", "invon")}${btn("關閉異獸入侵", "invoff")}</div>`
     : `<p class="muted">尚未開啟。</p>${btn("開啟異獸入侵", "invon", "primary full")}`;
   const sh = s.shield && s.shield.until > Date.now() ? s.shield : null, canShield = (s.wallet || 0) >= Core.SHIELD.price && (sh ? sh.until : Date.now()) + Core.SHIELD.days * 864e5 - Date.now() <= Core.SHIELD.max * 864e5;
   const shield = `<div class="label">宗門大陣</div><p>${sh ? `大陣護山中，至 ${new Date(sh.until).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}，期間異獸不會來襲。` : "大陣未啟。"}</p>${btn(`以 ${Core.SHIELD.price} 靈石充值大陣（+${Core.SHIELD.days} 天）`, "shield", canShield ? "primary full" : "full")}<p class="muted">靈石 ${(s.wallet || 0).toLocaleString()}，最多預存 ${Core.SHIELD.max} 天。</p>`;
-  return panel(`<h3>異獸入侵</h3><p class="muted">開啟後，異獸會在每天 09:00–22:00 隨機來襲（兩次至少隔 2 小時），伺服器推播通知到你的手機。${Core.INVADE.minutes} 分鐘內答完 ${Core.INVADE.need} 題即擊退；每答對一題得三分之一賞賜，全對共 ${Core.INVADE.qi} 靈氣、${Core.INVADE.stones} 靈石與 ${Core.INVADE.items} 件道具。沒來得及就損失 ${Core.INVADE.penalty} 靈氣（不會跌出目前境界）。關閉後不再派發。</p><p id="inv-state" role="status"></p>${body}${shield}`);
+  return panel(`<h3>異獸入侵</h3><p class="muted">目前由遊戲開啟、切回或停留前景時檢查，所有裝置都關閉時可能錯過派發。預定於臺灣時間每天 09:00–22:00 隨機來襲（兩次至少隔 2 小時），伺服器推播通知到你的手機。${Core.INVADE.minutes} 分鐘內答完 ${Core.INVADE.need} 題即擊退；每答對一題得三分之一賞賜，全對共 ${Core.INVADE.qi} 靈氣、${Core.INVADE.stones} 靈石與 ${Core.INVADE.items} 件道具。沒來得及就損失 ${Core.INVADE.penalty} 靈氣（不會跌出目前境界）。關閉後不再派發。</p><p id="inv-state" role="status"></p>${body}${shield}`);
 }
 const invLeft = () => s.invasion?.status === "active" ? s.invasion.deadline - Date.now() : 0;
 const invHits = () => s.invasion?.hit?.length || 0;
