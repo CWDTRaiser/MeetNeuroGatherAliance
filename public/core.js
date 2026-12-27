@@ -66,6 +66,9 @@ const Core = (() => {
   // 異獸入侵：時限內作答 3 題（不必答對）即擊退；逾時扣靈氣
   const INVADE = { need: 3, minutes: 30, qi: 150, stones: 150, items: 3, penalty: 60 };
   const invReward = (k) => ({ qi: Math.round(INVADE.qi * k / INVADE.need), stones: Math.round(INVADE.stones * k / INVADE.need), items: Math.round(INVADE.items * k / INVADE.need) });
+  // 尬廣：恭喜別人得 5 靈石（每天前 5 次），自己的公告每多一位道友恭喜得 2 靈石
+  const CHEER = { give: 5, got: 2, daily: 5, max: 200 };
+  const twDay = (t) => new Date(t + 8 * 3600e3).toISOString().slice(0, 10);
   // 宗門大陣：花靈石護山 3 天，期間伺服器不派異獸；可續充，最多預存 9 天
   const SHIELD = { price: 100, days: 3, max: 9 };
   const shielded = (s, t = Date.now()) => !!s.shield && t >= s.shield.from && t <= s.shield.until;
@@ -296,6 +299,30 @@ const Core = (() => {
       for (let i = 0; i < v.reward.items; i++) { const k = keys[Math.floor(r() * keys.length)]; bag(s)[k]++; v.loot.push(k); }
       return true;
     },
+    posted(s, { level }) {
+      if (!Number.isInteger(level) || level < 2 || level > 8 || level > s.level) return false;
+      const p = s.posted ||= [];
+      if (p.includes(level)) return false;
+      p.push(level);
+      return true;
+    },
+    cheer(s, { id, at }) {
+      if (typeof id !== 'string' || !/^news-[a-z0-9-]{1,40}$/.test(id) || !Number.isSafeInteger(at)) return false;
+      const c = s.cheer ||= { gave: {}, got: {} };
+      if (c.gave[id]) return false;
+      const today = twDay(at), n = Object.values(c.gave).filter((t) => twDay(t) === today).length;
+      c.gave[id] = at;
+      if (n < CHEER.daily) s.wallet = (s.wallet || 0) + CHEER.give;
+      return true;
+    },
+    cheered(s, { id, n }) {
+      if (typeof id !== 'string' || !/^news-[a-z0-9-]{1,40}$/.test(id) || !Number.isInteger(n) || n < 0 || n > CHEER.max) return false;
+      const c = s.cheer ||= { gave: {}, got: {} }, prev = c.got[id] || 0;
+      if (n <= prev) return false;
+      c.got[id] = n;
+      s.wallet = (s.wallet || 0) + CHEER.got * (n - prev);
+      return true;
+    },
     shield(s, { at }) {
       if (!Number.isSafeInteger(at) || (s.wallet || 0) < SHIELD.price) return false;
       const live = s.shield && s.shield.until > at, until = (live ? s.shield.until : at) + SHIELD.days * 864e5;
@@ -357,6 +384,6 @@ const Core = (() => {
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
-  return { INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+  return { CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

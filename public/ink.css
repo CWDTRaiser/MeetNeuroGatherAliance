@@ -360,3 +360,7 @@ body.invaded main:before{content:"山門遭異獸入侵";display:block;text-alig
 /* 系統齒輪：標題列右側、深淺色旁 */
 #sys.active{color:var(--accent)}
 .sys-h{margin:4px 0 14px}.dev-h{margin-top:26px}
+/* 同門尬廣 */
+.news-board{margin:18px 0 6px}.news-pub,.news-item{border:1px solid var(--line);background:var(--paper,#fffdf8);padding:14px 16px;margin:10px 0}
+.news-pub{border-color:var(--accent);background:linear-gradient(90deg,#fff6ea,#fffdf8)}.news-item p{margin:0 0 8px;line-height:1.7}
+.news-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}.news-meta button{padding:6px 16px}

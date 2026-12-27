@@ -78,7 +78,7 @@ function home() {
  <div class="distance">${next ? x >= next ? "靈氣已滿，可突破至" + C.names[n + 1] + "境" : "距" + C.names[n + 1] + "境尚需 " + (next - x).toLocaleString() + " 靈氣" : "已達飛升"}</div></div>
  <div class="heroBtns">${next && x >= next ? btn("渡劫突破", "trib", "paint") : ""}${btn(icon("sword") + (canResume ? "繼續修煉" : "開始修煉"), canResume ? "go:" + resumePage() : "go:filter", next && x >= next ? "secondary" : "paint")}</div>
  </div></div></section>
- <div class="wrap dashboard">${invBanner()}<h2><i></i>今日修行<span></span><time>${Core.day().replaceAll("-", " · ")}</time></h2>
+ <div class="wrap dashboard">${invBanner()}${newsPanel()}<h2><i></i>今日修行<span></span><time>${Core.day().replaceAll("-", " · ")}</time></h2>
  <div class="overview"><section class="ledger">
  <div><span>${icon("scroll")}今日答題</span><div class="digits">${today}<small>題</small></div></div>
  <div><span>${icon("book")}題庫探索</span><div class="digits">${done}<small>/ ${bank.length.toLocaleString()}</small></div>${bar(percent)}</div></section>
@@ -327,7 +327,7 @@ function nextStep() {
         s.level = m.to;
         save("upgrade");
       }
-      return finish("突破成功", ["踏入" + C.names[m.to] + "境，稱號「" + C.titles[m.to] + "」。", "天劫賞賜 " + stones + " 靈石。"]);
+      return finish("突破成功", ["踏入" + C.names[m.to] + "境，稱號「" + C.titles[m.to] + "」。", "天劫賞賜 " + stones + " 靈石。", ...(m.to >= 2 && !(s.posted || []).includes(m.to) ? ["回到山門可以發布尬廣，讓同門道友收到你突破的通知。"] : [])]);
     }
     if (m.bad >= m.lives || session.items.every(answered)) return finish("渡劫未成", ["答對 " + m.ok + " / " + m.need + " 題。靈氣沒有損失，準備好了可以再渡一次。"]);
     return false;
@@ -418,6 +418,71 @@ function taskRow(kind, t, st, date) {
   const [have, need] = Core.progress(t.need, st), done = s.done?.[`${date}:${kind}:${t.id}`], reward = kind === "daily" ? (t.reward.stones ? t.reward.stones + " 靈石" : Core.items[t.reward.item].name) : "貢獻 " + Core.contribOf(s, t);
   return `<div class="task ${done ? "done" : ""}"><div><b>${E(t.text)}</b><span class="muted">${Math.min(have, need)} / ${need} · ${reward}</span>${bar(Math.min(100, have / need * 100))}</div>${done ? `<span class="muted">已領</span>` : btn("領取", `claim:${kind}:${t.id}`, have >= need ? "primary" : "")}</div>`;
 }
+// ── 尬廣（突破公告）──
+let newsState = null, newsTpl = null;
+async function newsApi(body, q = "") {
+  const opt = body ? { method: "POST", headers: { "x-game": "v1", "Content-Type": "application/json" }, body: JSON.stringify(body) } : { headers: { "x-game": "v1" }, cache: "no-store" };
+  const r = await fetch("/api/news" + q, opt);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(Error("news " + r.status), { status: r.status, data: d });
+  return d;
+}
+const newsText = (x) => (newsTpl?.[x.level] || "{name}踏入" + C.names[x.level] + "境！").replaceAll("{name}", x.name).replaceAll("{pronoun}", x.pronoun);
+async function newsSync() {
+  try {
+    if (!newsTpl) newsTpl = await fetch("/news.json").then((r) => r.json()).catch(() => ({}));
+    const d = await newsApi();
+    newsState = d;
+    for (const lv of d.posted || []) if (Core.apply.posted(s, { level: lv })) save("posted", { level: lv });
+    for (const x of d.items || []) if (x.mine && Core.apply.cheered(s, { id: x.id, n: x.cheers })) { save("cheered", { id: x.id, n: x.cheers }); toast(`${x.cheers} 位道友恭喜你`); }
+  } catch {}
+  if (page === "home" || page === "gear") render();
+}
+async function newsPublish() {
+  const level = s.level;
+  try {
+    await newsApi({ action: "publish", level, name: s.profile.name, pronoun: s.profile.gender === "m" ? "他" : "她" });
+    toast("尬廣已發布，同門道友會收到通知");
+  } catch (e) { if (e.status !== 409) return toast("發布失敗，請確認網路後再試"); }
+  if (Core.apply.posted(s, { level })) save("posted", { level });
+  newsSync();
+}
+async function newsCheer(id) {
+  try {
+    await newsApi({ action: "cheer", id, name: s.profile.name });
+    const at = Date.now(), before = s.wallet || 0;
+    if (Core.apply.cheer(s, { id, at })) { save("cheer", { id, at }); toast(s.wallet > before ? `恭喜送出，得 ${Core.CHEER.give} 靈石` : "恭喜送出（今日賞賜已滿）"); }
+  } catch { toast("恭喜失敗，請稍後再試"); }
+  newsSync();
+}
+function newsPanel() {
+  const can = s.level >= 2 && !(s.posted || []).includes(s.level);
+  const items = (newsState?.items || []).filter((x) => Date.now() - x.created < 3 * 864e5).slice(0, 5);
+  if (!can && !items.length) return "";
+  const ago = (t) => { const m = Math.round((Date.now() - t) / 6e4); return m < 60 ? `${Math.max(1, m)} 分鐘前` : m < 1440 ? `${Math.round(m / 60)} 小時前` : `${Math.round(m / 1440)} 天前`; };
+  const list = items.map((x) => `<div class="news-item"><p class="user-text">${E(newsText(x))}</p><div class="news-meta"><span class="muted">${ago(x.created)} · ${x.cheers} 位道友恭喜</span>${x.mine ? "" : x.cheered || s.cheer?.gave?.[x.id] ? '<span class="muted">已恭喜</span>' : btn("恭喜", "cheer:" + x.id, "primary")}</div>${x.mine && x.from?.length ? `<p class="muted user-text">恭喜你的道友：${x.from.map(E).join("、")}</p>` : ""}</div>`).join("");
+  const pub = can ? `<div class="news-pub"><b>你已踏入${C.names[s.level]}境</b><p class="muted">發布尬廣後，開啟通知的同門道友即使沒開遊戲也會收到。每個境界只能發一次。</p>${btn("發布尬廣", "newspub", "primary full")}</div>` : "";
+  return `<div class="news-board"><h2><i></i>同門尬廣</h2>${pub}${list}</div>`;
+}
+async function newsTurn(on) {
+  const el = document.querySelector("#news-state"), say = (t) => { if (el) el.textContent = t; };
+  try {
+    if (!on) { await newsApi({ action: "off" }); toast("已關閉尬廣通知"); return newsSync(); }
+    if (!navigator.serviceWorker || !window.PushManager || !window.Notification) return say("本裝置不支援推播。iPhone 請先用 Safari 加入主畫面，再從主畫面圖示開啟。");
+    if (Notification.permission === "default") await Notification.requestPermission();
+    if (Notification.permission !== "granted") return say("通知沒有允許。請在系統或網站設定中允許通知。");
+    say("正在連線…");
+    const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(Error()), 7e3))]);
+    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(VAPID_KEY), (c) => c.charCodeAt(0)) });
+    await newsApi({ action: "on", endpoint: sub.endpoint });
+    toast("已開啟尬廣通知");
+    newsSync();
+  } catch (e) { say(e.status === 503 ? "伺服器尚未設定推播金鑰。" : "開啟失敗，請確認網路後再試。"); }
+}
+function newsPrefPanel() {
+  const p = newsState;
+  return panel(`<h3>通知</h3><div class="label">同門尬廣</div><p class="muted">道友突破境界並發布尬廣時，推播通知到這台裝置（遊戲沒開也會收到）。異獸入侵的通知在「宗門」頁設定。</p><p id="news-state" role="status"></p>${!p ? '<p class="muted">讀取設定中…（離線時無法設定）</p>' : p.enabled ? `<p>已開啟 · ${p.devices} 台裝置</p><div class="row">${btn("也讓這台裝置收到", "newson")}${btn("關閉尬廣通知", "newsoff")}</div>` : btn("開啟尬廣通知", "newson", "primary full")}`);
+}
 function todayPanel() {
   const d = Core.day(), st = Core.dayStats(s, d), signed = s.sign?.last === d, streak = signed ? s.sign.streak : Core.signStreak(s, d);
   const sign = signed ? `<span class="muted">今日已簽到 · 連續 ${s.sign.streak} 天</span>` : st.n ? btn(`簽到（連續第 ${streak} 天）`, "sign", "primary") : `<span class="muted">今天答一題即可簽到</span>`;
@@ -483,7 +548,7 @@ async function testNotification() {
 // 系統（標題列齒輪）：存檔、題庫來源、開發人員工具；正式玩法不放測試按鈕
 function gear() {
   const inv = s.sect?.id ? panel(`<h3>測試：宗門緊急任務</h3><p class="muted">手動觸發一次入侵，獎懲與正式版相同。觸發後會跳出通知，${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，逾時扣 ${Core.INVADE.penalty} 靈氣。</p>${s.invasion?.status === "active" ? btn("迎戰入侵中的異獸", "invgo", "primary full") : `<div class="row">${btn("立即入侵", "invade:0", "primary")}${btn("10 秒後入侵", "invade:10")}</div><p class="muted">選「10 秒後」可先切到別的 App 或關螢幕，看通知會不會跳出來。</p>`}`) : panel(`<h3>測試：宗門緊急任務</h3><p class="muted">先拜入宗門才能測試異獸入侵。</p>`);
-  return `<h2 class="sys-h">系統</h2>` + panel(`<h3>存檔管理</h3><p>已登入 ${E(account)}。使用同一個 ChatGPT 帳號即可跨裝置續玩。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`) + `<h2 class="dev-h">開發人員</h2><p class="muted">以下為測試工具，正式玩法不需要使用。</p>` + notificationPanel() + inv;
+  return `<h2 class="sys-h">系統</h2>` + newsPrefPanel() + panel(`<h3>存檔管理</h3><p>已登入 ${E(account)}。使用同一個 ChatGPT 帳號即可跨裝置續玩。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`) + `<h2 class="dev-h">開發人員</h2><p class="muted">以下為測試工具，正式玩法不需要使用。</p>` + notificationPanel() + inv;
 }
 function sect() {
   const d = Core.day(), st = Core.dayStats(s, d), my = s.sect;
@@ -662,6 +727,8 @@ function validate(b) {
   if (b.profile.title !== undefined && (typeof b.profile.title !== "string" || b.profile.title.length > 40)) throw Error("稱號不合法");
   if (b.done !== undefined && (!b.done || typeof b.done !== "object" || Object.entries(b.done).some(([k, n]) => !/^\d{4}-\d{2}-\d{2}:(daily|sect):[a-z0-9]{1,12}$/.test(k) || n !== 1))) throw Error("任務紀錄不合法");
   if (b.boon !== undefined && !Number.isSafeInteger(b.boon)) throw Error("靈氣紀錄不合法");
+  if (b.posted !== undefined && (!Array.isArray(b.posted) || b.posted.some((x) => !Number.isInteger(x) || x < 2 || x > 8))) throw Error("尬廣紀錄不合法");
+  if (b.cheer !== undefined && (!b.cheer || typeof b.cheer.gave !== "object" || typeof b.cheer.got !== "object" || Object.values(b.cheer.gave).some((t) => !count(t)) || Object.values(b.cheer.got).some((n) => !count(n)))) throw Error("恭喜紀錄不合法");
   if (b.shield !== undefined && (!b.shield || !count(b.shield.from) || !count(b.shield.until) || b.shield.until < b.shield.from)) throw Error("大陣紀錄不合法");
   if (b.invasion !== undefined) {
     const v = b.invasion;
@@ -765,6 +832,12 @@ document.addEventListener("click", (e) => {
     testNotification();
   } else if (a === "invade") {
     invadeTest(+v || 0);
+  } else if (a === "newspub") {
+    newsPublish();
+  } else if (a === "cheer") {
+    newsCheer(v);
+  } else if (a === "newson" || a === "newsoff") {
+    newsTurn(a === "newson");
   } else if (a === "shield") {
     const at = Date.now();
     if (Core.apply.shield(s, { at })) { save("shield", { at }); toast("宗門大陣已啟動"); render(); invShieldPush(); }
@@ -1131,7 +1204,10 @@ async function init() {
     restore(data);
     ready = true;
     try { navigator.serviceWorker?.register("/sw.js").catch(() => {}); navigator.serviceWorker?.addEventListener("message", async (e) => { if (e.data?.type === "invade") { await invSync(); invEnter(); } }); } catch {}
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") invSync(); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { invSync(); newsSync(); } });
+    globalThis.navigator?.serviceWorker?.addEventListener("message", (e) => { if (e.data?.type === "news") { newsSync(); go("home"); } });
+    if (new URLSearchParams(location.search).has("news")) history.replaceState(null, "", "/");
+    newsSync();
     const fromPush = new URLSearchParams(location.search).has("invade");
     if (fromPush) { history.replaceState(null, "", "/"); await invSync(); if (s.invasion?.status === "active") { invEnter(); sync(); return; } }
     else invSync();
