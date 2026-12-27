@@ -11,13 +11,13 @@
 1. 每做完一段，在 `交接/紀錄/` 新增一則筆記，檔名 `YYYY-MM-DD-誰-主題.md`，寫：做了什麼、改了哪些檔、需要對方做什麼。
 2. 美術需求寫成 `交接/美術單-編號-主題.md`，GPT 交圖時在同一份單子下面回覆，圖放到單子指定的路徑。
 3. 程式改動放在分支上；確認可上線再合進 `main`。
-4. 不要提交：`bank/`、`public/plates/`、`.dev.vars`、任何金鑰或正式存檔。題庫已在兩邊各自上傳過，不經 git。
+4. 題庫已依 bank/README.md 納入版本管理。禁止提交備份、public/plates/、.dev.vars、金鑰及正式存檔。
 
 ## 目前狀態
 
-- `main`：Sites 版 v0.1 ＋ 合併版功能（閉關、天劫、依境界分配難度、秘境、坊市道具）＋ 字型修正。說明見根目錄 `MERGE_NOTES.md`。
+- 最新部署以版本更新紀錄與 Sites 實際版本為準。跨對話先比對兩邊的來源提交。
 - 待辦見 `交接/待辦.md`。
 
 ## Sites 發布紀錄
 
-每次部署先核對 GitHub main 和 Sites 現行版本，保留站內專屬資料。執行 tests 下的 auth、game、merge、avatar，建置後跑 release。確認部署成功後，將日期、版本、GitHub 與 Sites 來源 SHA、變更、測試和待驗收項目寫入 [版本更新紀錄](版本更新紀錄.md)，最新放最上面。題庫、附圖與金鑰不進 GitHub。
+每次部署先核對 GitHub main 和 Sites 現行版本，保留站內專屬資料。執行 tests 下的 auth、game、merge、avatar，建置後跑 release。確認部署成功後，將日期、版本、GitHub 與 Sites 來源 SHA、變更、測試和待驗收項目寫入 [版本更新紀錄](版本更新紀錄.md)，最新放最上面。題庫規則見 bank/README.md，附圖與金鑰不進 GitHub。
