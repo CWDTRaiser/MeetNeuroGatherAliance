@@ -4,10 +4,20 @@ self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 // 伺服器推播（Web Push）：payload 為 {title, body, url}；無載荷時顯示伺服器測試
 self.addEventListener("push", (e) => {
   let d = {};
-  if (!e.data) { e.waitUntil(self.registration.showNotification("神峰問道錄｜伺服器推播", {body:"山門傳訊已送達。這是測試，無須迎戰。",tag:"server-test",icon:"/mark-192.png",data:{url:"/"}})); return; }
+  // 無載荷推播只是叫醒：向伺服器問有沒有進行中的異獸入侵；沒有（或問不到）就當作伺服器測試
+  if (!e.data) { e.waitUntil(wake()); return; }
   try { d = e.data?.json() || {}; } catch { d = { body: e.data?.text() }; }
   e.waitUntil(self.registration.showNotification(d.title || "神峰問道錄", { body: d.body || "", tag: d.tag || "news", renotify: true, icon: "/favicon.svg", badge: "/favicon.svg", data: { url: d.url || "/" } }));
 });
+async function wake() {
+  let ev = null;
+  try {
+    const r = await fetch("/api/invasion", { headers: { "x-game": "v1" }, cache: "no-store", credentials: "same-origin" });
+    if (r.ok) { const d = await r.json(), x = d.latest; if (x && typeof x.id === "string" && /^inv-[a-z0-9-]{1,40}$/.test(x.id) && x.deadline > (d.now || Date.now())) ev = x; }
+  } catch {}
+  if (ev) return self.registration.showNotification("⚠ 異獸入侵山門！", { body: `宗門緊急任務：${Math.max(1, Math.round((ev.deadline - Date.now()) / 6e4))} 分鐘內答 3 題擊退異獸，否則損失靈氣。`, tag: "invade-" + ev.id, renotify: true, requireInteraction: true, icon: "/mark-192.png", badge: "/favicon.svg", data: { url: "/?invade=" + ev.id } });
+  return self.registration.showNotification("神峰問道錄｜伺服器推播", { body: "山門傳訊已送達。這是測試，無須迎戰。", tag: "server-test", icon: "/mark-192.png", data: { url: "/" } });
+}
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
   const url = new URL(e.notification.data?.url || "/", self.location.origin).href;

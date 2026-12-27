@@ -406,6 +406,8 @@ function feats() {
   const row = (a) => `<div class="task ${a.done ? "" : "locked"}"><div><b>${E(a.name)}</b><span class="muted">${E(a.text)} · ${a.have} / ${a.need}</span>${bar(a.have / a.need * 100)}</div>${a.done ? (s.profile.title === a.id ? btn("取下", "settitle:") : btn("佩戴", "settitle:" + a.id, "primary")) : ""}</div>`;
   return panel(`${btn("← 洞府", "go:save")}<h2>成就與稱號 · ${done.length} / ${list.length}</h2><p class="muted">達成成就即得稱號，佩戴後會顯示在山門與神道榜。</p>${titleName() ? `<p>目前稱號：<span class="feat-title">${E(titleName())}</span></p>` : ""}`) + panel(`<h3>已達成</h3>${done.length ? done.map(row).join("") : `<p class="muted">還沒有成就。</p>`}`) + panel(`<h3>修行中</h3>${list.filter((a) => !a.done).sort((x, y) => y.have / y.need - x.have / x.need).map(row).join("")}`);
 }
+// VAPID 公鑰（與 Sites secret VAPID_JWK 配對；換鑰須一起改並請裝置重新開啟通知）
+const VAPID_KEY = "BGULOy7dv0egLGp6MQapf5SCv9F1ySC/+n7V0I8GJakjhg3fgitxwA3UUjhXdnvFtmjbwXJSyMC0JtYawfr/mq4=";
 async function serverTest(check) {
   const el=document.querySelector("#push-state");
   const headers={"x-game":"v1"};
@@ -418,7 +420,7 @@ async function serverTest(check) {
       if (Notification.permission!=="granted") {el.textContent="請先按「開啟通知」並允許通知。";return;}
       el.textContent="正在連線，請等候排程確認。";
       const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error()),7000))]);
-      const key=Uint8Array.from(atob("BGULOy7dv0egLGp6MQapf5SCv9F1ySC/+n7V0I8GJakjhg3fgitxwA3UUjhXdnvFtmjbwXJSyMC0JtYawfr/mq4="),c=>c.charCodeAt(0));
+      const key=Uint8Array.from(atob(VAPID_KEY),c=>c.charCodeAt(0));
       const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
       headers["Content-Type"]="application/json";
       options={headers,method:"POST",body:JSON.stringify({endpoint:sub.endpoint})};
@@ -460,9 +462,59 @@ function sect() {
     const ok = s.level >= p.level && my.rank >= p.rank;
     return my.post === id ? btn(`卸任${p.name}`, "post:") : `<button data-action="post:${id}" ${ok ? "" : "disabled"}>${p.name}<span class="muted">　${C.names[p.level]}境・${Core.RANKS[p.rank].name}・任務貢獻 +${p.bonus * 100}%</span></button>`;
   }).join("");
-  return notificationPanel() + panel(`<img class="sect-art" alt="" src="/ink/sect-${E(my.id)}.webp"><h2 class="user-text">${E(info.name)}</h2><p class="muted"><span class="user-text">${E(info.motto || "")}</span>${my.id === "custom" ? "　·　擅長：" + info.cats.map((c) => cats[c]).join("、") : ""}</p><div class="sect-head"><div><span class="muted">身分</span><b>${rank.name}${post ? "・" + post.name : ""}</b></div><div><span class="muted">貢獻</span><b>${my.contrib.toLocaleString()}</b></div><div><span class="muted">簽到俸祿</span><b>${rank.stipend} 靈石</b></div></div>${next ? btn(`以 ${next.cost} 貢獻晉升${next.name}`, "promote:" + (my.rank + 1), my.contrib >= next.cost ? "primary full" : "full") : `<p class="muted">已是真傳弟子。</p>`}`) + panel(`<h3>今日宗門任務</h3>${Core.sectTasks(s, d).map((t) => taskRow("sect", t, st, d)).join("")}<p class="muted">任務每天更換；位階越高、擔任職位，任務越多。</p>`) + panel(`<h3>宗門職位</h3><div class="posts">${posts}</div>`) + panel(`<h3>測試：宗門緊急任務</h3><p class="muted">正式版會由伺服器隨機派發；測試版先手動觸發。觸發後會跳出通知，${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，逾時扣 ${Core.INVADE.penalty} 靈氣。</p>${s.invasion?.status === "active" ? btn("迎戰入侵中的異獸", "invgo", "primary full") : `<div class="row">${btn("立即入侵", "invade:0", "primary")}${btn("10 秒後入侵", "invade:10")}</div><p class="muted">選「10 秒後」可先切到別的 App 或關螢幕，看通知會不會跳出來。</p>`}`);
+  return notificationPanel() + panel(`<img class="sect-art" alt="" src="/ink/sect-${E(my.id)}.webp"><h2 class="user-text">${E(info.name)}</h2><p class="muted"><span class="user-text">${E(info.motto || "")}</span>${my.id === "custom" ? "　·　擅長：" + info.cats.map((c) => cats[c]).join("、") : ""}</p><div class="sect-head"><div><span class="muted">身分</span><b>${rank.name}${post ? "・" + post.name : ""}</b></div><div><span class="muted">貢獻</span><b>${my.contrib.toLocaleString()}</b></div><div><span class="muted">簽到俸祿</span><b>${rank.stipend} 靈石</b></div></div>${next ? btn(`以 ${next.cost} 貢獻晉升${next.name}`, "promote:" + (my.rank + 1), my.contrib >= next.cost ? "primary full" : "full") : `<p class="muted">已是真傳弟子。</p>`}`) + panel(`<h3>今日宗門任務</h3>${Core.sectTasks(s, d).map((t) => taskRow("sect", t, st, d)).join("")}<p class="muted">任務每天更換；位階越高、擔任職位，任務越多。</p>`) + panel(`<h3>宗門職位</h3><div class="posts">${posts}</div>`) + invPanel() + panel(`<h3>測試：宗門緊急任務</h3><p class="muted">手動觸發一次入侵，獎懲與正式版相同。觸發後會跳出通知，${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，逾時扣 ${Core.INVADE.penalty} 靈氣。</p>${s.invasion?.status === "active" ? btn("迎戰入侵中的異獸", "invgo", "primary full") : `<div class="row">${btn("立即入侵", "invade:0", "primary")}${btn("10 秒後入侵", "invade:10")}</div><p class="muted">選「10 秒後」可先切到別的 App 或關螢幕，看通知會不會跳出來。</p>`}`);
 }
 // ── 異獸入侵（宗門緊急任務）──
+// 正式版：伺服器在 09:00–22:00 隨機派發並推播；遊戲從 /api/invasion 取回事件，以事件 ID 冪等套用
+let invPref = null;
+async function invApi(body) {
+  const opt = { headers: { "x-game": "v1" }, cache: "no-store" };
+  if (body) Object.assign(opt, { method: "POST", headers: { "x-game": "v1", "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const r = await fetch("/api/invasion", opt);
+  if (!r.ok) throw Object.assign(Error("invasion " + r.status), { status: r.status });
+  return r.json();
+}
+async function invSync() {
+  try {
+    const d = await invApi();
+    invPref = { enabled: d.enabled, freq: d.freq, devices: d.devices };
+    const x = d.latest, now = Date.now();
+    if (s.sect?.id && x && typeof x.id === "string" && x.id !== s.invasion?.id && Number.isSafeInteger(x.at) && now - x.at < 3 * 864e5 && x.deadline === x.at + Core.INVADE.minutes * 60e3) {
+      const op = { id: x.id, at: x.at, qids: Core.invasionPick(bank, s, x.id) };
+      if (Core.apply.invade(s, op)) save("invade", op);
+    }
+  } catch { invPref ||= null; }
+  if (page === "sect" || page === "home") render();
+}
+async function invTurnOn() {
+  const el = document.querySelector("#inv-state"), say = (t) => { if (el) el.textContent = t; };
+  try {
+    if (!navigator.serviceWorker || !window.PushManager || !window.Notification) return say("本裝置不支援推播。iPhone 請先用 Safari 加入主畫面，再從主畫面圖示開啟。");
+    if (Notification.permission === "default") await Notification.requestPermission();
+    if (Notification.permission !== "granted") return say("通知沒有允許。請在系統或網站設定中允許通知。");
+    say("正在連線…");
+    const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(Error()), 7e3))]);
+    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(VAPID_KEY), (c) => c.charCodeAt(0)) });
+    await invApi({ action: "on", endpoint: sub.endpoint, freq: invPref?.freq || 1 });
+    toast("已開啟異獸入侵");
+    await invSync();
+  } catch (e) { say(e.status === 503 ? "伺服器尚未設定推播金鑰。" : "開啟失敗，請確認網路後再試。"); }
+}
+async function invTurnOff() {
+  try { await invApi({ action: "off" }); toast("已關閉異獸入侵"); } catch { toast("關閉失敗，請稍後再試"); }
+  await invSync();
+}
+async function invFreq(n) {
+  try { await invApi({ action: "freq", freq: n }); } catch { toast("設定失敗"); }
+  await invSync();
+}
+function invPanel() {
+  const p = invPref, on = p?.enabled;
+  const body = !p ? `<p class="muted">讀取設定中…（離線時無法設定）</p>` : on
+    ? `<p>已開啟 · 每天約 ${p.freq} 次 · ${p.devices} 台裝置會收到通知</p><div class="row">${[1, 2, 3].map((n) => btn(`每天 ${n} 次`, "invfreq:" + n, n === p.freq ? "active" : "")).join("")}</div><div class="row">${btn("也讓這台裝置收到", "invon")}${btn("關閉異獸入侵", "invoff")}</div>`
+    : `<p class="muted">尚未開啟。</p>${btn("開啟異獸入侵", "invon", "primary full")}`;
+  return panel(`<h3>異獸入侵</h3><p class="muted">開啟後，異獸會在每天 09:00–22:00 隨機來襲（兩次至少隔 2 小時），伺服器推播通知到你的手機。${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，得 ${Core.INVADE.qi} 靈氣、${Core.INVADE.stones} 靈石與 ${Core.INVADE.items} 件道具；沒來得及就損失 ${Core.INVADE.penalty} 靈氣（不會跌出目前境界）。關閉後不再派發。</p><p id="inv-state" role="status"></p>${body}`);
+}
 const invLeft = () => s.invasion?.status === "active" ? s.invasion.deadline - Date.now() : 0;
 const invHits = () => s.invasion?.hit?.length || 0;
 const clock = (ms) => { const t = Math.max(0, Math.ceil(ms / 1e3)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
@@ -643,6 +695,12 @@ document.addEventListener("click", (e) => {
     testNotification();
   } else if (a === "invade") {
     invadeTest(+v || 0);
+  } else if (a === "invon") {
+    invTurnOn();
+  } else if (a === "invoff") {
+    invTurnOff();
+  } else if (a === "invfreq") {
+    invFreq(+v);
   } else if (a === "invgo") {
     invEnter();
   } else if (a === "sign") {
@@ -996,8 +1054,11 @@ async function init() {
     }
     restore(data);
     ready = true;
-    try { navigator.serviceWorker?.register("/sw.js").catch(() => {}); navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.type === "invade") invEnter(); }); } catch {}
-    if (new URLSearchParams(location.search).has("invade")) { history.replaceState(null, "", "/"); if (s.invasion?.status === "active") { invEnter(); sync(); return; } }
+    try { navigator.serviceWorker?.register("/sw.js").catch(() => {}); navigator.serviceWorker?.addEventListener("message", async (e) => { if (e.data?.type === "invade") { await invSync(); invEnter(); } }); } catch {}
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") invSync(); });
+    const fromPush = new URLSearchParams(location.search).has("invade");
+    if (fromPush) { history.replaceState(null, "", "/"); await invSync(); if (s.invasion?.status === "active") { invEnter(); sync(); return; } }
+    else invSync();
     render();
     sync();
   } catch {

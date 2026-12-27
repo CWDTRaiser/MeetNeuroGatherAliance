@@ -65,6 +65,12 @@ const Core = (() => {
   const SIGN = { stones: 10, week: 'qi' };
   // 異獸入侵：時限內作答 3 題（不必答對）即擊退；逾時扣靈氣
   const INVADE = { need: 3, minutes: 30, qi: 150, stones: 150, items: 3, penalty: 60 };
+  // 入侵題目：從宗門擅長科別中，以事件 ID 為種子挑題，多台裝置會挑到同樣三題
+  const invasionPick = (bank, s, id) => {
+    const cats = sectInfo(s)?.cats || [], pool = bank.filter((q) => cats.includes(q.c)), list = (pool.length >= INVADE.need ? pool : bank).slice().sort((a, b) => a.id < b.id ? -1 : 1), r = seeded(id);
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    return list.slice(0, INVADE.need).map((q) => q.id);
+  };
   const seeded = (str) => { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; };
   // ── 成就與稱號：全部由存檔算出，只存玩家選用的稱號 ──
   const SHORT = { vasc: '腦血', epi: '癲癇', move: '動障', dem: '失智', nm: '神肌', imm: '免疫', head: '頭暈', inf: '感染', loc: '定位', crit: '重症', ped: '兒神', lab: '電生理', sleep: '睡眠' };
@@ -271,7 +277,7 @@ const Core = (() => {
     },
     invade(s, { id, at, qids }) {
       if (!/^[a-z0-9-]{6,40}$/.test(id || '') || !Number.isSafeInteger(at) || !Array.isArray(qids) || qids.length !== INVADE.need || (BANK && qids.some((x) => !BANK.has(x)))) return false;
-      if (s.invasion?.status === 'active') return false;
+      if (s.invasion?.status === 'active' || s.invasion?.id === id) return false;
       s.invasion = { id, at, deadline: at + INVADE.minutes * 60e3, qids: [...qids], hit: [], status: 'active' };
       return true;
     },
@@ -337,6 +343,6 @@ const Core = (() => {
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
-  return { INVADE, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+  return { INVADE, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
