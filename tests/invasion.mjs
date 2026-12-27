@@ -70,6 +70,18 @@ assert.ok(n2 > next + GAP - 1);
 const c0 = (await env.DB.prepare('SELECT COUNT(*) n FROM inv_event').bind().first()).n;
 await tick(env, n2 + MINUTES * 60e3, post);
 assert.equal((await env.DB.prepare('SELECT COUNT(*) n FROM inv_event').bind().first()).n, c0);
+// 宗門大陣：期限內到期的排程不派發，下一次排到大陣結束之後；只延長不縮短；超過 9 天拒絕
+const n3 = (await env.DB.prepare('SELECT next_at FROM inv_pref WHERE owner=?').bind('owner-1').first()).next_at;
+clock = n3 - 3600e3;
+assert.equal((await call('POST', {action: 'shield', until: clock + 10 * 864e5})).status, 400);
+assert.equal((await call('POST', {action: 'shield', until: clock + 3 * 864e5})).status, 200);
+assert.equal((await call('POST', {action: 'shield', until: clock + 864e5})).status, 200);
+g = await (await call('GET')).json();
+assert.equal(g.shield_until, clock + 3 * 864e5);
+const before = (await env.DB.prepare('SELECT COUNT(*) n FROM inv_event').bind().first()).n;
+assert.equal((await tick(env, n3 + 1000, post)).sent, 0);
+assert.equal((await env.DB.prepare('SELECT COUNT(*) n FROM inv_event').bind().first()).n, before);
+assert.ok((await env.DB.prepare('SELECT next_at FROM inv_pref WHERE owner=?').bind('owner-1').first()).next_at >= g.shield_until + GAP);
 // 別的帳號看不到
 const other = await (await call('GET', null, {userId: 'owner-2'})).json();
 assert.equal(other.latest, null);

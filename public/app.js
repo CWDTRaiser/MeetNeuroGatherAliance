@@ -115,11 +115,36 @@ function richText(html) {
   }).join("");
   return walk(doc.body.firstChild);
 }
+// ── 上一題／下一題：答案依題號存在 session.results，可回看已答、先跳過未答 ──
+const answers = () => (session.results ||= {});
+const answered = (q) => !!q && !!answers()[q.id];
+function view(i) {
+  session.i = i;
+  session.cut = null;
+  session.result = answers()[session.items[i]?.id] || null;
+}
+function nextIndex() {
+  const n = session.items.length;
+  if (session.i + 1 < n) return session.i + 1;
+  const j = session.items.findIndex((q) => !answered(q));
+  return j < 0 ? n : j;
+}
+function skipIndex() {
+  const n = session.items.length;
+  for (let k = 1; k < n; k++) { const j = (session.i + k) % n; if (!answered(session.items[j])) return j; }
+  return -1;
+}
+function navRow(a) {
+  const prev = session.i > 0 ? btn("‹ 上一題", "prev") : "", reviewing = session.mode === "dun" && session.back !== undefined;
+  const skip = !a && session.mode !== "dun" && skipIndex() >= 0 ? btn("先寫下一題 ›", "skip") : "";
+  const back = reviewing ? btn(session.back >= session.items.length ? "回到選門" : "回到目前這題", "backnow") : "";
+  return prev || skip || back ? `<div class="row qnav">${prev}${back}${skip}</div>` : "";
+}
 function quiz() {
   let q = session?.items[session.i];
-  if (!q) return panel(`<h2>修行告一段落</h2><p>本次完成 ${session?.i || 0} 題。</p>${btn("返回山門", "go:home", "primary full")}`);
+  if (!q) return panel(`<h2>修行告一段落</h2><p>本次完成 ${Object.keys(session?.results || {}).length} 題。</p>${btn("返回山門", "go:home", "primary full")}`);
   let a = session.result, m = s.marks[q.id] || {}, cut = session.cut || [];
-  return `${modeBar()}<div class="row"><span class="seal">${E(q.src)}</span><span class="muted">${session.mode === "dun" ? "" : session.i + 1 + " / " + session.items.length}</span></div>${panel(`<p class="muted">${E(cats[q.c])} · ${["", "易", "中", "難"][q.d]}</p><div class="question">${E(q.q)}</div>${(q.f || []).map((p, i) => `<button class="fig" data-action="zoom:${i}"><img data-plate="${E(p)}" alt="考題附圖 ${i + 1}" loading="lazy">點擊放大</button>`).join("")}${q.o.map((o, i) => !a && cut.includes(i) ? "" : `<button class="option ${a && i === q.a ? "right" : a && i === a.choice ? "bad" : ""}" data-action="answer:${i}" ${a ? "disabled" : ""}>${String.fromCharCode(65 + i)}. ${E(o)}${a && i === q.a ? " ✓ 正解" : a && i === a.choice ? " ✗ 答錯" : ""}</button>`).join("")}`)}${a ? panel(`<h3>${a.correct ? "✓ 答對" : "✗ 答錯"} · 靈氣 ${a.delta >= 0 ? "+" : ""}${a.delta}</h3>${outcome(a)}<p>正解：${String.fromCharCode(65 + q.a)}. ${E(q.o[q.a])}</p><div class="label">出處</div><p>${E(q.r || "題庫未提供")}</p>${q.u?.startsWith("https://") ? `<p><a href="${E(q.u)}" target="_blank" rel="noopener noreferrer">${q.k === "board" ? "查看官方原卷" : "查看題庫參考連結"}</a></p>` : ""}<div class="label">詳解</div>${q.xh ? `<p class="notice">Claude 撰寫；部分已對照教科書，見文末頁碼</p><div class="xh">${richText(q.xh)}</div>` : q.e ? `<p class="notice">${q.k === "past" ? "AI 產生，未經核對" : "題庫附註，非官方詳解；來源尚未核對"}</p><p class="question">${E(q.e)}</p>` : "<p>學會沒有附詳解</p>"}`) : ""}${a ? noteBox(q) : tools()}<div class="row">${btn(m.star ? "★ 已珍藏" : "☆ 珍藏", "mark:star", m.star ? "active" : "")}${btn(m.doubt ? "已存疑" : "存疑", "mark:doubt", m.doubt ? "active" : "")}</div><div class="sticky">${session.mode ? btn("暫離", "go:home") + btn(quitName(), "quit") : btn("退出", "go:filter")}${a ? btn(nextName(), "next", "primary") : '<span class="muted">選擇答案即提交</span>'}</div>`;
+  return `${modeBar()}<div class="row"><span class="seal">${E(q.src)}</span><span class="muted">${session.mode === "dun" ? "" : session.i + 1 + " / " + session.items.length}</span></div>${navRow(a)}${panel(`<p class="muted">${E(cats[q.c])} · ${["", "易", "中", "難"][q.d]}</p><div class="question">${E(q.q)}</div>${(q.f || []).map((p, i) => `<button class="fig" data-action="zoom:${i}"><img data-plate="${E(p)}" alt="考題附圖 ${i + 1}" loading="lazy">點擊放大</button>`).join("")}${q.o.map((o, i) => !a && cut.includes(i) ? "" : `<button class="option ${a && i === q.a ? "right" : a && i === a.choice ? "bad" : ""}" data-action="answer:${i}" ${a ? "disabled" : ""}>${String.fromCharCode(65 + i)}. ${E(o)}${a && i === q.a ? " ✓ 正解" : a && i === a.choice ? " ✗ 答錯" : ""}</button>`).join("")}`)}${a ? panel(`<h3>${a.correct ? "✓ 答對" : "✗ 答錯"} · 靈氣 ${a.delta >= 0 ? "+" : ""}${a.delta}</h3>${outcome(a)}<p>正解：${String.fromCharCode(65 + q.a)}. ${E(q.o[q.a])}</p><div class="label">出處</div><p>${E(q.r || "題庫未提供")}</p>${q.u?.startsWith("https://") ? `<p><a href="${E(q.u)}" target="_blank" rel="noopener noreferrer">${q.k === "board" ? "查看官方原卷" : "查看題庫參考連結"}</a></p>` : ""}<div class="label">詳解</div>${q.xh ? `<p class="notice">Claude 撰寫；部分已對照教科書，見文末頁碼</p><div class="xh">${richText(q.xh)}</div>` : q.e ? `<p class="notice">${q.k === "past" ? "AI 產生，未經核對" : "題庫附註，非官方詳解；來源尚未核對"}</p><p class="question">${E(q.e)}</p>` : "<p>學會沒有附詳解</p>"}`) : ""}${a ? noteBox(q) : tools()}<div class="row">${btn(m.star ? "★ 已珍藏" : "☆ 珍藏", "mark:star", m.star ? "active" : "")}${btn(m.doubt ? "已存疑" : "存疑", "mark:doubt", m.doubt ? "active" : "")}</div><div class="sticky">${session.mode ? btn("暫離", "go:home") + btn(quitName(), "quit") : btn("退出", "go:filter")}${a ? btn(session.mode === "dun" && session.back !== undefined ? "下一題" : nextName(), "next", "primary") : '<span class="muted">選擇答案即提交</span>'}</div>`;
 }
 function stats() {
   let groups = Object.entries(cats).map(([k, l]) => {
@@ -193,7 +218,7 @@ function dungeons() {
   const m = session?.mode === "dun" ? session.meta : null;
   if (m && !session.items[session.i]) {
     const d = dunOf(m.id);
-    return `${modeBar()}${panel(`<h2>${E(d.name)} · 第 ${m.floor + 1} / ${Core.DUN.floors} 層</h2><p class="muted">選一道門前進。</p><div class="doors">${m.doors.map((k, i) => `<button class="door ${k}" data-action="door:${i}"><b>${DOOR[k][0]}</b><span>${DOOR[k][1]}</span></button>`).join("")}</div>${m.log?.length ? `<div class="label">一路所得</div><p>${m.log.map(E).join("、")}</p>` : ""}`)}<div class="sticky">${btn("暫離", "go:home")}${btn("離開秘境", "quit")}</div>`;
+    return `${modeBar()}${panel(`<h2>${E(d.name)} · 第 ${m.floor + 1} / ${Core.DUN.floors} 層</h2><p class="muted">選一道門前進。</p><div class="doors">${m.doors.map((k, i) => `<button class="door ${k}" data-action="door:${i}"><b>${DOOR[k][0]}</b><span>${DOOR[k][1]}</span></button>`).join("")}</div>${m.log?.length ? `<div class="label">一路所得</div><p>${m.log.map(E).join("、")}</p>` : ""}`)}${session.items.length ? `<div class="row qnav">${btn("‹ 回看上一題", "prev")}</div>` : ""}<div class="sticky">${btn("暫離", "go:home")}${btn("離開秘境", "quit")}</div>`;
   }
   return panel(`<h2>秘境</h2><p class="muted">每個秘境 ${Core.DUN.floors} 層，最後一層是守關大妖。護體 ${Core.DUN.hp} 點，耗盡就得退出；已得的靈氣不會失去。</p><div class="duns">${Core.duns.map((d) => {
     const lock = s.level < d.level, n = Core.dunPool(bank, d).length, c = s.clears?.[d.id] || 0;
@@ -287,7 +312,8 @@ function nextStep() {
     if (v?.id === m.id && v.status === "active" && invHits() >= Core.INVADE.need) {
       Core.apply.repel(s, { id: m.id });
       save("repel", { id: m.id });
-      return finish("擊退異獸", ["山門守住了。", `宗門重賞：${Core.INVADE.qi} 靈氣、${Core.INVADE.stones} 靈石、${v.loot.map((k) => Core.items[k].name).join("、")}。`]);
+      const w = v.reward, k = v.ok?.length || 0;
+      return finish("擊退異獸", [`山門守住了，答對 ${k} / ${Core.INVADE.need} 題。`, k ? `宗門賞賜：${w.qi} 靈氣、${w.stones} 靈石${v.loot.length ? "、" + v.loot.map((x) => Core.items[x].name).join("、") : ""}。` : "這次沒有答對，宗門沒有賞賜。", k < Core.INVADE.need ? `全對可得 ${Core.INVADE.qi} 靈氣、${Core.INVADE.stones} 靈石與 ${Core.INVADE.items} 件道具。` : ""].filter(Boolean));
     }
     if (invLeft() <= 0) { invExpire(); return finish("山門失守", ["時限已過，損失 " + Core.INVADE.penalty + " 靈氣（不會跌出目前境界）。"]); }
     return false;
@@ -303,7 +329,7 @@ function nextStep() {
       }
       return finish("突破成功", ["踏入" + C.names[m.to] + "境，稱號「" + C.titles[m.to] + "」。", "天劫賞賜 " + stones + " 靈石。"]);
     }
-    if (m.bad >= m.lives || session.i + 1 >= session.items.length) return finish("渡劫未成", ["答對 " + m.ok + " / " + m.need + " 題。靈氣沒有損失，準備好了可以再渡一次。"]);
+    if (m.bad >= m.lives || session.items.every(answered)) return finish("渡劫未成", ["答對 " + m.ok + " / " + m.need + " 題。靈氣沒有損失，準備好了可以再渡一次。"]);
     return false;
   }
   if (session.mode === "dun") {
@@ -477,14 +503,20 @@ async function invApi(body) {
 async function invSync() {
   try {
     const d = await invApi();
-    invPref = { enabled: d.enabled, freq: d.freq, devices: d.devices };
+    invPref = { enabled: d.enabled, freq: d.freq, devices: d.devices, shield: d.shield_until || 0 };
+    if (s.shield?.until > invPref.shield && s.shield.until > Date.now()) invShieldPush();
     const x = d.latest, now = Date.now();
-    if (s.sect?.id && x && typeof x.id === "string" && x.id !== s.invasion?.id && Number.isSafeInteger(x.at) && now - x.at < 3 * 864e5 && x.deadline === x.at + Core.INVADE.minutes * 60e3) {
+    const guarded = x && s.shield && x.at >= s.shield.from && x.at <= s.shield.until;   // 大陣期間派出的入侵不算
+    if (!guarded && s.sect?.id && x && typeof x.id === "string" && x.id !== s.invasion?.id && Number.isSafeInteger(x.at) && now - x.at < 3 * 864e5 && x.deadline === x.at + Core.INVADE.minutes * 60e3) {
       const op = { id: x.id, at: x.at, qids: Core.invasionPick(bank, s, x.id) };
       if (Core.apply.invade(s, op)) save("invade", op);
     }
   } catch { invPref ||= null; }
   if (page === "sect" || page === "home") render();
+}
+async function invShieldPush() {
+  if (!s.shield) return;
+  try { await invApi({ action: "shield", until: s.shield.until }); if (invPref) invPref.shield = s.shield.until; } catch {}
 }
 async function invTurnOn() {
   const el = document.querySelector("#inv-state"), say = (t) => { if (el) el.textContent = t; };
@@ -513,7 +545,9 @@ function invPanel() {
   const body = !p ? `<p class="muted">讀取設定中…（離線時無法設定）</p>` : on
     ? `<p>已開啟 · 每天約 ${p.freq} 次 · ${p.devices} 台裝置會收到通知</p><div class="row">${[1, 2, 3].map((n) => btn(`每天 ${n} 次`, "invfreq:" + n, n === p.freq ? "active" : "")).join("")}</div><div class="row">${btn("也讓這台裝置收到", "invon")}${btn("關閉異獸入侵", "invoff")}</div>`
     : `<p class="muted">尚未開啟。</p>${btn("開啟異獸入侵", "invon", "primary full")}`;
-  return panel(`<h3>異獸入侵</h3><p class="muted">開啟後，異獸會在每天 09:00–22:00 隨機來襲（兩次至少隔 2 小時），伺服器推播通知到你的手機。${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，得 ${Core.INVADE.qi} 靈氣、${Core.INVADE.stones} 靈石與 ${Core.INVADE.items} 件道具；沒來得及就損失 ${Core.INVADE.penalty} 靈氣（不會跌出目前境界）。關閉後不再派發。</p><p id="inv-state" role="status"></p>${body}`);
+  const sh = s.shield && s.shield.until > Date.now() ? s.shield : null, canShield = (s.wallet || 0) >= Core.SHIELD.price && (sh ? sh.until : Date.now()) + Core.SHIELD.days * 864e5 - Date.now() <= Core.SHIELD.max * 864e5;
+  const shield = `<div class="label">宗門大陣</div><p>${sh ? `大陣護山中，至 ${new Date(sh.until).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}，期間異獸不會來襲。` : "大陣未啟。"}</p>${btn(`以 ${Core.SHIELD.price} 靈石充值大陣（+${Core.SHIELD.days} 天）`, "shield", canShield ? "primary full" : "full")}<p class="muted">靈石 ${(s.wallet || 0).toLocaleString()}，最多預存 ${Core.SHIELD.max} 天。</p>`;
+  return panel(`<h3>異獸入侵</h3><p class="muted">開啟後，異獸會在每天 09:00–22:00 隨機來襲（兩次至少隔 2 小時），伺服器推播通知到你的手機。${Core.INVADE.minutes} 分鐘內答完 ${Core.INVADE.need} 題即擊退；每答對一題得三分之一賞賜，全對共 ${Core.INVADE.qi} 靈氣、${Core.INVADE.stones} 靈石與 ${Core.INVADE.items} 件道具。沒來得及就損失 ${Core.INVADE.penalty} 靈氣（不會跌出目前境界）。關閉後不再派發。</p><p id="inv-state" role="status"></p>${body}${shield}`);
 }
 const invLeft = () => s.invasion?.status === "active" ? s.invasion.deadline - Date.now() : 0;
 const invHits = () => s.invasion?.hit?.length || 0;
@@ -532,7 +566,9 @@ function invEnter() {
   const v = s.invasion;
   if (v?.status !== "active" || invLeft() <= 0) return render();
   const items = v.qids.map((id) => bankMap.get(id)).filter(Boolean), i = items.findIndex((q) => !v.hit?.includes(q.id));
-  session = { items, i: Math.max(0, i), result: null, mode: "inv", meta: { id: v.id } };
+  // 回到同一次入侵：保留先前的作答，已答的題可以回看
+  const results = session?.mode === "inv" && session.meta?.id === v.id ? session.results || {} : Object.fromEntries((v.hit || []).map((id) => [id, { correct: !!v.ok?.includes(id), choice: s.records[id]?.pick ?? -1, delta: 0 }]));
+  session = { items, i: Math.max(0, i), result: null, results, mode: "inv", meta: { id: v.id } };
   save("start");
   go("quiz");
 }
@@ -617,9 +653,10 @@ function validate(b) {
   if (b.profile.title !== undefined && (typeof b.profile.title !== "string" || b.profile.title.length > 40)) throw Error("稱號不合法");
   if (b.done !== undefined && (!b.done || typeof b.done !== "object" || Object.entries(b.done).some(([k, n]) => !/^\d{4}-\d{2}-\d{2}:(daily|sect):[a-z0-9]{1,12}$/.test(k) || n !== 1))) throw Error("任務紀錄不合法");
   if (b.boon !== undefined && !Number.isSafeInteger(b.boon)) throw Error("靈氣紀錄不合法");
+  if (b.shield !== undefined && (!b.shield || !count(b.shield.from) || !count(b.shield.until) || b.shield.until < b.shield.from)) throw Error("大陣紀錄不合法");
   if (b.invasion !== undefined) {
     const v = b.invasion;
-    if (!v || typeof v.id !== "string" || !count(v.at) || !count(v.deadline) || !Array.isArray(v.qids) || v.qids.some((x) => !bankMap.has(x)) || !Array.isArray(v.hit || []) || !["active", "won", "lost"].includes(v.status) || v.loot !== undefined && (!Array.isArray(v.loot) || v.loot.some((k) => !(k in Core.items)))) throw Error("入侵紀錄不合法");
+    if (!v || typeof v.id !== "string" || !count(v.at) || !count(v.deadline) || !Array.isArray(v.qids) || v.qids.some((x) => !bankMap.has(x)) || !Array.isArray(v.hit || []) || !Array.isArray(v.ok || []) || !["active", "won", "lost"].includes(v.status) || v.loot !== undefined && (!Array.isArray(v.loot) || v.loot.some((k) => !(k in Core.items)))) throw Error("入侵紀錄不合法");
   }
   if (b.retreat !== undefined && (!b.retreat || !count(b.retreat.n) || !count(b.retreat.at) || !count(b.retreat.best || 0))) throw Error("閉關紀錄不合法");
 }
@@ -664,23 +701,47 @@ document.addEventListener("click", (e) => {
       save("start");
       go("quiz");
     }
-  } else if (a === "answer" && !session.result) {
+  } else if (a === "answer" && !session.result && !answered(session.items[session.i])) {
     let q = session.items[session.i];
     const opt = optFor();
     session.result = { ...Core.answer(s, q, +v, new Date(), opt), choice: +v };
+    answers()[q.id] = session.result;
     if (session.mode) afterAnswer(session.result);
     save("answer", { qid: q.id, choice: +v, opt });
     render();
     document.querySelector(".option.right")?.scrollIntoView({ block: "center" });
   } else if (a === "next") {
+    if (session.mode === "dun" && session.back !== undefined) {   // 秘境回看中：往後翻，翻到原本的位置就回到正常流程
+      if (session.i + 1 < session.back) view(session.i + 1);
+      else { view(session.back); delete session.back; }
+      save("next");
+      return go(session.items[session.i] ? "quiz" : "dun");
+    }
     session.cut = null;
     if (session.mode && session.mode !== "ret") {
       if (nextStep() !== false) return;
     }
-    session.i++;
-    session.result = null;
+    view(nextIndex());
     save("next");
     go("quiz");
+  } else if (a === "prev") {
+    if (session.i <= 0) return;
+    if (session.mode === "dun" && session.back === undefined) session.back = session.i;
+    view(session.i - 1);
+    save("next");
+    go("quiz");
+  } else if (a === "skip") {
+    const j = skipIndex();
+    if (j < 0) return;
+    view(j);
+    save("next");
+    go("quiz");
+  } else if (a === "backnow") {
+    if (session.back === undefined) return;
+    view(session.back);
+    delete session.back;
+    save("next");
+    go(session.items[session.i] ? "quiz" : "dun");
   } else if (a === "join") {
     if (Core.apply.join(s, { sect: v, date: Core.day() })) { save("join", { sect: v, date: Core.day() }); toast("拜入" + Core.SECTS[v].name); render(); }
   } else if (a === "found") {
@@ -695,6 +756,10 @@ document.addEventListener("click", (e) => {
     testNotification();
   } else if (a === "invade") {
     invadeTest(+v || 0);
+  } else if (a === "shield") {
+    const at = Date.now();
+    if (Core.apply.shield(s, { at })) { save("shield", { at }); toast("宗門大陣已啟動"); render(); invShieldPush(); }
+    else toast((s.wallet || 0) < Core.SHIELD.price ? "靈石不足" : "大陣最多預存 " + Core.SHIELD.max + " 天");
   } else if (a === "invon") {
     invTurnOn();
   } else if (a === "invoff") {
@@ -841,7 +906,8 @@ function status(title, ok = false) {
 }
 function resume() {
   const r = s.run;
-  session = r && (r.mode || r.ids[r.i]) ? { items: r.ids.map((id) => bankMap.get(id)).filter(Boolean), i: r.i, result: r.result, mode: r.mode, meta: r.meta, cut: r.cut } : null;
+  session = r && (r.mode || r.ids[r.i]) ? { items: r.ids.map((id) => bankMap.get(id)).filter(Boolean), i: r.i, result: r.result, results: { ...r.results || {} }, mode: r.mode, meta: r.meta, cut: r.cut, ...r.back !== undefined ? { back: r.back } : {} } : null;
+  if (session?.result && session.items[session.i]) session.results[session.items[session.i].id] ||= session.result;
   if (r?.filter) f = r.filter;
 }
 function restore(data) {
@@ -862,6 +928,7 @@ function applyOp(op) {
     s.events[op.id] = s.events[last];
     delete s.events[last];
     op.run.result = { ...res, choice: op.choice };
+    if (op.run.results) op.run.results[op.qid] = op.run.result;
   } else if (op.type === "mark") {
     s.marks[op.qid] = { ...s.marks[op.qid], [op.flag]: op.value };
   } else if (op.type === "note") {
@@ -886,7 +953,7 @@ function save(type, fields = {}) {
   if (!ready) return;
   const op = { type, created: Date.now(), id: crypto.randomUUID(), ...fields };
   if (["start", "next", "answer", "mark", "step", "loot", "use", "upgrade", "clear"].includes(type)) {
-    s.run = session && (session.mode || session.items[session.i]) ? { i: session.i, ids: session.items.map((q) => q.id), result: session.result, filter: structuredClone(f), ...session.mode ? { mode: session.mode, meta: structuredClone(session.meta) } : {}, ...session.cut ? { cut: session.cut } : {} } : null;
+    s.run = session && (session.mode || session.items[session.i]) ? { i: session.i, ids: session.items.map((q) => q.id), result: session.result, results: session.results || {}, ...session.back !== undefined ? { back: session.back } : {}, filter: structuredClone(f), ...session.mode ? { mode: session.mode, meta: structuredClone(session.meta) } : {}, ...session.cut ? { cut: session.cut } : {} } : null;
     op.run = s.run;
   }
   if (type === "answer") {

@@ -65,6 +65,10 @@ const Core = (() => {
   const SIGN = { stones: 10, week: 'qi' };
   // 異獸入侵：時限內作答 3 題（不必答對）即擊退；逾時扣靈氣
   const INVADE = { need: 3, minutes: 30, qi: 150, stones: 150, items: 3, penalty: 60 };
+  const invReward = (k) => ({ qi: Math.round(INVADE.qi * k / INVADE.need), stones: Math.round(INVADE.stones * k / INVADE.need), items: Math.round(INVADE.items * k / INVADE.need) });
+  // 宗門大陣：花靈石護山 3 天，期間伺服器不派異獸；可續充，最多預存 9 天
+  const SHIELD = { price: 100, days: 3, max: 9 };
+  const shielded = (s, t = Date.now()) => !!s.shield && t >= s.shield.from && t <= s.shield.until;
   // 入侵題目：從宗門擅長科別中，以事件 ID 為種子挑題，多台裝置會挑到同樣三題
   const invasionPick = (bank, s, id) => {
     const cats = sectInfo(s)?.cats || [], pool = bank.filter((q) => cats.includes(q.c)), list = (pool.length >= INVADE.need ? pool : bank).slice().sort((a, b) => a.id < b.id ? -1 : 1), r = seeded(id);
@@ -179,6 +183,7 @@ const Core = (() => {
     const inv = s.invasion;
     if (opt.inv && inv && inv.id === opt.inv && inv.status === 'active' && +now <= inv.deadline && inv.qids.includes(q.id) && !inv.hit?.includes(q.id)) {
       inv.hit = [...(inv.hit || []), q.id];
+      if (correct) inv.ok = [...(inv.ok || []), q.id];
     }
     if (opt.retreat) {
       let n = retreatCount(s, +now);
@@ -284,10 +289,19 @@ const Core = (() => {
     repel(s, { id }) {
       const v = s.invasion;
       if (!v || v.id !== id || v.status !== 'active' || (v.hit?.length || 0) < INVADE.need) return false;
-      const r = seeded(id), keys = Object.keys(items);
-      v.status = 'won'; v.loot = [];
-      s.boon = (s.boon || 0) + INVADE.qi; s.wallet = (s.wallet || 0) + INVADE.stones;
-      for (let i = 0; i < INVADE.items; i++) { const k = keys[Math.floor(r() * keys.length)]; bag(s)[k]++; v.loot.push(k); }
+      // 答對一題得三分之一：全對才拿滿 150 靈氣、150 靈石、3 件道具；全錯也算擊退但沒有獎勵
+      const r = seeded(id), keys = Object.keys(items), k = Math.min(INVADE.need, v.ok?.length || 0);
+      v.status = 'won'; v.loot = []; v.reward = invReward(k);
+      s.boon = (s.boon || 0) + v.reward.qi; s.wallet = (s.wallet || 0) + v.reward.stones;
+      for (let i = 0; i < v.reward.items; i++) { const k = keys[Math.floor(r() * keys.length)]; bag(s)[k]++; v.loot.push(k); }
+      return true;
+    },
+    shield(s, { at }) {
+      if (!Number.isSafeInteger(at) || (s.wallet || 0) < SHIELD.price) return false;
+      const live = s.shield && s.shield.until > at, until = (live ? s.shield.until : at) + SHIELD.days * 864e5;
+      if (until - at > SHIELD.max * 864e5) return false;
+      s.wallet -= SHIELD.price;
+      s.shield = { from: live ? s.shield.from : at, until };
       return true;
     },
     expire(s, { id, now }) {
@@ -343,6 +357,6 @@ const Core = (() => {
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
-  return { INVADE, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+  return { INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

@@ -182,8 +182,19 @@ assert.equal(old.wallet,Core.C.stones.first);
  Core.answer(s,qs[2],qs[2].a,new Date(at+18e4),{inv:id});
  const xp0=Core.xp(s), w0=s.wallet||0;
  assert.equal(Core.apply.repel(s,{id}),true); assert.equal(s.invasion.status,'won');
- assert.equal(Core.xp(s)-xp0,Core.INVADE.qi); assert.equal(s.wallet-w0,Core.INVADE.stones);
- assert.equal(Object.values(s.bag).reduce((a,b)=>a+b,0),Core.INVADE.items);
+ // 答對 2 題（第二題先答錯，同題重答不算）→ 三分之二賞賜
+ assert.equal(JSON.stringify(s.invasion.ok),JSON.stringify([qs[0].id,qs[2].id]));
+ assert.equal(Core.xp(s)-xp0,100); assert.equal(s.wallet-w0,100);
+ assert.equal(Object.values(s.bag).reduce((a,b)=>a+b,0),2);
+ assert.equal(JSON.stringify(Core.invReward(3)),'{"qi":150,"stones":150,"items":3}'); assert.equal(JSON.stringify(Core.invReward(0)),'{"qi":0,"stones":0,"items":0}');
+ // 宗門大陣：100 靈石 +3 天，可續，最多 9 天
+ const g=Core.fresh(); g.wallet=450; const t0=at;
+ assert.equal(Core.apply.shield(g,{at:t0}),true); assert.equal(g.shield.until-t0,3*864e5); assert.equal(g.wallet,350);
+ assert.ok(Core.shielded(g,t0+864e5)); assert.ok(!Core.shielded(g,t0+4*864e5));
+ assert.equal(Core.apply.shield(g,{at:t0+864e5}),true); assert.equal(g.shield.until-t0,6*864e5); assert.equal(g.shield.from,t0);
+ assert.equal(Core.apply.shield(g,{at:t0+864e5}),true); assert.equal(Core.apply.shield(g,{at:t0+864e5}),false); // 超過 9 天
+ assert.equal(g.wallet,150);
+ const h=Core.fresh(); h.wallet=50; assert.equal(Core.apply.shield(h,{at:t0}),false);
  assert.equal(Core.apply.repel(s,{id}),false);
  // 逾時
  const t=Core.fresh(); Core.apply.invade(t,{id:'inv-late',at,qids:qs.map(q=>q.id)});
