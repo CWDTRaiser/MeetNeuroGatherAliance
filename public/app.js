@@ -406,12 +406,42 @@ function feats() {
   const row = (a) => `<div class="task ${a.done ? "" : "locked"}"><div><b>${E(a.name)}</b><span class="muted">${E(a.text)} · ${a.have} / ${a.need}</span>${bar(a.have / a.need * 100)}</div>${a.done ? (s.profile.title === a.id ? btn("取下", "settitle:") : btn("佩戴", "settitle:" + a.id, "primary")) : ""}</div>`;
   return panel(`${btn("← 洞府", "go:save")}<h2>成就與稱號 · ${done.length} / ${list.length}</h2><p class="muted">達成成就即得稱號，佩戴後會顯示在山門與神道榜。</p>${titleName() ? `<p>目前稱號：<span class="feat-title">${E(titleName())}</span></p>` : ""}`) + panel(`<h3>已達成</h3>${done.length ? done.map(row).join("") : `<p class="muted">還沒有成就。</p>`}`) + panel(`<h3>修行中</h3>${list.filter((a) => !a.done).sort((x, y) => y.have / y.need - x.have / x.need).map(row).join("")}`);
 }
+async function serverTest(check) {
+  const el=document.querySelector("#push-state");
+  const headers={"x-game":"v1"};
+  try {
+    let options={headers,cache:"no-store"};
+    if (!check) {
+      if (!navigator.serviceWorker || !window.PushManager || !window.Notification) {
+        el.textContent="本裝置未提供 Web Push。iPhone 請先加入主畫面，再從圖示開啟。"; return;
+      }
+      if (Notification.permission!=="granted") {el.textContent="請先按「開啟通知」並允許通知。";return;}
+      el.textContent="正在連線，請等候排程確認。";
+      const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error()),7000))]);
+      const key=Uint8Array.from(atob("BGULOy7dv0egLGp6MQapf5SCv9F1ySC/+n7V0I8GJakjhg3fgitxwA3UUjhXdnvFtmjbwXJSyMC0JtYawfr/mq4="),c=>c.charCodeAt(0));
+      const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+      headers["Content-Type"]="application/json";
+      options={headers,method:"POST",body:JSON.stringify({endpoint:sub.endpoint})};
+    }
+    const r=await fetch("/api/push-test",options);
+    if(r.status===429){el.textContent="每 30 秒限測一次。請稍後查詢結果。";return;}
+    if(!r.ok) {el.textContent="伺服器未受理（"+r.status+"），請重新登入或回報代碼。";return;}
+    const data=await r.json();
+    if(!check){el.textContent="已排程！現在可關閉遊戲並鎖屏，約 15 秒後發送。";return;}
+    if(!data.started){el.textContent="還沒有伺服器測試紀錄。";return;}
+    const code=data.status;
+    el.textContent=new Date(data.started).toLocaleTimeString()+" · "+(code===0 ?
+      (Date.now()-data.started>45000?"未取得傳送結果，請重新測試。":"等待伺服器傳送。") :
+      code>=200 && code<300 ? "推播服務已接受，請查看手機通知中心。" :
+      "傳送失敗（"+(code===-1?"連線或簽署錯誤":code)+"），請回報此訊息。");
+  } catch {el.textContent="無法完成，請確認通知權限及網路，重新開啟遊戲再試。";}
+}
 function notificationPanel() {
   const permission = window.Notification?.permission;
   const help = !permission ? "此環境無法使用通知。iPhone 請用 Safari 加入主畫面，再從主畫面開啟。" :
     permission === "denied" ? "通知已封鎖。請在系統通知或瀏覽器網站設定中允許，再重新載入。" :
     permission === "granted" ? "此裝置已允許通知。" : "開啟後會傳送一則測試通知，不會觸發入侵或扣靈氣。";
-  return panel(`<h3>宗門通知</h3><p role="status" id="notice-state">${help}</p>${permission && permission !== "denied" ? btn(permission === "granted" ? "傳送測試通知" : "開啟通知", "enableNotice", "primary full") : ""}<p class="muted">僅限本機。關閉遊戲後不會發送，切到背景時可能延遲。</p>`);
+  return panel(`<h3>宗門通知</h3><p role="status" id="notice-state">${help}</p>${permission && permission !== "denied" ? btn(permission === "granted" ? "傳送測試通知" : "開啟通知", "enableNotice", "primary full") : ""}<p class="muted">上方為本機通知，關閉遊戲後不會發送。</p><h3>伺服器推播測試</h3><p id="push-state" role="status">只傳給此裝置，不觸發入侵。等畫面顯示已排程後即可關閉遊戲。</p>${btn("15 秒後伺服器推播","pushTest","primary full")}${btn("查詢傳送結果","pushCheck","full")}`);
 }
 async function testNotification() {
   const ok = await notify("神峰問道錄", "宗門通知測試成功，無須應戰。", "/");
@@ -607,6 +637,8 @@ document.addEventListener("click", (e) => {
     else if (Core.apply.join(s, { sect: "custom", date: Core.day(), custom })) { save("join", { sect: "custom", date: Core.day(), custom }); toast("開宗立派：" + custom.name); render(); }
   } else if (a === "settitle") {
     if (Core.apply.title(s, { id: v || "" })) { save("title", { id: v || "" }); toast(v ? "稱號：" + titleName() : "已取下稱號"); render(); }
+  } else if (a === "pushTest" || a === "pushCheck") {
+    serverTest(a === "pushCheck");
   } else if (a === "enableNotice") {
     testNotification();
   } else if (a === "invade") {
