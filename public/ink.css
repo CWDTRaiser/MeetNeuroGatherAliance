@@ -345,3 +345,10 @@ textarea.note{width:100%;box-sizing:border-box;margin:8px 0;padding:10px;border:
 /* 玩家自己輸入的文字（自創宗門名稱、宗旨）用完整系統字型，避免子集字型缺字造成混字 */
 .user-text,.found input{font-family:"Noto Serif CJK TC","Noto Serif TC","Songti TC","PMingLiU",serif}
 .sect-head{grid-template-columns:1.7fr 1fr 1fr}
+/* 異獸入侵：山門遭襲背景（invade.webp 由 GPT 繪製，未到檔前只有暗紅漸層） */
+body.invaded{background:linear-gradient(180deg,rgba(70,12,10,.55),rgba(25,6,6,.82)),url('/ink/invade.webp') center/cover fixed,#2a0b0a}
+body.invaded main:before{content:"山門遭異獸入侵";display:block;text-align:center;color:#f3d9b0;letter-spacing:.4em;font-size:1.3rem;margin:18px 0 6px;text-shadow:0 2px 8px #000}
+.mode.inv{border-color:#b3261e;background:#fff4ef}.mode.inv b{color:#b3261e}.inv-clock{font-variant-numeric:tabular-nums;font-weight:700;color:#b3261e}
+.inv-banner{display:flex;flex-direction:column;gap:4px;width:100%;margin:18px 0 0;padding:14px 16px;border:2px solid #b3261e;background:linear-gradient(90deg,#fff1ec,#fbe3da);text-align:left;animation:invpulse 1.6s ease-in-out infinite}
+.inv-banner b{color:#b3261e;font-size:1.15rem}
+@keyframes invpulse{50%{box-shadow:0 0 0 6px rgba(179,38,30,.18)}}

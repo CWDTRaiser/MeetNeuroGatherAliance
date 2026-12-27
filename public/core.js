@@ -63,6 +63,8 @@ const Core = (() => {
     { id: 'hard2', text: '答對 2 題難題', need: { hard: 2 }, reward: { item: 'heart' } },
   ];
   const SIGN = { stones: 10, week: 'qi' };
+  // 異獸入侵：時限內作答 3 題（不必答對）即擊退；逾時扣靈氣
+  const INVADE = { need: 3, minutes: 30, qi: 150, stones: 150, items: 3, penalty: 60 };
   const seeded = (str) => { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; };
   // ── 成就與稱號：全部由存檔算出，只存玩家選用的稱號 ──
   const SHORT = { vasc: '腦血', epi: '癲癇', move: '動障', dem: '失智', nm: '神肌', imm: '免疫', head: '頭暈', inf: '感染', loc: '定位', crit: '重症', ped: '兒神', lab: '電生理', sleep: '睡眠' };
@@ -139,7 +141,8 @@ const Core = (() => {
   const fresh = () => ({ version: 1, profile: { name: '無名劍客', root: '', look: '墨衣', pet: '無' }, records: {}, marks: {}, events: {}, level: 0, theme: 'light' });
   const due = (r, t = day()) => !!r?.due && r.due <= t;
   const total = r => (r?.right || 0) + (r?.wrong || 0);
-  const xp = s => Math.max(C.levels[s.level], Object.values(s.events).reduce((a, e) => a + e.delta, 0));
+  // boon：緊急任務等非答題來源的靈氣增減（不會跌破目前境界的門檻）
+  const xp = s => Math.max(C.levels[s.level], Object.values(s.events).reduce((a, e) => a + e.delta, 0) + (s.boon || 0));
   const bag = s => (s.bag ||= { eye: 0, shift: 0, heart: 0, qi: 0 });
   const buffs = s => (s.buffs ||= { qi: 0, heart: 0 });
   const retreatLevel = n => Math.min(C.ret.max, Math.floor(n / C.ret.every));
@@ -166,6 +169,10 @@ const Core = (() => {
       delta = opt.safe ? 0 : -Math.min(C.wrong, Math.max(0, xp(s) - C.levels[s.level]));
       if (buffs(s).heart > 0) { delta = 0; s.buffs.heart--; shield = true; }
       r.wrong++; r.streak = 0; r.due = t;
+    }
+    const inv = s.invasion;
+    if (opt.inv && inv && inv.id === opt.inv && inv.status === 'active' && +now <= inv.deadline && inv.qids.includes(q.id) && !inv.hit?.includes(q.id)) {
+      inv.hit = [...(inv.hit || []), q.id];
     }
     if (opt.retreat) {
       let n = retreatCount(s, +now);
@@ -262,6 +269,29 @@ const Core = (() => {
       s.sect = { id: sect, joined: date, contrib: 0, rank: 0, post: '' };
       return true;
     },
+    invade(s, { id, at, qids }) {
+      if (!/^[a-z0-9-]{6,40}$/.test(id || '') || !Number.isSafeInteger(at) || !Array.isArray(qids) || qids.length !== INVADE.need || (BANK && qids.some((x) => !BANK.has(x)))) return false;
+      if (s.invasion?.status === 'active') return false;
+      s.invasion = { id, at, deadline: at + INVADE.minutes * 60e3, qids: [...qids], hit: [], status: 'active' };
+      return true;
+    },
+    repel(s, { id }) {
+      const v = s.invasion;
+      if (!v || v.id !== id || v.status !== 'active' || (v.hit?.length || 0) < INVADE.need) return false;
+      const r = seeded(id), keys = Object.keys(items);
+      v.status = 'won'; v.loot = [];
+      s.boon = (s.boon || 0) + INVADE.qi; s.wallet = (s.wallet || 0) + INVADE.stones;
+      for (let i = 0; i < INVADE.items; i++) { const k = keys[Math.floor(r() * keys.length)]; bag(s)[k]++; v.loot.push(k); }
+      return true;
+    },
+    expire(s, { id, now }) {
+      const v = s.invasion;
+      if (!v || v.id !== id || v.status !== 'active' || !Number.isSafeInteger(now) || now <= v.deadline) return false;
+      v.status = 'lost';
+      const room = Math.max(0, xp(s) - C.levels[s.level]);
+      s.boon = (s.boon || 0) - Math.min(INVADE.penalty, room);
+      return true;
+    },
     title(s, { id }) {
       if (id && !achievements(s).some((a) => a.id === id && a.done)) return false;
       s.profile = { ...s.profile, title: id || '' };
@@ -307,6 +337,6 @@ const Core = (() => {
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
-  return { sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+  return { INVADE, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

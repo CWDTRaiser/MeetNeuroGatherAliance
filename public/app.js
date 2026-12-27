@@ -78,7 +78,7 @@ function home() {
  <div class="distance">${next ? x >= next ? "靈氣已滿，可突破至" + C.names[n + 1] + "境" : "距" + C.names[n + 1] + "境尚需 " + (next - x).toLocaleString() + " 靈氣" : "已達飛升"}</div></div>
  <div class="heroBtns">${next && x >= next ? btn("渡劫突破", "trib", "paint") : ""}${btn(icon("sword") + (canResume ? "繼續修煉" : "開始修煉"), canResume ? "go:" + resumePage() : "go:filter", next && x >= next ? "secondary" : "paint")}</div>
  </div></div></section>
- <div class="wrap dashboard"><h2><i></i>今日修行<span></span><time>${Core.day().replaceAll("-", " · ")}</time></h2>
+ <div class="wrap dashboard">${invBanner()}<h2><i></i>今日修行<span></span><time>${Core.day().replaceAll("-", " · ")}</time></h2>
  <div class="overview"><section class="ledger">
  <div><span>${icon("scroll")}今日答題</span><div class="digits">${today}<small>題</small></div></div>
  <div><span>${icon("book")}題庫探索</span><div class="digits">${done}<small>/ ${bank.length.toLocaleString()}</small></div>${bar(percent)}</div></section>
@@ -145,14 +145,15 @@ const DOOR = { beast: ["妖獸", "一般題，答錯損一點護體"], fierce: [
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const dunOf = (id) => Core.duns.find((d) => d.id === id);
 function modeName() {
-  return { trib: "渡劫", ret: "閉關", dun: "探索秘境" }[session?.mode] || "修煉";
+  return { trib: "渡劫", ret: "閉關", dun: "探索秘境", inv: "抵禦異獸" }[session?.mode] || "修煉";
 }
 function quitName() {
-  return { trib: "放棄渡劫", ret: "出關", dun: "離開秘境" }[session.mode];
+  return { trib: "放棄渡劫", ret: "出關", dun: "離開秘境", inv: "撤離" }[session.mode];
 }
 function nextName() {
   const m = session.meta || {};
   if (session.mode === "trib" && (m.ok >= m.need || m.bad >= m.lives)) return "看結果";
+  if (session.mode === "inv") return invHits() >= Core.INVADE.need || invLeft() <= 0 ? "看戰果" : "下一題";
   if (session.mode === "dun") return m.hp <= 0 ? "看結果" : m.cur === "boss" && m.boss < Core.DUN.boss ? "再戰大妖" : "繼續前進";
   return "下一題";
 }
@@ -166,6 +167,7 @@ function modeBar() {
     const n = Core.retreatCount(s), lv = Core.retreatLevel(n);
     return `<div class="mode ret"><b>閉關 · 連續 ${n} 題</b><span>靈氣 ×${(1 + lv * C.ret.add).toFixed(1)}</span><span class="muted">${lv < C.ret.max ? "再 " + (C.ret.every - n % C.ret.every) + " 題升一重" : "已達最高重"}</span></div>`;
   }
+  if (session.mode === "inv") return `<div class="mode inv"><b>異獸入侵山門</b><span>已應戰 ${invHits()} / ${Core.INVADE.need}</span><span class="inv-clock">${clock(invLeft())}</span></div>`;
   if (session.mode === "dun") return `<div class="mode dun"><b>${E(dunOf(m.id)?.name)} · 第 ${m.floor + 1} 層</b><span>${m.cur ? DOOR[m.cur][0] : ""}</span>${hearts(m.hp, Core.DUN.hp)}</div>`;
   return "";
 }
@@ -205,6 +207,7 @@ function end() {
 function optFor() {
   if (session.mode === "trib") return { safe: true };
   if (session.mode === "ret") return { retreat: true, fast: Date.now() - (session.shown || 0) < C.ret.fast };
+  if (session.mode === "inv") return { inv: session.meta.id };
   if (session.mode === "dun") return { mul: { fierce: 1.5, boss: 2 }[session.meta.cur] || 1 };
   return {};
 }
@@ -279,6 +282,16 @@ function afterAnswer(res) {
 }
 function nextStep() {
   const m = session.meta;
+  if (session.mode === "inv") {
+    const v = s.invasion;
+    if (v?.id === m.id && v.status === "active" && invHits() >= Core.INVADE.need) {
+      Core.apply.repel(s, { id: m.id });
+      save("repel", { id: m.id });
+      return finish("擊退異獸", ["山門守住了。", `宗門重賞：${Core.INVADE.qi} 靈氣、${Core.INVADE.stones} 靈石、${v.loot.map((k) => Core.items[k].name).join("、")}。`]);
+    }
+    if (invLeft() <= 0) { invExpire(); return finish("山門失守", ["時限已過，損失 " + Core.INVADE.penalty + " 靈氣（不會跌出目前境界）。"]); }
+    return false;
+  }
   if (session.mode === "trib") {
     if (m.ok >= m.need) {
       const stones = C.stones.trib[m.to - 1] || 0;
@@ -401,8 +414,62 @@ function sect() {
     const ok = s.level >= p.level && my.rank >= p.rank;
     return my.post === id ? btn(`卸任${p.name}`, "post:") : `<button data-action="post:${id}" ${ok ? "" : "disabled"}>${p.name}<span class="muted">　${C.names[p.level]}境・${Core.RANKS[p.rank].name}・任務貢獻 +${p.bonus * 100}%</span></button>`;
   }).join("");
-  return panel(`<h2 class="user-text">${E(info.name)}</h2><p class="muted"><span class="user-text">${E(info.motto || "")}</span>${my.id === "custom" ? "　·　擅長：" + info.cats.map((c) => cats[c]).join("、") : ""}</p><div class="sect-head"><div><span class="muted">身分</span><b>${rank.name}${post ? "・" + post.name : ""}</b></div><div><span class="muted">貢獻</span><b>${my.contrib.toLocaleString()}</b></div><div><span class="muted">簽到俸祿</span><b>${rank.stipend} 靈石</b></div></div>${next ? btn(`以 ${next.cost} 貢獻晉升${next.name}`, "promote:" + (my.rank + 1), my.contrib >= next.cost ? "primary full" : "full") : `<p class="muted">已是真傳弟子。</p>`}`) + panel(`<h3>今日宗門任務</h3>${Core.sectTasks(s, d).map((t) => taskRow("sect", t, st, d)).join("")}<p class="muted">任務每天更換；位階越高、擔任職位，任務越多。</p>`) + panel(`<h3>宗門職位</h3><div class="posts">${posts}</div>`);
+  return panel(`<h2 class="user-text">${E(info.name)}</h2><p class="muted"><span class="user-text">${E(info.motto || "")}</span>${my.id === "custom" ? "　·　擅長：" + info.cats.map((c) => cats[c]).join("、") : ""}</p><div class="sect-head"><div><span class="muted">身分</span><b>${rank.name}${post ? "・" + post.name : ""}</b></div><div><span class="muted">貢獻</span><b>${my.contrib.toLocaleString()}</b></div><div><span class="muted">簽到俸祿</span><b>${rank.stipend} 靈石</b></div></div>${next ? btn(`以 ${next.cost} 貢獻晉升${next.name}`, "promote:" + (my.rank + 1), my.contrib >= next.cost ? "primary full" : "full") : `<p class="muted">已是真傳弟子。</p>`}`) + panel(`<h3>今日宗門任務</h3>${Core.sectTasks(s, d).map((t) => taskRow("sect", t, st, d)).join("")}<p class="muted">任務每天更換；位階越高、擔任職位，任務越多。</p>`) + panel(`<h3>宗門職位</h3><div class="posts">${posts}</div>`) + panel(`<h3>測試：宗門緊急任務</h3><p class="muted">正式版會由伺服器隨機派發；測試版先手動觸發。觸發後會跳出通知，${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，逾時扣 ${Core.INVADE.penalty} 靈氣。</p>${s.invasion?.status === "active" ? btn("迎戰入侵中的異獸", "invgo", "primary full") : `<div class="row">${btn("立即入侵", "invade:0", "primary")}${btn("10 秒後入侵", "invade:10")}</div><p class="muted">選「10 秒後」可先切到別的 App 或關螢幕，看通知會不會跳出來。</p>`}`);
 }
+// ── 異獸入侵（宗門緊急任務）──
+const invLeft = () => s.invasion?.status === "active" ? s.invasion.deadline - Date.now() : 0;
+const invHits = () => s.invasion?.hit?.length || 0;
+const clock = (ms) => { const t = Math.max(0, Math.ceil(ms / 1e3)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+function invExpire() {
+  const v = s.invasion, now = Date.now();
+  if (v?.status !== "active" || now <= v.deadline) return;
+  if (Core.apply.expire(s, { id: v.id, now })) { save("expire", { id: v.id, now }); toast("山門失守，損失靈氣"); }
+}
+function invBanner() {
+  const v = s.invasion;
+  if (v?.status !== "active" || invLeft() <= 0) return "";
+  return `<button class="inv-banner" data-action="invgo"><b>異獸入侵山門！</b><span>答 ${Core.INVADE.need} 題擊退 · 已應戰 ${invHits()} · 剩 <span class="inv-clock">${clock(invLeft())}</span></span></button>`;
+}
+function invEnter() {
+  const v = s.invasion;
+  if (v?.status !== "active" || invLeft() <= 0) return render();
+  const items = v.qids.map((id) => bankMap.get(id)).filter(Boolean), i = items.findIndex((q) => !v.hit?.includes(q.id));
+  session = { items, i: Math.max(0, i), result: null, mode: "inv", meta: { id: v.id } };
+  save("start");
+  go("quiz");
+}
+async function notify(title, body, url) {
+  try {
+    if (!("Notification" in window)) return false;
+    if (Notification.permission === "default") await Notification.requestPermission();
+    if (Notification.permission !== "granted") return false;
+    const reg = navigator.serviceWorker ? await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 3e3))]) : null;
+    const opt = { body, tag: "invade", renotify: true, requireInteraction: true, icon: "/favicon.svg", badge: "/favicon.svg", data: { url } };
+    if (reg) await reg.showNotification(title, opt);
+    else new Notification(title, opt).onclick = () => { focus(); invEnter(); };
+    return true;
+  } catch { return false; }
+}
+async function invadeTest(delay) {
+  if (s.invasion?.status === "active") return invEnter();
+  if (!s.sect?.id) return toast("先拜入宗門");
+  if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission().catch(() => {});
+  const fire = async () => {
+    const cats = Core.sectInfo(s)?.cats || [], pool = bank.filter((q) => !cats.length || cats.includes(q.c)), top = Core.order(pool.length >= 3 ? pool : bank, s).slice(0, 30);
+    const qids = top.sort(() => Math.random() - 0.5).slice(0, Core.INVADE.need).map((q) => q.id), op = { id: "inv-" + Date.now().toString(36), at: Date.now(), qids };
+    if (!Core.apply.invade(s, op)) return;
+    save("invade", op);
+    const shown = await notify("⚠ 異獸入侵山門！", `宗門緊急任務：${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題擊退異獸，否則損失靈氣。`, "/?invade=" + op.id);
+    if (!shown) toast("通知沒有開啟，直接進入迎戰");
+    if (document.visibilityState === "visible") invEnter();
+  };
+  if (delay) { toast(delay + " 秒後異獸來襲，可以先切到別的 App"); setTimeout(fire, delay * 1e3); } else fire();
+}
+setInterval(() => {
+  if (!ready || s.invasion?.status !== "active") return;
+  document.querySelectorAll(".inv-clock").forEach((el) => { el.textContent = clock(invLeft()); });
+  if (invLeft() <= 0 && page !== "quiz") render();
+}, 1e3);
 function render() {
   if (page === "quiz" && !session) page = "home";
   if (page === "quiz" && session?.mode === "dun" && !session.items[session.i]) page = "dun";
@@ -410,6 +477,8 @@ function render() {
     session.shownFor = session.i + ":" + session.items[session.i]?.id;
     session.shown = Date.now();
   }
+  invExpire();
+  document.body.classList?.toggle("invaded", page === "quiz" && session?.mode === "inv");
   app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals, sect, feats }[page] || home)();
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b.dataset.page === page));
   document.querySelector("#nav").hidden = page === "quiz";
@@ -449,6 +518,11 @@ function validate(b) {
   if (b.combo !== undefined && (!b.combo || !count(b.combo.cur) || !count(b.combo.best))) throw Error("連對紀錄不合法");
   if (b.profile.title !== undefined && (typeof b.profile.title !== "string" || b.profile.title.length > 40)) throw Error("稱號不合法");
   if (b.done !== undefined && (!b.done || typeof b.done !== "object" || Object.entries(b.done).some(([k, n]) => !/^\d{4}-\d{2}-\d{2}:(daily|sect):[a-z0-9]{1,12}$/.test(k) || n !== 1))) throw Error("任務紀錄不合法");
+  if (b.boon !== undefined && !Number.isSafeInteger(b.boon)) throw Error("靈氣紀錄不合法");
+  if (b.invasion !== undefined) {
+    const v = b.invasion;
+    if (!v || typeof v.id !== "string" || !count(v.at) || !count(v.deadline) || !Array.isArray(v.qids) || v.qids.some((x) => !bankMap.has(x)) || !Array.isArray(v.hit || []) || !["active", "won", "lost"].includes(v.status) || v.loot !== undefined && (!Array.isArray(v.loot) || v.loot.some((k) => !(k in Core.items)))) throw Error("入侵紀錄不合法");
+  }
   if (b.retreat !== undefined && (!b.retreat || !count(b.retreat.n) || !count(b.retreat.at) || !count(b.retreat.best || 0))) throw Error("閉關紀錄不合法");
 }
 function toggle(a, v) {
@@ -517,6 +591,10 @@ document.addEventListener("click", (e) => {
     else if (Core.apply.join(s, { sect: "custom", date: Core.day(), custom })) { save("join", { sect: "custom", date: Core.day(), custom }); toast("開宗立派：" + custom.name); render(); }
   } else if (a === "settitle") {
     if (Core.apply.title(s, { id: v || "" })) { save("title", { id: v || "" }); toast(v ? "稱號：" + titleName() : "已取下稱號"); render(); }
+  } else if (a === "invade") {
+    invadeTest(+v || 0);
+  } else if (a === "invgo") {
+    invEnter();
   } else if (a === "sign") {
     const d = Core.day(), before = Object.values(Core.bag(s)).reduce((x, y) => x + y, 0);
     if (Core.apply.sign(s, { date: d })) { save("sign", { date: d }); toast(`簽到成功 · 連續 ${s.sign.streak} 天${Object.values(Core.bag(s)).reduce((x, y) => x + y, 0) > before ? "，得聚靈丹" : ""}`); render(); }
@@ -578,6 +656,7 @@ document.addEventListener("click", (e) => {
     const m = session?.meta;
     if (session?.mode === "dun") finish("離開" + dunOf(m.id).name, ["止步第 " + (m.floor + 1) + " 層。", m.log?.length ? "帶回：" + m.log.join("、") : "這趟沒有帶回寶物。"]);
     else if (session?.mode === "trib") finish("暫停渡劫", ["靈氣沒有損失，準備好了可以再渡一次。"]);
+    else if (session?.mode === "inv") finish("暫時撤離", ["異獸還在山門外。時限內回來答完 " + Core.INVADE.need + " 題仍可擊退。"]);
     else if (session?.mode === "ret") finish("出關", ["這次連續作答 " + Core.retreatCount(s) + " 題。15 分鐘內回來可以接續。"]);
   } else if (a === "buy") {
     if (Core.apply.buy(s, { item: v })) {
@@ -867,6 +946,8 @@ async function init() {
     }
     restore(data);
     ready = true;
+    try { navigator.serviceWorker?.register("/sw.js"); navigator.serviceWorker?.addEventListener("message", (e) => { if (e.data?.type === "invade") invEnter(); }); } catch {}
+    if (new URLSearchParams(location.search).has("invade")) { history.replaceState(null, "", "/"); if (s.invasion?.status === "active") { invEnter(); sync(); return; } }
     render();
     sync();
   } catch {

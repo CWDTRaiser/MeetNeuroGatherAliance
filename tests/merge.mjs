@@ -167,4 +167,31 @@ assert.equal(old.wallet,Core.C.stones.first);
  assert.equal(Core.apply.title(s,{id:'cat50-move'}),true); assert.equal(s.profile.title,'cat50-move');
  Core.answer(s,qs[0],-1,now); assert.equal(s.combo.cur,0); assert.equal(s.combo.best,50);
 }
-console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe, demons, manuals, sect & daily, custom sect, achievements');
+// 異獸入侵：時限內答 3 題（對錯皆可）擊退、逾時扣靈氣但不跌境界、重播一致
+{
+ Core.useBank(new Map(bank.map(q=>[q.id,q])));
+ const s=Core.fresh(), at=Date.UTC(2026,11,27,4), qs=bank.slice(0,3), id='inv-test1';
+ assert.equal(Core.apply.invade(s,{id,at,qids:qs.slice(0,2).map(q=>q.id)}),false);
+ assert.equal(Core.apply.invade(s,{id,at,qids:qs.map(q=>q.id)}),true);
+ assert.equal(Core.apply.invade(s,{id:'inv-test2',at,qids:qs.map(q=>q.id)}),false); // 已有入侵
+ assert.equal(Core.apply.repel(s,{id}),false);
+ Core.answer(s,qs[0],qs[0].a,new Date(at+6e4),{inv:id});
+ Core.answer(s,qs[1],-1,new Date(at+12e4),{inv:id});   // 答錯也算應戰
+ Core.answer(s,qs[1],qs[1].a,new Date(at+13e4),{inv:id}); // 同題不重算
+ assert.equal(s.invasion.hit.length,2);
+ Core.answer(s,qs[2],qs[2].a,new Date(at+18e4),{inv:id});
+ const xp0=Core.xp(s), w0=s.wallet||0;
+ assert.equal(Core.apply.repel(s,{id}),true); assert.equal(s.invasion.status,'won');
+ assert.equal(Core.xp(s)-xp0,Core.INVADE.qi); assert.equal(s.wallet-w0,Core.INVADE.stones);
+ assert.equal(Object.values(s.bag).reduce((a,b)=>a+b,0),Core.INVADE.items);
+ assert.equal(Core.apply.repel(s,{id}),false);
+ // 逾時
+ const t=Core.fresh(); Core.apply.invade(t,{id:'inv-late',at,qids:qs.map(q=>q.id)});
+ Core.answer(t,qs[0],qs[0].a,new Date(at+31*6e4),{inv:'inv-late'}); assert.equal(t.invasion.hit.length,0);
+ assert.equal(Core.apply.expire(t,{id:'inv-late',now:at+10e4}),false);
+ assert.equal(Core.apply.expire(t,{id:'inv-late',now:at+31*6e4}),true);
+ assert.equal(t.invasion.status,'lost'); assert.ok(Core.xp(t)>=Core.C.levels[t.level]);
+ const u=Core.fresh(); u.level=0; u.boon=500; Core.apply.invade(u,{id:'inv-pen',at,qids:qs.map(q=>q.id)}); Core.apply.expire(u,{id:'inv-pen',now:at+31*6e4});
+ assert.equal(u.boon,500-Core.INVADE.penalty);
+}
+console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe, demons, manuals, sect & daily, custom sect, achievements, invasion');
