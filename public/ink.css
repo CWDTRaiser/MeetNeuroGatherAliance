@@ -223,6 +223,7 @@ button.primary,.panel button.primary:hover:not(:disabled){background:#a22e20;col
 .way.ret{--painting:url('/ink/ret.png')}
 .way.dun{--painting:url('/ink/dun.png')}
 .way.save{--painting:url('/ink/save.png')}
+.way.sect{--painting:url('/ink/sect.png')}
 .ways .way{padding:14px;gap:8px;min-width:0;justify-content:space-between}
 .way:before,.good:before,.ways-h time:before,.panel:has(.goods) h3:before,.hearts:before{content:"";background:var(--painting) center/contain no-repeat;mix-blend-mode:multiply;display:inline-block;flex:none}
 .way:before{width:36%;aspect-ratio:1;order:1}
