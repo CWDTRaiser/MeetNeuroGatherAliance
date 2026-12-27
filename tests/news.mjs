@@ -59,8 +59,10 @@ assert.deepEqual(ga.posted, [4]);
 clock += 31 * 60e3;
 assert.equal((await json(call('b', 'GET', null, '?wake=1'))).latest, null);
 assert.equal((await json(call('c', 'GET'))).enabled, true);   // 預設開啟
-// 站主傳音：只有站主能發；推給大家；可讚、可回覆；不佔每境界一次
-assert.equal((await call('b', 'POST', {action: 'message', text: '偷發'})).status, 403);
+// 世界頻：人人可發，但只有站主的會推播；可讚、可回覆；不佔每境界一次
+sent.length = 0;
+assert.equal((await call('b', 'POST', {action: 'message', text: '大家好', name: '白鶴'})).status, 200);
+assert.equal(sent.length, 0);
 sent.length = 0; clock += 60e3;
 const msg = await json(call('a', 'POST', {action: 'message', text: '神道榜現世！現在立刻開啟神道榜爭鋒模式！', name: '站主'}));
 assert.ok(msg.id); assert.deepEqual(sent.sort(), ['https://fcm.googleapis.com/fcm/send/b1', 'https://web.push.apple.com/c1']);   // B 的失效裝置已刪
@@ -98,4 +100,52 @@ assert.equal(C.apply.cheered(s, {id: pub.id, n: 3}), false);
 assert.equal(C.apply.cheered(s, {id: pub.id, n: 5}), true); assert.equal(s.wallet, 40);
 s.level = 4;
 assert.equal(C.apply.posted(s, {level: 5}), false); assert.equal(C.apply.posted(s, {level: 4}), true); assert.equal(C.apply.posted(s, {level: 4}), false);
+// 宗門頻與好友頻（另開資料庫）
+{
+  const {boardApi} = await import('../lib/board.mjs');
+  const {friendsApi} = await import('../lib/friends.mjs');
+  const e2 = {DB: d1(), VAPID_JWK: env.VAPID_JWK, GAME_OWNER_EMAIL: 'owner@example.com'}, out = [];
+  const p2 = async (url) => { out.push(url.href); return {status: 201}; };
+  const n2 = (u, method, body, q = '') => newsApi(new Request('https://site.example/api/news' + q, {method, headers: {'x-game': 'v1', 'content-type': 'application/json'}, body: body && JSON.stringify(body)}), e2, {userId: u, email: u + '@x.com'}, null, clock, p2);
+  const b2 = (u, body) => boardApi(new Request('https://site.example/api/board', {method: 'POST', headers: {'x-game': 'v1', 'content-type': 'application/json'}, body: JSON.stringify(body)}), e2, {userId: u}, clock);
+  const f2 = (u, body) => friendsApi(new Request('https://site.example/api/friends', {method: body ? 'POST' : 'GET', headers: {'x-game': 'v1', 'content-type': 'application/json'}, body: body && JSON.stringify(body)}), e2, {userId: u}, clock);
+  for (const [u, sect] of [['p', 'qinglan'], ['q', 'qinglan'], ['r', 'xuanji'], ['t', '']]) {
+    await b2(u, {action: 'card', card: {name: u.toUpperCase(), level: 1, xp: 100, sect}});
+    await n2(u, 'POST', {action: 'on', endpoint: 'https://fcm.googleapis.com/fcm/send/' + u});
+  }
+  assert.equal((await n2('t', 'POST', {action: 'message', channel: 'sect', text: '沒宗門'})).status, 400);
+  out.length = 0;
+  const sm = await json(n2('p', 'POST', {action: 'message', channel: 'sect', text: '青嵐集合', name: 'P'}));
+  assert.deepEqual(out, ['https://fcm.googleapis.com/fcm/send/q']);                 // 只推同宗門
+  assert.ok((await json(n2('q', 'GET'))).items.some((x) => x.id === sm.id && x.channel === 'sect'));
+  assert.ok(!(await json(n2('r', 'GET'))).items.some((x) => x.id === sm.id));       // 別宗看不到
+  assert.equal((await n2('r', 'POST', {action: 'cheer', id: sm.id})).status, 404);
+  // 好友：P 用道友碼加 R，R 接受；好友頻只推好友
+  assert.equal((await f2('z')).status, 409);                                        // 沒名片沒有道友碼
+  const codeR = (await json(f2('r'))).code, codeP = (await json(f2('p'))).code;
+  assert.match(codeR, /^[2-9A-Z]{6}$/);
+  assert.equal((await f2('p', {action: 'add', code: codeP})).status, 400);          // 不能加自己
+  assert.equal((await json(f2('p', {action: 'add', code: codeR.toLowerCase()}))).requested, true);
+  assert.deepEqual((await json(f2('r'))).incoming.map((x) => x.name), ['P']);
+  out.length = 0;
+  await n2('p', 'POST', {action: 'message', channel: 'friend', text: '還不是好友'});
+  assert.deepEqual(out, []);
+  assert.equal((await json(f2('r', {action: 'accept', code: codeP}))).friends, true);
+  assert.deepEqual((await json(f2('p'))).friends.map((x) => x.name), ['R']);
+  out.length = 0; clock += 61e3;
+  const fm = await json(n2('p', 'POST', {action: 'message', channel: 'friend', text: '好友限定'}));
+  assert.deepEqual(out, ['https://fcm.googleapis.com/fcm/send/r']);
+  assert.ok((await json(n2('r', 'GET'))).items.some((x) => x.id === fm.id));
+  assert.ok(!(await json(n2('q', 'GET'))).items.some((x) => x.id === fm.id));
+  assert.equal((await json(n2('r', 'GET', null, '?wake=1'))).latest.channel, 'friend');
+  // 神道榜標記好友；解除後看不到好友頻
+  const {boardApi: ba} = await import('../lib/board.mjs');
+  const bl = await (await ba(new Request('https://site.example/api/board', {headers: {'x-game': 'v1'}}), e2, {userId: 'p'}, clock)).json();
+  assert.equal(bl.cards.find((c) => c.name === 'R').friend, true);
+  await f2('r', {action: 'remove', code: codeP});
+  assert.ok(!(await json(n2('r', 'GET'))).items.some((x) => x.id === fm.id));
+  // 洗版限制：一般玩家每分鐘最多 5 則
+  for (let i = 0; i < 5; i++) await n2('q', 'POST', {action: 'message', text: 'x' + i});
+  assert.equal((await n2('q', 'POST', {action: 'message', text: 'x6'})).status, 429);
+}
 console.log('News publish, broadcast, once-per-realm, cheers, wake notice and rewards passed');

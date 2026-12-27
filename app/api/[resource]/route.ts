@@ -3,6 +3,7 @@ import {pushTest} from "../../../lib/push-test.mjs";
 import {invasionApi,tickApi} from "../../../lib/invasion.mjs";
 import {newsApi} from "../../../lib/news.mjs";
 import {boardApi} from "../../../lib/board.mjs";
+import {friendsApi} from "../../../lib/friends.mjs";
 import {gauthApi,sessionUser} from "../../../lib/google-auth.mjs";
 import {getChatGPTUser} from "../../chatgpt-auth";
 import {serve} from "../../../lib/vault.mjs";
@@ -22,6 +23,7 @@ async function route(request:Request){
  if(path==="/api/invasion") return invasionApi(request,env,user,waitUntil);
  if(path==="/api/news") return newsApi(request,env,user,waitUntil);
  if(path==="/api/board") return boardApi(request,env,user);
+ if(path==="/api/friends") return friendsApi(request,env,user);
  try{
   return await serve(request,env,user,()=> '['+board+','+extra+','+y115+']');
  }catch(e){
