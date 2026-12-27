@@ -509,7 +509,7 @@ async function newsCheer(id) {
 }
 async function newsFocus(id, reply) {
   await newsSync();
-  go("home");
+  go("chuan");
   if (!id) return;
   setTimeout(() => { document.querySelector("#n-" + CSS.escape(id))?.scrollIntoView({ block: "center" }); if (reply) document.querySelector("#r-" + CSS.escape(id))?.focus(); }, 300);
 }
@@ -552,7 +552,7 @@ function bubbleHidden() {
   if (session?.mode === "ret" && page === "quiz") return true;                                  // 閉關不能傳音
   if (session?.mode === "dun" && (page === "quiz" || page === "dun") && /^y\d+$/.test(session.meta?.id || "")) return true;   // 古戰場
   if (page === "chuan") return true;
-  return !!UI.gone && newsUnread() === 0;
+  return !!UI.gone && !(newsState?.items || []).some(x => !x.mine && x.created > Math.max(UI.dismissedAt || 0, UI.seen || 0));
 }
 function bubbleEls() {
   let b = document.querySelector("#bubble");
@@ -611,7 +611,7 @@ function bubbleDrag(b, zone) {
     const hot = zone.classList.contains("hot");
     zone.hidden = true; zone.classList.remove("hot"); start = null;
     if (!moved) { bubbleOpen = !bubbleOpen; UI.gone = false; uiSave(); return bubbleRender(); }
-    if (hot) { UI.gone = true; bubbleOpen = false; uiSave(); toast("傳音浮球已收起，有新訊息時會再出現"); return bubbleRender(); }
+    if (hot) { UI.dismissedAt = Math.max(UI.dismissedAt || 0, ...(newsState?.items || []).map(x => x.created)); UI.gone = true; bubbleOpen = false; uiSave(); toast("傳音浮球已收起，有新訊息時會再出現"); return bubbleRender(); }
     // 貼齊左右邊
     const x = e.clientX < innerWidth / 2 ? 8 : innerWidth - 64;
     UI.pos = { x: x / innerWidth, y: b.offsetTop / innerHeight }; uiSave();
