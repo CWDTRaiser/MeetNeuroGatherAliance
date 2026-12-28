@@ -42,7 +42,9 @@ main{padding:32px 20px 125px;max-width:900px}
 .root{gap:8px;color:var(--muted);letter-spacing:.07em;font-size:1rem}
 .root svg{width:18px;color:var(--accent)}
 .xp{margin:25px 0 23px}
-.xp>div{justify-content:space-between;font-size:1rem}
+.xp>div{justify-content:flex-start;font-size:1rem;flex-wrap:wrap;column-gap:16px;row-gap:2px}
+/* 境界層次與靈氣各自不斷行：放得下就同一行，放不下時第一行境界、第二行靈氣 */
+.xp>div>b,.xp>div>span{white-space:nowrap}
 .xp b{letter-spacing:.1em}
 .xp strong{color:var(--accent);font:700 1.35rem Georgia,serif}
 .xp span{font-family:Georgia,serif;font-size:1.1rem}
@@ -156,8 +158,10 @@ button.primary,.panel button.primary:hover:not(:disabled){background:#a22e20;col
  .seal{font-size:.8rem;padding:1px 4px;letter-spacing:.03em}
  .realm{font-size:clamp(2.7rem,11.5vw,3.8rem);margin:8px 0;letter-spacing:.06em}
  .root{font-size:.88rem;gap:5px}
- .xp{width:48%;margin:21px 0 25px}
+ .xp{width:72%;margin:21px 0 25px}
  .xp>div,.xp span{font-size:.93rem}
+ .xp b{letter-spacing:.04em}
+ .xp strong{font-size:1.2rem}
  .xp .distance{font-size:.82rem;letter-spacing:0}
  .heroBtns{flex-wrap:nowrap}
  .paint{width:100%;min-height:54px;font-size:1.17rem}
@@ -186,7 +190,7 @@ button.primary,.panel button.primary:hover:not(:disabled){background:#a22e20;col
 @media(max-width:370px){
  .brand{font-size:1.34rem}
  .identity{width:62%}
- .xp{width:53%}
+ .xp{width:78%}
  .quick{padding:12px}
  .ledger>div,.ledger>div+div{padding-inline:4%}
  .overview{gap:8px}
