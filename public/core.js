@@ -310,6 +310,12 @@ const Core = (() => {
       for (let i = 0; i < v.reward.items; i++) { const k = keys[Math.floor(r() * keys.length)]; bag(s)[k]++; v.loot.push(k); }
       return true;
     },
+    // 渡劫一天一次（以開始渡劫的日期計，中途放棄也算）
+    tribStart(s, { date }) {
+      if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || s.tribDay === date) return false;
+      s.tribDay = date;
+      return true;
+    },
     posted(s, { level }) {
       if (!Number.isInteger(level) || level < 2 || level > 8 || level > s.level) return false;
       const p = s.posted ||= [];

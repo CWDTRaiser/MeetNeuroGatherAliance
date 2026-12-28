@@ -205,4 +205,6 @@ assert.equal(old.wallet,Core.C.stones.first);
  const u=Core.fresh(); u.level=0; u.boon=500; Core.apply.invade(u,{id:'inv-pen',at,qids:qs.map(q=>q.id)}); Core.apply.expire(u,{id:'inv-pen',now:at+31*6e4});
  assert.equal(u.boon,500-Core.INVADE.penalty);
 }
-console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe, demons, manuals, sect & daily, custom sect, achievements, invasion');
+// 渡劫一天一次
+{ const t=Core.fresh(); assert.equal(Core.apply.tribStart(t,{date:'2026-12-28'}),true); assert.equal(Core.apply.tribStart(t,{date:'2026-12-28'}),false); assert.equal(Core.apply.tribStart(t,{date:'2026-12-29'}),true); assert.equal(Core.apply.tribStart(t,{date:'bad'}),false); }
+console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe, demons, manuals, sect & daily, custom sect, achievements, invasion, daily tribulation');

@@ -29,7 +29,7 @@ main{padding:32px 20px 125px;max-width:900px}
 [data-page=home] main{padding:0 0 60px;max-width:none}
 .landscape{isolation:isolate;position:relative;min-height:clamp(435px,36vw,585px);display:grid;align-items:center;overflow:hidden}
 .scene,.scene:before,.scene:after{position:absolute;inset:0;content:"";z-index:-1}
-.scene:before{background:url('/summit.png') no-repeat center 44%/cover;filter:saturate(.72) contrast(1.04)}
+.scene:before{background:var(--scene,url('/summit.png')) no-repeat var(--scene-pos,center 44%)/cover;filter:saturate(.72) contrast(1.04)}
 .scene:after{background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 86%,transparent) 24%,transparent 56%),linear-gradient(0deg,var(--bg) 0%,transparent 16%)}
 [data-theme=dark] .scene:before{filter:saturate(.75) brightness(.58)}
 [data-theme=dark] .scene:after{background:linear-gradient(90deg,var(--bg) 7%,#1c1c19c9 28%,transparent 65%),linear-gradient(0deg,var(--bg),transparent 24%)}
@@ -151,7 +151,7 @@ button.primary,.panel button.primary:hover:not(:disabled){background:#a22e20;col
  .tools #theme{margin-left:-12px}
  main{padding:18px 14px calc(100px + env(safe-area-inset-bottom))}
  .landscape{min-height:0}
- .scene:before{background-size:auto 100%;background-position:74% center;inset:0 0 15% 0}
+ .scene:before{background-size:var(--scene-size,auto 100%);background-position:var(--scene-mpos,74% center);inset:0 0 15% 0}
  .scene:after,[data-theme=dark] .scene:after{background:linear-gradient(90deg,var(--bg),color-mix(in srgb,var(--bg) 84%,transparent) 30%,transparent 67%),linear-gradient(0deg,var(--bg) 15%,transparent 43%)}
  .heroText{padding:26px 0 4px;width:100%}
  .identity{font-size:1rem;gap:7px;letter-spacing:.04em;width:58%}
@@ -405,3 +405,15 @@ body.invaded main:before{content:"山門遭異獸入侵";display:block;text-alig
 #fcode{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.15em}
 .fr-tag{font-size:.72rem;padding:1px 6px;border:1px solid #b3261e;color:#b3261e;border-radius:8px;margin-right:auto;margin-left:6px}
 .card-add{margin-top:6px;padding:4px 12px;font-size:.85rem}span.card-add{display:inline-block}
+/* 護心丹抵銷 */
+.heart-saved{display:flex;gap:12px;align-items:center;margin:8px 0 10px;padding:10px 12px;border:1px solid #2e7d4f;background:#eef7f0;border-radius:8px}
+.heart-saved img{width:42px;height:42px;object-fit:contain;mix-blend-mode:multiply}.heart-saved b{display:block;color:#1e6b3e}.heart-saved span{font-size:.92rem}
+[data-theme=dark] .heart-saved{background:#1d2b22}[data-theme=dark] .heart-saved b{color:#8fd1a6}
+.heroBtns .paint[disabled]{opacity:.55;filter:grayscale(.6)}
+/* 名片頭像與山門背景選擇 */
+.icon-pick,.bg-pick{display:grid;gap:8px;margin:6px 0 12px}.icon-pick{grid-template-columns:repeat(4,1fr)}.bg-pick{grid-template-columns:repeat(2,1fr)}
+.icon-pick button,.bg-pick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border:1px solid var(--line);background:none;border-radius:8px}
+.icon-pick button.active,.bg-pick button.active{border-color:#b3261e;box-shadow:0 0 0 2px rgba(179,38,30,.18)}
+.icon-pick img{width:48px;height:48px;object-fit:contain;mix-blend-mode:multiply}.icon-pick .card-fig{width:48px;height:48px}.icon-pick small,.bg-pick small{font-size:.78rem}
+.bg-pick img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.card-fig.icon{display:grid;place-items:center}.card-fig.icon img{position:static;width:80%;height:80%;transform:none;object-fit:contain;mix-blend-mode:multiply}

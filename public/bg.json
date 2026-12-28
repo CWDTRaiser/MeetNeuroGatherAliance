@@ -1,0 +1,4 @@
+[
+  {"id": "summit", "name": "雲巔（預設）", "src": "/summit.png", "pos": "center 44%"},
+  {"id": "invade", "name": "異獸壓境", "src": "/ink/invade.webp", "pos": "center 30%", "size": "cover", "mpos": "center 25%"}
+]
