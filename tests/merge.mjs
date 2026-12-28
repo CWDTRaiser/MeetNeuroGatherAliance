@@ -207,4 +207,9 @@ assert.equal(old.wallet,Core.C.stones.first);
 }
 // 渡劫一天一次
 { const t=Core.fresh(); assert.equal(Core.apply.tribStart(t,{date:'2026-12-28'}),true); assert.equal(Core.apply.tribStart(t,{date:'2026-12-28'}),false); assert.equal(Core.apply.tribStart(t,{date:'2026-12-29'}),true); assert.equal(Core.apply.tribStart(t,{date:'bad'}),false); }
-console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe, demons, manuals, sect & daily, custom sect, achievements, invasion, daily tribulation');
+// 題號範圍：選年度＋題型才生效
+{ const B=[...Array(20)].map((_,i)=>({id:'b115A'+(i+1),k:'board',y:115,t:'A',c:'epi',d:1})).concat([{id:'b114A7',k:'board',y:114,t:'A',c:'epi',d:1}]);
+  const t=Core.fresh(), F={cats:[],sources:['board'],y:'115',t:'A',range:'all',from:5,to:18};
+  assert.equal(Core.filter(B,t,F).length,14); assert.equal(Core.qnum({id:'b112AII25'}),25);
+  assert.equal(Core.filter(B,t,{...F,y:''}).length,21); assert.equal(Core.filter(B,t,{...F,from:'',to:3}).length,3); }
+console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe, demons, manuals, sect & daily, custom sect, achievements, invasion, daily tribulation, number range');

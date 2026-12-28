@@ -214,10 +214,13 @@ const Core = (() => {
     return { correct, delta, rl, shield };
   }
 
+  // 題號：題目 ID 結尾的數字（b115A5 → 5）
+  const qnum = q => +(/(\d+)$/.exec(q.id)?.[1] || 0);
   function filter(bank, s, f) {
+    const from = f.y && f.t && +f.from || 0, to = f.y && f.t && +f.to || 0;   // 題號範圍只在選定年度與題型時有效
     return bank.filter(q => {
       let r = s.records[q.id], m = s.marks[q.id] || {};
-      return (f.y || f.t ? q.k === 'board' : true) && f.sources.includes(q.k) && (!f.y || q.y === +f.y) && (!f.t || q.t === f.t) && (!f.cats.length || f.cats.includes(q.c)) && (!f.d || q.d === f.d)
+      return (!from || qnum(q) >= from) && (!to || qnum(q) <= to) && (f.y || f.t ? q.k === 'board' : true) && f.sources.includes(q.k) && (!f.y || q.y === +f.y) && (!f.t || q.t === f.t) && (!f.cats.length || f.cats.includes(q.c)) && (!f.d || q.d === f.d)
         && ({ new: !total(r), due: due(r) && !!r?.lastCorrect, wrong: r?.lastCorrect === false, star: m.star, doubt: m.doubt, all: true }[f.range]);
     });
   }
@@ -401,6 +404,6 @@ const Core = (() => {
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
-  return { stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+  return { qnum, stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

@@ -99,10 +99,34 @@ function resumable() {
 function resumePage() {
   return session?.mode === "dun" && !session.items[session.i] ? "dun" : "quiz";
 }
+// 指定題號範圍：選定年度與題型後出現，例如 115 年 A 第 5–18 題；有範圍時依題號順序出題
+function numRange() {
+  if (!f.y || !f.t) return `<div class="label">題號範圍</div><p class="muted">先選年度與題型，就能指定第幾題到第幾題。</p>`;
+  const max = Math.max(0, ...bank.filter((q) => q.k === "board" && q.y === +f.y && q.t === f.t).map(Core.qnum));
+  if (!max) return "";
+  return `<div class="label">題號範圍 · ${E(f.y)} 年 ${f.t === "AII" ? "AⅡ" : E(f.t)}（共 ${max} 題）</div><div class="row num-range"><span>第</span><input id="qfrom" type="number" inputmode="numeric" min="1" max="${max}" value="${f.from || ""}" placeholder="1"><span>題到第</span><input id="qto" type="number" inputmode="numeric" min="1" max="${max}" value="${f.to || ""}" placeholder="${max}"><span>題</span>${f.from || f.to ? btn("清除", "numclear") : ""}</div>`;
+}
+function countLine(count, ret) {
+  return `<p id="fcount" class="muted" style="margin-top:14px">符合 ${count} 題${!count ? "；請調整篩選。" : ""}</p><button id="fstart" class="primary full" data-action="start" ${count ? "" : "disabled"}>${ret ? "開始閉關" : "開始"} · ${ret ? Math.min(count, 200) : count} 題</button>`;
+}
+function numSet() {
+  const max = Math.max(0, ...bank.filter((q) => q.k === "board" && q.y === +f.y && q.t === f.t).map(Core.qnum));
+  const clamp = (x) => { const n = Math.round(+x); return n >= 1 ? Math.min(n, max) : ""; };
+  let a = clamp(document.querySelector("#qfrom")?.value), b = clamp(document.querySelector("#qto")?.value);
+  if (a && b && a > b) [a, b] = [b, a];
+  const switched = (a || b) && !f.from && !f.to && f.range === "new";
+  if (switched) f.range = "all";   // 指定題號通常是要做那幾題，不只沒做過的
+  f.from = a; f.to = b;
+  // 不整頁重繪（會搶走另一個輸入框的焦點），只更新題數與開始按鈕
+  if (switched) document.querySelectorAll('[data-action^="range:"]').forEach((el) => el.classList.toggle("active", el.dataset.action === "range:all"));
+  const box = document.querySelector("#fcount");
+  if (box) { const tmp = document.createElement("div"); tmp.innerHTML = countLine(Core.filter(bank, s, f).length, UI.mode === "ret"); box.nextElementSibling?.remove(); box.replaceWith(...tmp.children); }
+}
+globalThis.document?.addEventListener?.("input", (e) => { if (ready && page === "filter" && (e.target?.id === "qfrom" || e.target?.id === "qto")) numSet(); });
 function filters() {
   let count = Core.filter(bank, s, f).length;
   const ret = UI.mode === "ret";
-  return panel(`<h2>選擇修煉</h2><div class="label">修煉方式</div><div class="chips">${btn("一般修煉", "trainmode:normal", ret ? "" : "active")}${btn("閉關", "trainmode:ret", ret ? "active" : "")}</div>${ret ? `<p class="muted">閉關：連續作答（對錯都算），靈氣加成隨連續題數提高，最多 200 題；離開超過 15 分鐘重新計算。傳音浮球閉關中隱藏。</p>` : ""}${resumable() ? btn("繼續" + modeName() + (session.items[session.i] ? " · 第 " + (session.i + 1) + " 題" : ""), "go:" + resumePage(), "full") : ""}<div class="label">題源</div>${options([["board", "神專考古"], ["past", "兒專"]], f.sources, "source")}<div class="label">科別（未選＝全部）</div>${options(Object.entries(cats), f.cats, "cat")}<div class="label">範圍</div>${options([["new", "沒做過"], ["due", "到期複習"], ["wrong", "錯題"], ["star", "珍藏"], ["doubt", "存疑"], ["all", "全部"]], f.range, "range")}<div class="label">年度 · 僅神專</div>${options([["", "不限"], ...Array.from({ length: 6 }, (_, i) => [String(110 + i), String(110 + i)])], f.y, "year")}<div class="label">題型 · 僅神專</div>${options([["", "不限"], ["A", "A"], ["AII", "AⅡ"], ["C", "C"], ["K", "K"]], f.t, "type")}<p class="muted" style="margin-top:14px">符合 ${count} 題${!count ? "；請調整篩選。" : ""}</p><button class="primary full" data-action="start" ${count ? "" : "disabled"}>${ret ? "開始閉關" : "開始"} · ${ret ? Math.min(count, 200) : count} 題</button>`);
+  return panel(`<h2>選擇修煉</h2><div class="label">修煉方式</div><div class="chips">${btn("一般修煉", "trainmode:normal", ret ? "" : "active")}${btn("閉關", "trainmode:ret", ret ? "active" : "")}</div>${ret ? `<p class="muted">閉關：連續作答（對錯都算），靈氣加成隨連續題數提高，最多 200 題；離開超過 15 分鐘重新計算。傳音浮球閉關中隱藏。</p>` : ""}${resumable() ? btn("繼續" + modeName() + (session.items[session.i] ? " · 第 " + (session.i + 1) + " 題" : ""), "go:" + resumePage(), "full") : ""}<div class="label">題源</div>${options([["board", "神專考古"], ["past", "兒專"]], f.sources, "source")}<div class="label">科別（未選＝全部）</div>${options(Object.entries(cats), f.cats, "cat")}<div class="label">範圍</div>${options([["new", "沒做過"], ["due", "到期複習"], ["wrong", "錯題"], ["star", "珍藏"], ["doubt", "存疑"], ["all", "全部"]], f.range, "range")}<div class="label">年度 · 僅神專</div>${options([["", "不限"], ...Array.from({ length: 6 }, (_, i) => [String(110 + i), String(110 + i)])], f.y, "year")}<div class="label">題型 · 僅神專</div>${options([["", "不限"], ["A", "A"], ["AII", "AⅡ"], ["C", "C"], ["K", "K"]], f.t, "type")}${numRange()}${countLine(count, ret)}`);
 }
 // 詳解 HTML 只留安全標籤：段落、粗體、清單、表格、https 連結
 function richText(html) {
@@ -1059,8 +1083,12 @@ document.addEventListener("click", (e) => {
   } else if (a === "range") {
     f.range = v;
     render();
+  } else if (a === "numclear") {
+    f.from = f.to = "";
+    render();
   } else if (a === "year" || a === "type") {
     f[a === "year" ? "y" : "t"] = v;
+    f.from = f.to = "";
     if (v) f.sources = ["board"];
     render();
   } else if (a === "quick" || a === "weak") {
@@ -1073,10 +1101,11 @@ document.addEventListener("click", (e) => {
   } else if (a === "start" && UI.mode === "ret") {
     // 閉關也能選題源、科別、範圍
     if (Core.retreatCount(s) === 0 && s.retreat?.n) toast("離開超過 15 分鐘，閉關重新計算");
-    const items = Core.order(Core.filter(bank, s, f), s).slice(0, 200);
+    const list = Core.filter(bank, s, f), items = (f.from || f.to ? list.sort((x, y) => Core.qnum(x) - Core.qnum(y)) : Core.order(list, s)).slice(0, 200);
     if (items.length) begin("ret", items, {});
   } else if (a === "start") {
-    session = { items: Core.order(Core.filter(bank, s, f), s), i: 0, result: null };
+    const list = Core.filter(bank, s, f);
+    session = { items: f.from || f.to ? list.sort((x, y) => Core.qnum(x) - Core.qnum(y)) : Core.order(list, s), i: 0, result: null };
     if (session.items.length) {
       save("start");
       go("quiz");
