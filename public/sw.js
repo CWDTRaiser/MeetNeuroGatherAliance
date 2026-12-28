@@ -19,7 +19,11 @@ async function wake() {
     // 同門尬廣：別人剛發布的突破公告
     try {
       const r = await fetch("/api/news?wake=1", { headers: { "x-game": "v1" }, cache: "no-store", credentials: "same-origin" });
-      const x = r.ok ? (await r.json()).latest : null;
+      const d = r.ok ? await r.json() : {}, x = d.latest || null, dm = d.dm;
+      // 私訊比較新就顯示私訊
+      if (dm && typeof dm.code === "string" && /^[2-9A-Z]{6}$/.test(dm.code) && (!x || dm.created >= x.created)) {
+        return self.registration.showNotification("💬 " + String(dm.name || "道友").slice(0, 32), { body: String(dm.text || "").slice(0, 120), tag: "dm-" + dm.code, renotify: true, icon: "/mark-192.png", badge: "/favicon.svg", data: { url: "/?dm=" + dm.code, dm: dm.code }, actions: [{ action: "reply", title: "💬 回覆" }] });
+      }
       if (x && typeof x.id === "string" && /^news-[a-z0-9-]{1,40}$/.test(x.id) && x.kind === "msg") {
         // 站主傳音：通知上可直接按讚或點回覆
         return self.registration.showNotification("📣 神峰傳音", { body: String(x.text || "").slice(0, 120), tag: "news-" + x.id, renotify: true, icon: "/mark-192.png", badge: "/favicon.svg", data: { url: "/?news=" + x.id, id: x.id }, actions: [{ action: "like", title: "👍 讚" }, { action: "reply", title: "💬 回覆" }] });
@@ -44,7 +48,7 @@ self.addEventListener("notificationclick", (e) => {
     e.waitUntil(fetch("/api/news", { method: "POST", headers: { "x-game": "v1", "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ action: "cheer", id: nid }) }).catch(() => {}));
     return;
   }
-  const reply = e.action === "reply" && nid;
+  const reply = e.action === "reply" && nid, dmc = e.notification.data?.dm;
   const url = new URL(reply ? "/?news=" + nid + "&reply=1" : e.notification.data?.url || "/", self.location.origin).href;
   e.waitUntil((async () => {
     const list = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
@@ -53,6 +57,7 @@ self.addEventListener("notificationclick", (e) => {
       await c.focus();
       if (url.includes("invade=")) c.postMessage({ type: "invade" });
       if (url.includes("news=")) c.postMessage({ type: "news", id: nid, reply: !!reply });
+      if (dmc) c.postMessage({ type: "dm", code: dmc });
       return;
     }
     await self.clients.openWindow(url);

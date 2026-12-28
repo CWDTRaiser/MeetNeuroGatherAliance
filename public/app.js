@@ -524,6 +524,7 @@ async function newsSync() {
       if (x.kind !== "msg" && x.mine && Core.apply.cheered(s, { id: x.id, n: x.cheers })) { save("cheered", { id: x.id, n: x.cheers }); toast(`${x.cheers} 位道友恭喜你`); }
       if (x.kind !== "msg" && !x.mine && x.cheered && !s.cheer?.gave?.[x.id]) { const at = Date.now(); if (Core.apply.cheer(s, { id: x.id, at })) save("cheer", { id: x.id, at }); }   // 在通知上按的恭喜
     }
+    dmSync();
     if (d.enabled && !newsAuto && globalThis.Notification?.permission === "granted") { newsAuto = true; newsTurn(true, true); }   // 預設開啟：已授權通知就自動登記這台裝置
   } catch {}
   if (page === "home" || page === "gear" || page === "chuan") render(); else bubbleRender();
@@ -552,6 +553,18 @@ async function newsFocus(id, reply) {
   if (!id) return;
   setTimeout(() => { document.querySelector("#n-" + CSS.escape(id))?.scrollIntoView({ block: "center" }); if (reply) document.querySelector("#r-" + CSS.escape(id))?.focus(); }, 300);
 }
+// 傳音、回覆、私訊的輸入框按 Enter 直接送出
+globalThis.document?.addEventListener?.("keydown", (e) => {
+  const id = e.target?.id || "";
+  if (e.key !== "Enter" || e.isComposing || !ready) return;
+  if (id === "dm-text") { e.preventDefault(); dmSend(); }
+  else if (id.startsWith("say-")) { e.preventDefault(); newsSay(id.slice(4)); }
+  else if (id.startsWith("r-")) { e.preventDefault(); newsReply(id.slice(2)); }
+});
+async function dmFocus(code) {
+  go("chuan");
+  await dmOpen(code);
+}
 async function newsReply(id) {
   const el = document.querySelector("#r-" + CSS.escape(id)), text = el?.value.trim();
   if (!text) return;
@@ -576,7 +589,8 @@ const dotOn = () => UI.dot === true;                 // 紅點預設關閉
 let bubbleOpen = false;
 function newsUnread(ch) {
   const seen = UI.seen || 0;
-  return (newsState?.items || []).filter((x) => !x.mine && x.created > seen && (!ch || (x.channel || "world") === ch)).length;
+  const dm = typeof dmState !== "undefined" && dmState && (!ch || ch === "friend") ? dmState.threads.filter((x) => x.last && !x.last.mine && x.last.created > (UI.dmSeen?.[x.code] || 0)).length : 0;
+  return dm + (newsState?.items || []).filter((x) => !x.mine && x.created > seen && (x.channel || "world") !== "friend" && (!ch || (x.channel || "world") === ch)).length;
 }
 function chuan() {
   newsSeen();
@@ -635,7 +649,9 @@ function bubbleDraw() {
     if (r.top > innerHeight * 0.45) { pop.style.top = "auto"; pop.style.bottom = innerHeight - r.top + 10 + "px"; pop.style.maxHeight = Math.min(560, r.top - 80) + "px"; }
     else { pop.style.bottom = "auto"; pop.style.top = r.bottom + 10 + "px"; pop.style.maxHeight = Math.min(560, innerHeight - r.bottom - 30) + "px"; }
   }
-  if (bubbleOpen && !pop.contains(document.activeElement)) {
+  // 正在輸入時不重繪（免得打字打到一半被清掉）；按鈕被點擊後照常重繪
+  const typing = pop.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || "");
+  if (bubbleOpen && !typing) {
     pop.innerHTML = `${channelTabs()}<div class="pop-body">${newsPanel()}</div>`;
     newsSeen();
   }
@@ -664,7 +680,45 @@ function bubbleDrag(b, zone) {
     bubblePlace(b);
   });
 }
-const CH = { world: ["神峰", "📣 神峰傳音"], sect: ["宗門", "🏯 宗門傳音"], friend: ["好友", "🤝 好友傳音"] };
+const CH = { world: ["神峰", "📣 神峰傳音"], sect: ["宗門", "🏯 宗門傳音"], friend: ["私訊", "💬 私訊"] };
+// ── 好友私訊 ──
+let dmState = null, dmThread = null, delPending = "";
+async function dmFetch(q = "", body) {
+  const opt = body ? { method: "POST", headers: { "x-game": "v1", "Content-Type": "application/json" }, body: JSON.stringify(body) } : { headers: { "x-game": "v1" }, cache: "no-store" };
+  let r = await fetch("/api/dm" + q, opt);
+  if (r.status === 409) { await cardPush(true); r = await fetch("/api/dm" + q, opt); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(Error("dm " + r.status), { status: r.status, data: d });
+  return d;
+}
+async function dmSync() {
+  try { dmState = await dmFetch(); if (UI.dmWith) dmThread = await dmFetch("?with=" + encodeURIComponent(UI.dmWith)); } catch {}
+  if (UI.dmWith && dmThread?.messages?.length) { (UI.dmSeen ||= {})[UI.dmWith] = dmThread.messages.at(-1).created; uiSave(); }
+  if (page === "chuan") render(); else bubbleRender();
+}
+async function dmOpen(code) {
+  UI.tab = "friend"; UI.dmWith = code || ""; uiSave();
+  dmThread = null;
+  await dmSync();
+  if (code) setTimeout(() => { const box = document.querySelector(".dm-msgs"); if (box) box.scrollTop = box.scrollHeight; document.querySelector("#dm-text")?.focus(); }, 50);
+}
+async function dmSend() {
+  const el = document.querySelector("#dm-text"), text = el?.value.trim();
+  if (!text || !UI.dmWith) return;
+  try { await dmFetch("", { code: UI.dmWith, text }); el.value = ""; } catch (e) { return toast(e.data?.error === "slow" ? "傳太快了，稍等一下" : e.data?.error === "notfriend" ? "對方已不是好友" : "傳送失敗"); }
+  await dmOpen(UI.dmWith);
+}
+function dmPanel() {
+  const ago = (t) => { const m = Math.round((Date.now() - t) / 6e4); return m < 60 ? `${Math.max(1, m)} 分` : m < 1440 ? `${Math.round(m / 60)} 時` : `${Math.round(m / 1440)} 天`; };
+  if (UI.dmWith) {
+    const t = dmThread;
+    if (!t) return '<p class="muted ch-empty">讀取中…</p>';
+    const msgs = t.messages.map((m) => `<div class="dm-msg${m.mine ? " mine" : ""}"><p class="user-text">${E(m.text)}</p><span class="muted">${ago(m.created)}${m.mine ? ` · <button type="button" class="link" data-action="dmdel:${m.id}">${delPending === "dm" + m.id ? "確定收回" : "收回"}</button>` : ""}</span></div>`).join("");
+    return `<div class="dm-head">${btn("‹ 好友", "dmopen:")}<b class="user-text">${E(t.peer.name)}</b></div><div class="dm-msgs">${msgs || '<p class="muted ch-empty">還沒有訊息，打聲招呼吧。</p>'}</div><div class="row ch-say"><input id="dm-text" type="text" maxlength="300" placeholder="私訊 ${E(t.peer.name)}…">${btn("傳送", "dmsend", "primary")}</div>`;
+  }
+  const list = (dmState?.threads || []).map((x) => { const unread = x.last && !x.last.mine && x.last.created > (UI.dmSeen?.[x.code] || 0); return `<button type="button" class="dm-row${unread ? " unread" : ""}" data-action="dmopen:${E(x.code)}"><b class="user-text">${E(x.name)}</b><span class="muted user-text">${x.last ? (x.last.mine ? "你：" : "") + E(x.last.text.slice(0, 40)) : "還沒有訊息"}</span>${unread ? "<i></i>" : ""}</button>`; }).join("");
+  return list ? `<div class="dm-list">${list}</div>` : '<p class="muted ch-empty">還沒有好友。到洞府用道友碼加好友，或在神道榜按「加好友」。</p>';
+}
 const tabOf = () => (UI.tab in CH ? UI.tab : "world");
 function channelTabs() {
   return `<div class="ch-tabs" role="tablist">${Object.entries(CH).map(([k, [name]]) => { const n = newsUnread(k); return `<button type="button" role="tab" data-action="chtab:${k}" class="${tabOf() === k ? "active" : ""}">${name}${n ? `<i>${n}</i>` : ""}</button>`; }).join("")}</div>`;
@@ -673,13 +727,14 @@ function newsPanel(ch = tabOf()) {
   const world = ch === "world", can = world && s.level >= 2 && !(s.posted || []).includes(s.level);
   const ask = world && newsState?.enabled && globalThis.Notification?.permission === "default" ? `<div class="news-pub ask"><b>開啟同門通知</b><p class="muted">道友突破、傳音時，遊戲沒開也會收到通知。</p>${btn("開啟通知", "newson", "primary full")}</div>` : "";
   if (ch === "sect" && !s.sect?.id) return '<p class="muted ch-empty">拜入宗門後，就能和同宗門的道友傳音。</p>';
-  if (ch === "friend" && friendsState && !friendsState.friends?.length) return '<p class="muted ch-empty">還沒有好友。到洞府用道友碼加好友，或在神道榜按「加好友」。</p>';
+  if (ch === "friend") return dmPanel();
   const items = (newsState?.items || []).filter((x) => (x.channel || "world") === ch && Date.now() - x.created < 7 * 864e5).slice(0, 30);
   const ago = (t) => { const m = Math.round((Date.now() - t) / 6e4); return m < 60 ? `${Math.max(1, m)} 分鐘前` : m < 1440 ? `${Math.round(m / 60)} 小時前` : `${Math.round(m / 1440)} 天前`; };
   const list = items.map((x) => {
     const msg = x.kind === "msg", word = msg ? "讚" : "恭喜", done = x.cheered || s.cheer?.gave?.[x.id];
-    const reps = (x.replies || []).map((r) => `<li><b class="user-text">${E(r.name)}</b>：<span class="user-text">${E(r.text)}</span></li>`).join("");
-    return `<div class="news-item${msg ? " msg" : ""}" id="n-${E(x.id)}">${msg ? `<div class="news-tag"><span class="user-text">${E(x.name)}</span></div><p class="user-text">${E(x.text)}</p>` : `<p class="user-text">${E(newsText(x))}</p>`}<div class="news-meta"><span class="muted">${ago(x.created)} · ${x.cheers} 位道友${word}</span>${x.mine ? "" : done ? `<span class="muted">已${word}</span>` : btn(msg ? "👍 讚" : "恭喜", "cheer:" + x.id, "primary")}</div>${x.mine && x.from?.length ? `<p class="muted user-text">${word}你的道友：${x.from.map(E).join("、")}</p>` : ""}${reps ? `<ul class="news-replies">${reps}</ul>` : ""}<div class="row news-reply"><input id="r-${E(x.id)}" type="text" maxlength="100" placeholder="回覆…">${btn("回覆", "nreply:" + x.id)}</div></div>`;
+    const reps = (x.replies || []).map((r) => `<li><b class="user-text">${E(r.name)}</b>：<span class="user-text">${E(r.text)}</span>${r.canDelete ? ` <button type="button" class="link" data-action="rdel:${r.rid}">${delPending === "r" + r.rid ? "確定刪除" : "刪除"}</button>` : ""}</li>`).join("");
+    const del = x.canDelete ? `<button type="button" class="link news-del" data-action="ndel:${E(x.id)}">${delPending === "n" + x.id ? "確定刪除？" : "刪除"}</button>` : "";
+    return `<div class="news-item${msg ? " msg" : ""}" id="n-${E(x.id)}">${msg ? `<div class="news-tag"><span class="user-text">${E(x.name)}</span></div><p class="user-text">${E(x.text)}</p>` : `<p class="user-text">${E(newsText(x))}</p>`}<div class="news-meta"><span class="muted">${ago(x.created)} · ${x.cheers} 位道友${word} ${del}</span>${x.mine ? "" : done ? `<span class="muted">已${word}</span>` : btn(msg ? "👍 讚" : "恭喜", "cheer:" + x.id, "primary")}</div>${x.mine && x.from?.length ? `<p class="muted user-text">${word}你的道友：${x.from.map(E).join("、")}</p>` : ""}${reps ? `<ul class="news-replies">${reps}</ul>` : ""}<div class="row news-reply"><input id="r-${E(x.id)}" type="text" maxlength="100" placeholder="回覆…">${btn("回覆", "nreply:" + x.id)}</div></div>`;
   }).join("");
   const pub = can ? `<div class="news-pub"><b>你已踏入${C.names[s.level]}境</b><p class="muted">發布尬廣後，開啟通知的道友即使沒開遊戲也會收到。每個境界只能發一次。</p>${btn("發布尬廣", "newspub", "primary full")}</div>` : "";
   const hint = { world: "世界頻所有道友都看得到（只有站主的傳音會推播）", sect: `同宗門的道友看得到，並會收到通知`, friend: "只有好友看得到，並會收到通知" }[ch];
@@ -1098,6 +1153,22 @@ document.addEventListener("click", (e) => {
     save("profile");
     cardPush(true);
     render();
+  } else if (a === "dmopen") {
+    dmOpen(v);
+  } else if (a === "dmsend") {
+    dmSend();
+  } else if (a === "ndel" || a === "rdel" || a === "dmdel") {
+    const key = { ndel: "n", rdel: "r", dmdel: "dm" }[a] + v;
+    if (delPending !== key) { delPending = key; return page === "chuan" ? render() : (document.querySelector("#bubble-pop").innerHTML = "", bubbleRender()); }
+    delPending = "";
+    (async () => {
+      try {
+        if (a === "dmdel") await dmFetch("", { action: "delete", id: +v });
+        else await newsApi(a === "ndel" ? { action: "delete", id: v } : { action: "unreply", rid: +v });
+        toast(a === "dmdel" ? "已收回" : "已刪除");
+      } catch { toast("刪除失敗"); }
+      a === "dmdel" ? dmOpen(UI.dmWith) : newsSync();
+    })();
   } else if (a === "chtab") {
     UI.tab = v in CH ? v : "world";
     uiSave();
@@ -1554,10 +1625,12 @@ async function init() {
     ready = true;
     try { navigator.serviceWorker?.register("/sw.js").catch(() => {}); navigator.serviceWorker?.addEventListener("message", async (e) => { if (e.data?.type === "invade") { await invSync(); invEnter(); } }); } catch {}
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { invSync(); newsSync(); beat(); if (page === "board") boardSync(); } });
-    globalThis.navigator?.serviceWorker?.addEventListener("message", (e) => { if (e.data?.type === "news") newsFocus(e.data.id, e.data.reply); });
+    globalThis.navigator?.serviceWorker?.addEventListener("message", (e) => { if (e.data?.type === "news") newsFocus(e.data.id, e.data.reply); if (e.data?.type === "dm" && /^[2-9A-Z]{6}$/.test(e.data.code || "")) dmFocus(e.data.code); });
     const qs = new URLSearchParams(location.search), focus = qs.get("news"), wantReply = qs.has("reply");
     if (focus) history.replaceState(null, "", "/");
-    if (focus) newsFocus(focus, wantReply); else newsSync();
+    const dmq = qs.get("dm");
+    if (dmq && /^[2-9A-Z]{6}$/.test(dmq)) { history.replaceState(null, "", "/"); dmFocus(dmq); }
+    else if (focus) newsFocus(focus, wantReply); else newsSync();
     boardSync(); setTimeout(beat, 3e3);
     gauthInfo().then(() => { if (page === "gear") render(); });
     const fromPush = new URLSearchParams(location.search).has("invade");

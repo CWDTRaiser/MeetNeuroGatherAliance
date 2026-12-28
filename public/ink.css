@@ -417,3 +417,13 @@ body.invaded main:before{content:"山門遭異獸入侵";display:block;text-alig
 .icon-pick img{width:48px;height:48px;object-fit:contain;mix-blend-mode:multiply}.icon-pick .card-fig{width:48px;height:48px}.icon-pick small,.bg-pick small{font-size:.78rem}
 .bg-pick img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
 .card-fig.icon{display:grid;place-items:center}.card-fig.icon img{position:static;width:80%;height:80%;transform:none;object-fit:contain;mix-blend-mode:multiply}
+/* 私訊與刪除 */
+button.link{border:0;background:none;padding:0 2px;color:var(--muted);font-size:.8rem;text-decoration:underline;min-height:0}
+.news-del{margin-left:6px}
+.dm-list{display:flex;flex-direction:column;margin-top:6px}.dm-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;position:relative}
+.dm-row span{font-size:.85rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dm-row i{position:absolute;right:8px;top:50%;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:#d93025}.dm-row.unread b{color:var(--ink)}
+.dm-head{display:flex;align-items:center;gap:10px;margin:8px 0}.dm-head button{padding:4px 10px}
+.dm-msgs{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto;padding:6px 2px}
+.dm-msg{align-self:flex-start;max-width:82%;background:#f2ede3;border-radius:12px 12px 12px 3px;padding:7px 11px}.dm-msg.mine{align-self:flex-end;background:#f6dcd6;border-radius:12px 12px 3px 12px}
+.dm-msg p{margin:0;line-height:1.55;overflow-wrap:anywhere}.dm-msg span{display:block;font-size:.72rem;margin-top:2px}
+[data-theme=dark] .dm-msg{background:#2b2924}[data-theme=dark] .dm-msg.mine{background:#3d2522}
