@@ -611,6 +611,21 @@ async function newsMessage() {
   try { await newsApi({ action: "message", text, name: s.profile.name }); el.value = ""; toast("傳音已送出，開啟通知的道友會收到"); } catch (e) { toast(e.status === 403 ? "只有站主可以傳音" : "傳音失敗"); }
   newsSync();
 }
+// 全服異獸：站主答對的題數回報伺服器，延後下次入侵（只有站主的會算）
+let invCorrect = 0;
+async function invReport() {
+  if (!invCorrect || !newsState?.owner) return;
+  const n = Math.min(invCorrect, 200);
+  invCorrect -= n;
+  try { const d = await invApi({ action: "answered", n }); if (invPref && d.next) invPref.next = d.next; } catch { invCorrect += n; }
+}
+setInterval(() => { if (ready) invReport(); }, 3e4);
+globalThis.document?.addEventListener?.("visibilitychange", () => { if (document.hidden) invReport(); });
+function invNextLine() {
+  if (!newsState?.owner) return "";
+  const t = invPref?.next;
+  return panel(`<h3>全服異獸入侵（站主）</h3><p>${t ? `下次預定：${new Date(t).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}（約 ${Math.max(0, Math.round((t - Date.now()) / 36e5 * 10) / 10)} 小時後）` : "目前沒有排定，下次你開遊戲時會排。"}</p><p class="muted">只有你看得到。你每答對一題，延後 2–5 分鐘；最多延到排定後 48 小時。</p>`);
+}
 function broadcastPanel() {
   if (!newsState?.owner) return "";
   return panel(`<h3>神峰傳音（尬廣訊息）</h3><p class="muted">輸入訊息後送出，所有開啟尬廣通知的道友會立刻收到推播，通知上可以按讚或回覆。訊息也會出現在山門的同門尬廣。</p><textarea id="bc-text" maxlength="120" rows="3" placeholder="神道榜現世！現在立刻開啟神道榜爭鋒模式！"></textarea>${btn("傳音給所有道友", "broadcast", "primary full")}`);
@@ -869,7 +884,7 @@ async function testNotification() {
 // 系統（標題列齒輪）：存檔、題庫來源、開發人員工具；正式玩法不放測試按鈕
 function gear() {
   const inv = s.sect?.id ? panel(`<h3>測試：宗門緊急任務</h3><p class="muted">手動觸發一次入侵，獎懲與正式版相同。觸發後會跳出通知，${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，逾時扣 ${Core.INVADE.penalty} 靈氣。</p>${s.invasion?.status === "active" ? btn("迎戰入侵中的異獸", "invgo", "primary full") : `<div class="row">${btn("立即入侵", "invade:0", "primary")}${btn("10 秒後入侵", "invade:10")}</div><p class="muted">選「10 秒後」可先切到別的 App 或關螢幕，看通知會不會跳出來。</p>`}`) : panel(`<h3>測試：宗門緊急任務</h3><p class="muted">先拜入宗門才能測試異獸入侵。</p>`);
-  return `<h2 class="sys-h">系統</h2>` + accountPanel() + newsPrefPanel() + panel(`<h3>存檔管理</h3><p>${gauth?.google ? "使用同一個 Google 帳號即可跨裝置續玩。" : "使用同一個 ChatGPT 帳號即可跨裝置續玩。"}可匯出備份，或把舊帳號的匯出檔匯入合併。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`) + `<h2 class="dev-h">開發人員</h2><p class="muted">以下為站主與測試工具，正式玩法不需要使用。</p>` + broadcastPanel() + notificationPanel() + inv;
+  return `<h2 class="sys-h">系統</h2>` + accountPanel() + newsPrefPanel() + panel(`<h3>存檔管理</h3><p>${gauth?.google ? "使用同一個 Google 帳號即可跨裝置續玩。" : "使用同一個 ChatGPT 帳號即可跨裝置續玩。"}可匯出備份，或把舊帳號的匯出檔匯入合併。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`) + `<h2 class="dev-h">開發人員</h2><p class="muted">以下為站主與測試工具，正式玩法不需要使用。</p>` + broadcastPanel() + invNextLine() + notificationPanel() + inv;
 }
 function sect() {
   const d = Core.day(), st = Core.dayStats(s, d), my = s.sect;
@@ -898,7 +913,7 @@ async function invSync(background = false) {
   const prior = s.invasion?.id;
   try {
     const d = await invApi();
-    invPref = { enabled: d.enabled, freq: d.freq, devices: d.devices, shield: d.shield_until || 0 };
+    invPref = { enabled: d.enabled, devices: d.devices, shield: d.shield_until || 0, next: d.next || 0 };
     if (s.shield?.until > invPref.shield && s.shield.until > Date.now()) invShieldPush();
     const x = d.latest, now = Date.now();
     const guarded = x && s.shield && x.at >= s.shield.from && x.at <= s.shield.until;   // 大陣期間派出的入侵不算
@@ -938,11 +953,11 @@ async function invFreq(n) {
 function invPanel() {
   const p = invPref, on = p?.enabled;
   const body = !p ? `<p class="muted">讀取設定中…（離線時無法設定）</p>` : on
-    ? `<p>已開啟 · 每天最多 ${p.freq} 次 · ${p.devices} 台裝置會收到通知</p><div class="row">${[1, 2, 3].map((n) => btn(`每天 ${n} 次`, "invfreq:" + n, n === p.freq ? "active" : "")).join("")}</div><div class="row">${btn("也讓這台裝置收到", "invon")}${btn("關閉異獸入侵", "invoff")}</div>`
+    ? `<p>已開啟 · ${p.devices} 台裝置會收到通知</p><div class="row">${btn("也讓這台裝置收到", "invon")}${btn("關閉異獸入侵", "invoff")}</div>`
     : `<p class="muted">尚未開啟。</p>${btn("開啟異獸入侵", "invon", "primary full")}`;
   const sh = s.shield && s.shield.until > Date.now() ? s.shield : null, canShield = (s.wallet || 0) >= Core.SHIELD.price && (sh ? sh.until : Date.now()) + Core.SHIELD.days * 864e5 - Date.now() <= Core.SHIELD.max * 864e5;
   const shield = `<div class="label">宗門大陣</div><p>${sh ? `大陣護山中，至 ${new Date(sh.until).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}，期間異獸不會來襲。` : "大陣未啟。"}</p>${btn(`以 ${Core.SHIELD.price} 靈石充值大陣（+${Core.SHIELD.days} 天）`, "shield", canShield ? "primary full" : "full")}<p class="muted">靈石 ${(s.wallet || 0).toLocaleString()}，最多預存 ${Core.SHIELD.max} 天。</p>`;
-  return panel(`<h3>異獸入侵</h3><p class="muted">目前由遊戲開啟、切回或停留前景時檢查，所有裝置都關閉時可能錯過派發。預定於臺灣時間每天 09:00–22:00 隨機來襲（兩次至少隔 2 小時），伺服器推播通知到你的手機。${Core.INVADE.minutes} 分鐘內答完 ${Core.INVADE.need} 題即擊退；每答對一題得三分之一賞賜，全對共 ${Core.INVADE.qi} 靈氣、${Core.INVADE.stones} 靈石與 ${Core.INVADE.items} 件道具。沒來得及就損失 ${Core.INVADE.penalty} 靈氣（不會跌出目前境界）。關閉後不再派發。</p><p id="inv-state" role="status"></p>${body}${shield}`);
+  return panel(`<h3>異獸入侵</h3><p class="muted">異獸是<b>全服一起</b>來襲：每天在隨機時間（可能隔天）壓境，站主刷題答對越多，異獸就越晚來；夜間 23:00–08:00 不來。時間到時，開啟的道友會同時收到推播（有道友開著遊戲就會準時派發，都沒開時會等到有人打開）。${Core.INVADE.minutes} 分鐘內答完 ${Core.INVADE.need} 題即擊退；每答對一題得三分之一賞賜，全對共 ${Core.INVADE.qi} 靈氣、${Core.INVADE.stones} 靈石與 ${Core.INVADE.items} 件道具。沒來得及就損失 ${Core.INVADE.penalty} 靈氣（不會跌出目前境界）。關閉後不再派發。</p><p id="inv-state" role="status"></p>${body}${shield}`);
 }
 const invLeft = () => s.invasion?.status === "active" ? s.invasion.deadline - Date.now() : 0;
 const invHits = () => s.invasion?.hit?.length || 0;
@@ -1129,6 +1144,7 @@ document.addEventListener("click", (e) => {
     const opt = optFor();
     session.result = { ...Core.answer(s, q, +v, new Date(), opt), choice: +v };
     answers()[q.id] = session.result;
+    if (session.result.correct) invCorrect++;
     if (session.mode) afterAnswer(session.result);
     save("answer", { qid: q.id, choice: +v, opt });
     render();
