@@ -90,7 +90,7 @@ function home() {
  </div>
  ${todayPanel()}
  <h2 class="ways-h"><i></i>修行法門<span></span><time>${icon("stone")} 靈石 ${(s.wallet || 0).toLocaleString()}</time></h2>
- <div class="overview ways">${[["ret", "閉關", "最長 " + (s.retreat?.best || 0) + " 題", "連續作答，靈氣漸增"], ["go:dun", "秘境", Object.values(s.clears || {}).reduce((a, b) => a + b, 0) + " 次通關", "選門探索，各科題目"], ["go:sect", "宗門", s.sect?.id ? `<span class="user-text">${E(Core.sectInfo(s).name)}</span>` : "尚未拜入", s.sect?.id ? Core.RANKS[s.sect.rank].name + "・貢獻 " + s.sect.contrib : "接任務、換貢獻"], ["go:chuan", "傳音", newsUnread() ? newsUnread() + " 則新訊息" : (newsState?.items?.length || 0) + " 則訊息", "同門尬廣與站主傳音"], ["go:board", "神道榜", boardState ? boardState.cards.length + " 位道友上榜" : "同門排行", "境界、名片與動態"], ["go:save", "坊市", "行囊 " + Object.values(Core.bag(s)).reduce((a, b) => a + b, 0) + " 件", "以靈石換符籙丹藥"]].map(([k, name, num, label]) => `<button data-action="${k}" class="quick way ${k.replace("go:", "")}"><div><b>${name}</b><div class="sub">${num}</div><span>${label}</span></div></button>`).join("")}</div>
+ <div class="overview ways">${[["ret", "閉關", "最長 " + (s.retreat?.best || 0) + " 題", "連續作答，靈氣漸增"], ["go:dun", "秘境", Object.values(s.clears || {}).reduce((a, b) => a + b, 0) + " 次通關", "選門探索，各科題目"], ["go:sect", "宗門", s.sect?.id ? `<span class="user-text">${E(Core.sectInfo(s).name)}</span>` : "尚未拜入", s.sect?.id ? Core.RANKS[s.sect.rank].name + "・貢獻 " + s.sect.contrib : "接任務、換貢獻"], ["go:chuan", "傳音", newsUnread() ? newsUnread() + " 則新訊息" : (newsState?.items?.length || 0) + " 則訊息", "同門尬廣與站主傳音"], ["go:board", "神道榜", boardState ? boardState.cards.length + " 位道友上榜" : "同門排行", "境界、名片與動態"], ["go:save", "坊市", "行囊 " + Object.values(Core.bag(s)).reduce((a, b) => a + b, 0) + " 件", "以靈石換符籙丹藥"], ["go:job", "職業", jobLine(), "靈植・煉丹・符籙・鑄器"]].map(([k, name, num, label]) => `<button data-action="${k}" class="quick way ${k.replace("go:", "")}"><div><b>${name}</b><div class="sub">${num}</div><span>${label}</span></div></button>`).join("")}</div>
  </div>`;
 }
 function resumable() {
@@ -135,8 +135,8 @@ function numSet() {
 globalThis.document?.addEventListener?.("input", (e) => { if (ready && page === "filter" && (e.target?.id === "qfrom" || e.target?.id === "qto")) numSet(); });
 function filters() {
   let count = Core.filter(bank, s, f).length;
-  const ret = UI.mode === "ret";
-  return panel(`<h2>選擇修煉</h2><div class="label">修煉方式</div><div class="chips">${btn("一般修煉", "trainmode:normal", ret ? "" : "active")}${btn("閉關", "trainmode:ret", ret ? "active" : "")}</div>${ret ? `<p class="muted">閉關：連續作答（對錯都算），靈氣加成隨連續題數提高，最多 200 題；離開超過 15 分鐘重新計算。傳音浮球閉關中隱藏。</p>` : ""}${resumable() ? btn("繼續" + modeName() + (session.items[session.i] ? " · 第 " + (session.i + 1) + " 題" : ""), "go:" + resumePage(), "full") : ""}<div class="label">題源</div>${options([["board", "神專考古"], ["past", "兒專"]], f.sources, "source")}<div class="label">科別（未選＝全部）</div>${options(Object.entries(cats), f.cats, "cat")}${topicChips()}<div class="label">範圍</div>${options([["new", "沒做過"], ["due", "到期複習"], ["wrong", "錯題"], ["star", "珍藏"], ["doubt", "存疑"], ["all", "全部"]], f.range, "range")}<div class="label">年度 · 僅神專</div>${options([["", "不限"], ...Array.from({ length: 6 }, (_, i) => [String(110 + i), String(110 + i)])], f.y, "year")}<div class="label">題型 · 僅神專</div>${options([["", "不限"], ["A", "A"], ["AII", "AⅡ"], ["C", "C"], ["K", "K"]], f.t, "type")}${numRange()}${countLine(count, ret)}`);
+  const ret = UI.mode === "ret", job = UI.mode === "job";
+  return panel(`<h2>選擇修煉</h2><div class="label">修煉方式</div><div class="chips">${btn("一般修煉", "trainmode:normal", ret || job ? "" : "active")}${btn("閉關", "trainmode:ret", ret ? "active" : "")}${btn("職業", "trainmode:job", job ? "active" : "")}</div>${ret ? `<p class="muted">閉關：連續作答（對錯都算），靈氣加成隨連續題數提高，最多 200 題；離開超過 15 分鐘重新計算。傳音浮球閉關中隱藏。</p>` : ""}${job ? `<div class="chips">${Object.entries(Core.JOBS).map(([k, x]) => btn(x.name, "jobpick:" + k, jobOf() === k ? "active" : "")).join("")}</div><p class="muted">${E(jobStatus(jobOf()))}。靈氣照常計算；答對推進職業，答錯不退職業進度。</p>` : ""}${resumable() ? btn("繼續" + modeName() + (session.items[session.i] ? " · 第 " + (session.i + 1) + " 題" : ""), "go:" + resumePage(), "full") : ""}<div class="label">題源</div>${options([["board", "神專考古"], ["past", "兒專"]], f.sources, "source")}<div class="label">科別（未選＝全部）</div>${options(Object.entries(cats), f.cats, "cat")}${topicChips()}<div class="label">範圍</div>${options([["new", "沒做過"], ["due", "到期複習"], ["wrong", "錯題"], ["star", "珍藏"], ["doubt", "存疑"], ["all", "全部"]], f.range, "range")}<div class="label">年度 · 僅神專</div>${options([["", "不限"], ...Array.from({ length: 6 }, (_, i) => [String(110 + i), String(110 + i)])], f.y, "year")}<div class="label">題型 · 僅神專</div>${options([["", "不限"], ["A", "A"], ["AII", "AⅡ"], ["C", "C"], ["K", "K"]], f.t, "type")}${numRange()}${countLine(count, ret)}`);
 }
 // 詳解 HTML 只留安全標籤：段落、粗體、清單、表格、https 連結
 function richText(html) {
@@ -209,10 +209,10 @@ const DOOR = { beast: ["妖獸", "一般題，答錯損一點護體"], fierce: [
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const dunOf = (id) => Core.duns.find((d) => d.id === id);
 function modeName() {
-  return { trib: "渡劫", ret: "閉關", dun: "探索秘境", inv: "抵禦異獸" }[session?.mode] || "修煉";
+  return { trib: "渡劫", ret: "閉關", dun: "探索秘境", inv: "抵禦異獸", job: Core.JOBS[session?.meta?.job]?.verb }[session?.mode] || "修煉";
 }
 function quitName() {
-  return { trib: "放棄渡劫", ret: "出關", dun: "離開秘境", inv: "撤離" }[session.mode];
+  return { trib: "放棄渡劫", ret: "出關", dun: "離開秘境", inv: "撤離", job: "收工" }[session.mode];
 }
 function nextName() {
   const m = session.meta || {};
@@ -232,12 +232,14 @@ function modeBar() {
     return `<div class="mode ret"><b>閉關 · 連續 ${n} 題</b><span>靈氣 ×${(1 + lv * C.ret.add).toFixed(1)}</span><span class="muted">${lv < C.ret.max ? "再 " + (C.ret.every - n % C.ret.every) + " 題升一重" : "已達最高重"}</span></div>`;
   }
   if (session.mode === "inv") return `<div class="mode inv"><b>異獸入侵山門</b><span>已應戰 ${invHits()} / ${Core.INVADE.need}</span><span class="inv-clock">${clock(invLeft())}</span></div>`;
+  if (session.mode === "job") return `<div class="mode job"><b>${E(Core.JOBS[m.job].verb)} · ${E(Core.JOBS[m.job].name)} Lv.${Core.jobLv(Core.jobs(s)[m.job].xp)}</b><span>${E(jobStatus(m.job))}</span></div>`;
   if (session.mode === "dun") return `<div class="mode dun"><b>${E(dunOf(m.id)?.name)} · 第 ${m.floor + 1} 層</b><span>${m.cur ? DOOR[m.cur][0] : ""}</span>${hearts(m.hp, Core.DUN.hp)}</div>`;
   return "";
 }
 function outcome(a) {
   const m = session.meta || {}, out = [];
   if (session.mode === "ret" && a.rl) out.push("閉關第 " + a.rl + " 重加成");
+  if (session.mode === "job" && a.correct) out.push({ plant: "靈田澆灌 +1", dan: "丹爐添火 +1", fu: "符力 +1", forge: "鍛造 +1" }[m.job]);
   if (session.mode === "trib") out.push(m.ok >= m.need ? "雷劫已散，可以突破" : m.bad >= m.lives ? "護體已破，這次渡劫失敗" : "還需答對 " + (m.need - m.ok) + " 題");
   if (session.mode === "dun" && m.hp <= 0) out.push("護體耗盡，只能退出秘境");
   return out.length ? `<p class="notice">${out.join("；")}</p>` : "";
@@ -250,7 +252,94 @@ function tools() {
 }
 function shop() {
   const b = Core.bag(s), buff = Core.buffs(s);
-  return panel(`<h3>坊市 · 靈石 ${(s.wallet || 0).toLocaleString()}</h3><p class="muted">首次答對一題得 ${C.stones.first} 靈石，之後每次答對得 ${C.stones.again}；渡劫、秘境通關另有獎勵。</p><div class="goods">${Object.entries(Core.items).map(([k, it]) => `<div class="good"><b>${it.name}</b><span class="muted">${it.text}</span><span>持有 ${b[k] || 0}</span><div class="row">${btn(it.price + " 靈石購買", "buy:" + k, "")}${(k === "heart" || k === "qi") && b[k] > 0 ? btn("服用", "use:" + k) : ""}</div></div>`).join("")}</div>${buff.heart || buff.qi ? `<p class="notice">${buff.heart ? "護心丹生效中。" : ""}${buff.qi ? "聚靈丹剩 " + buff.qi + " 次。" : ""}</p>` : ""}`);
+  return panel(`<h3>坊市 · 靈石 ${(s.wallet || 0).toLocaleString()}</h3><p class="muted">首次答對一題得 ${C.stones.first} 靈石，之後每次答對得 ${C.stones.again}；渡劫、秘境通關另有獎勵。</p><div class="goods">${Object.entries(Core.items).filter(([, it]) => !it.craft).map(([k, it]) => `<div class="good"><b>${it.name}</b><span class="muted">${it.text}</span><span>持有 ${b[k] || 0}</span><div class="row">${btn(it.price + " 靈石購買", "buy:" + k, "")}${(k === "heart" || k === "qi") && b[k] > 0 ? btn("服用", "use:" + k) : ""}</div></div>`).join("")}</div>${buff.heart || buff.qi ? `<p class="notice">${buff.heart ? "護心丹生效中。" : ""}${buff.qi ? "聚靈丹剩 " + buff.qi + " 次。" : ""}</p>` : ""}`);
+}
+// ── 職業：靈植、煉丹、符籙、鑄器（圖由 GPT 畫，檔案還沒到時先顯示表情符號） ──
+const CUSTOM = [["團子", "🍡"], ["大福", "🍥"], ["糕點", "🍰"], ["茶飲", "🧋"], ["麵", "🍜"], ["飯糰", "🍙"], ["圓餅", "🍕"], ["遊戲", "🎮"], ["書", "📖"], ["電影", "🎬"], ["旅行", "🧳"], ["禮物", "🎁"]];
+const JOBPIC = { plant: ["/ink/job/plant.png", "🌱"], dan: ["/ink/job/dan.png", "🔥"], fu: ["/ink/job/fu.png", "📜"], forge: ["/ink/job/qi.png", "🔨"] };
+const RELICPIC = { jade: "💠", bell: "🔔", mirror: "🪞", sword: "🗡️" };
+const pic = (src, alt, cls = "") => `<img class="ph ${cls}" src="${E(src)}" alt="" data-alt="${E(alt)}" loading="lazy">`;
+const cpic = (n) => pic(`/ink/custom/c${String(n).padStart(2, "0")}.png`, CUSTOM[n - 1]?.[1] || "🎁", "ci");
+globalThis.document?.addEventListener?.("error", (e) => {
+  const t = e.target;
+  if (!t?.matches?.("img.ph")) return;
+  const sp = document.createElement("span");
+  sp.className = t.className.replace(/\bph\b/, "ph-alt");
+  sp.textContent = t.dataset.alt || "";
+  t.replaceWith(sp);
+}, true);
+let arm = "";   // 需要按兩次確認的動作
+const jobOf = () => Core.JOBS[UI.job] ? UI.job : "plant";
+function jobStatus(k) {
+  const j = Core.jobs(s)[k];
+  if (k === "plant") {
+    const grow = j.plots.filter((p) => p && p.got < p.need).length, ripe = j.plots.filter((p) => p && p.got >= p.need).length;
+    return grow ? `澆灌 ${grow} 株靈植${ripe ? `，${ripe} 株可採收` : ""}` : ripe ? `${ripe} 株靈植可採收` : "靈田沒有生長中的靈植，答對只累積經驗";
+  }
+  if (k === "dan") {
+    const p = j.pot;
+    if (!p) return "丹爐空著，答對只累積經驗";
+    const name = p.rec === "custom" ? p.name : Core.items[p.rec].name;
+    return p.ok >= p.need ? `${name}火候已足，可以開爐（成丹率 ${Core.danRate(s)}%）` : `${name} 火候 ${p.ok} / ${p.need}・成丹率 ${Core.danRate(s)}%`;
+  }
+  return k === "fu" ? `符力 ${j.pts}` : `鍛造 ${j.pts}`;
+}
+function jobLine() {
+  if (!s.jobs) return "尚未入門";
+  const open = (s.vouchers || []).filter((v) => !v.used).length, top = Object.keys(Core.JOBS).sort((a, b) => s.jobs[b]?.xp - s.jobs[a]?.xp)[0];
+  return `${Core.JOBS[top].name} Lv.${Core.jobLv(s.jobs[top]?.xp || 0)}${open ? `・兌換券 ${open}` : ""}`;
+}
+const radios = (name) => +(document.querySelector(`input[name="${name}"]:checked`)?.value || 0);
+const iconPick = (name) => `<div class="ipick">${CUSTOM.map((c, i) => `<label title="${c[0]}"><input type="radio" name="${name}" value="${i + 1}" ${i ? "" : "checked"}>${cpic(i + 1)}</label>`).join("")}</div>`;
+const needPick = (name) => `<div class="chips">${Core.JOB.grow.map((n, i) => `<label class="pickchip"><input type="radio" name="${name}" value="${n}" ${i ? "" : "checked"}>答對 ${n} 題</label>`).join("")}</div>`;
+function plantHall(j) {
+  const open = Core.plotsOpen(s);
+  return `<div class="plots">${j.plots.map((p, i) => {
+    if (i >= open) return `<div class="plot locked">${pic("/ink/plant/empty.png", "🟫", "pst")}<b>荒地</b><span class="muted">靈植師 Lv.2 開墾</span></div>`;
+    if (!p) return `<div class="plot jobform">${pic("/ink/plant/empty.png", "🟫", "pst")}<b>空地</b><input id="pn${i}" maxlength="12" placeholder="作物（例：千年草莓大福）">${iconPick("pi" + i)}${needPick("pg" + i)}${btn("種下", "jplant:" + i, "primary")}</div>`;
+    const done = p.got >= p.need, st = done ? 4 : 1 + Math.min(2, Math.floor(p.got / p.need * 3));
+    return `<div class="plot ${done ? "ripe" : ""}">${pic("/ink/plant/stage" + st + ".png", ["", "🌱", "🌿", "🪴", "✨"][st], "pst")}<b>${cpic(p.icon)} ${E(p.name)}</b><span>${done ? "可以採收了" : `澆灌 ${p.got} / ${p.need}`}</span>${bar(p.got / p.need * 100)}<div class="row">${done ? btn("採收", "jharvest:" + i, "primary") : ""}${btn(arm === "u" + i ? "確定剷除？" : "剷除", "juproot:" + i)}</div></div>`;
+  }).join("")}</div><p class="muted">作物自己取名，收成得到兌換券，現實中犒賞自己。答對一題，所有生長中的靈植各澆灌一次。</p>`;
+}
+function danHall(j, lv) {
+  const p = j.pot, last = j.last ? `<p class="notice">上一爐 ${E(j.last.name)}：${j.last.ok ? "成丹！" : "炸爐了，得 " + Core.JOB.fail + " 靈石安慰"}（成丹率 ${j.last.rate}%）</p>` : "";
+  if (p) {
+    const name = p.rec === "custom" ? p.name : Core.items[p.rec].name;
+    return `${last}<div class="pot">${pic("/ink/dan/furnace.png", "🔥", "pst")}<div><b>正在煉：${E(name)}</b><span>火候 ${p.ok} / ${p.need}・這爐答對 ${p.ok}、答錯 ${p.bad}</span>${bar(p.ok / p.need * 100)}<span>成丹率 <strong>${Core.danRate(s)}%</strong>：這爐的答對率${lv > 1 ? "＋煉丹師加成 " + 5 * (lv - 1) + "%" : ""}</span></div></div><div class="row">${p.ok >= p.need ? btn("開爐", "jpour", "primary") : ""}${btn(arm === "q" ? "確定棄爐？" : "棄爐", "jquench")}</div>`;
+  }
+  return `${last}<p>選一張丹方起爐。火候滿了開爐，成丹率看這一爐答對的比例。</p><div class="jcards">${Object.entries(Core.JOB.pills).map(([k, n]) => `<div class="jcard">${pic("/ink/" + k + ".png", "💊", "ci")}<b>${Core.items[k].name}</b><span class="muted">火候 ${n} 題・遊戲道具</span>${btn("起爐", "jbrew:" + k)}</div>`).join("")}<div class="jcard jobform wide">${pic("/ink/dan/pill-done.png", "💊", "ci")}<b>自訂丹</b><span class="muted">現實獎勵，成丹得兌換券</span><input id="dn" maxlength="12" placeholder="丹名（例：披薩丹）">${iconPick("di")}${needPick("dg")}${btn("起爐", "jbrew:custom")}</div></div>`;
+}
+function fuHall(j) {
+  const b = Core.bag(s);
+  return `<p>符力 <strong>${j.pts}</strong>　畫好的符直接放進行囊。</p><div class="jcards">${Object.entries(Core.JOB.fu).map(([k, c]) => `<div class="jcard">${pic(k === "ward" ? "/ink/fu/ward.png" : "/ink/" + k + ".png", "📜", "ci")}<b>${Core.items[k].name}</b><span class="muted">${E(Core.items[k].text)}</span><span>持有 ${b[k] || 0}</span>${btn(c + " 符力畫符", "jdraw:" + k, j.pts >= c ? "primary" : "")}</div>`).join("")}</div>`;
+}
+function forgeHall(j) {
+  return `<p>鍛造 <strong>${j.pts}</strong>　法器可以收藏，也能在坊市換靈石。</p><div class="jcards">${Object.entries(Core.JOB.relics).map(([k, r]) => `<div class="jcard">${pic("/ink/qi/" + k + ".png", RELICPIC[k], "ci")}<b>${r.name}</b><span class="muted">鍛造 ${r.cost}・賣 ${Core.relicPrice(s, k)} 靈石</span><span>持有 ${j.relics[k] || 0}</span><div class="row">${btn("鑄造", "jsmith:" + k, j.pts >= r.cost ? "primary" : "")}${j.relics[k] ? btn("賣出", "jsell:" + k) : ""}</div></div>`).join("")}</div>`;
+}
+function vouchersPanel() {
+  const v = s.vouchers || [], open = v.filter((x) => !x.used), used = v.length - open.length;
+  if (!v.length) return "";
+  return panel(`<h3>兌換券 · ${open.length} 張</h3><p class="muted">現實中的犒賞，兌現後就收起來；只能自己用，不能交易。</p>${open.map((x) => `<div class="voucher">${cpic(x.icon)}<div><b>${E(x.name)}</b><small class="muted">${x.from === "plant" ? "靈田收成" : "丹房成丹"}・${E(Core.day(new Date(x.at)))}</small></div>${btn(arm === "r" + x.id ? "確定兌現？" : "兌現", "jredeem:" + x.id)}</div>`).join("")}${used ? `<p class="muted">已兌現 ${used} 張</p>` : ""}`);
+}
+function jobPage() {
+  const J = Core.jobs(s), tab = Core.JOBS[UI.jobTab] ? UI.jobTab : "plant", x = Core.JOBS[tab], j = J[tab], lv = Core.jobLv(j.xp), lo = Core.JOB.lv[lv - 1], hi = Core.JOB.lv[lv];
+  const tabs = `<div class="job-tabs">${Object.entries(Core.JOBS).map(([k, y]) => `<button class="job-tab ${k === tab ? "active" : ""}" data-action="jtab:${k}">${pic(JOBPIC[k][0], JOBPIC[k][1], "jh")}<b>${y.name}</b><small>Lv.${Core.jobLv(J[k].xp)}</small></button>`).join("")}</div>`;
+  const head = `<h3>${x.hall} · ${x.name} Lv.${lv}</h3><p class="muted">${x.text}。職業經驗 ${j.xp}${hi ? " / " + hi : "（已滿級）"}</p>${bar(hi ? (j.xp - lo) / (hi - lo) * 100 : 100)}`;
+  const body = { plant: plantHall, dan: danHall, fu: fuHall, forge: forgeHall }[tab](j, lv);
+  return `<h2 class="sys-h">職業</h2><p class="muted">選一個工坊答題，範圍和修煉一樣可選。靈氣照常計算，答對推進職業；答錯不退職業進度。</p>${tabs}${panel(head + body)}${btn("開工答題 · " + x.verb, "jgo:" + tab, "primary full")}${vouchersPanel()}`;
+}
+function jobDo(type, op, msg) {
+  if (!Core.apply[type](s, op)) return toast("現在做不到");
+  save(type, op);
+  arm = "";
+  render();
+  if (msg) toast(msg);
+}
+function armed(k) {
+  if (arm === k) return true;
+  arm = k;
+  render();
+  return false;
 }
 function dungeons() {
   const m = session?.mode === "dun" ? session.meta : null;
@@ -272,6 +361,7 @@ function optFor() {
   if (session.mode === "ret") return { retreat: true, fast: Date.now() - (session.shown || 0) < C.ret.fast };
   if (session.mode === "inv") return { inv: session.meta.id };
   if (session.mode === "dun") return { mul: { fierce: 1.5, boss: 2 }[session.meta.cur] || 1 };
+  if (session.mode === "job") return { job: session.meta.job };
   return {};
 }
 function begin(mode, items, meta) {
@@ -317,7 +407,7 @@ function openDoor(k) {
     return advance();
   }
   if (kind === "chest" || kind === "odd" && Math.random() < 0.5) {
-    const item = Math.random() < 0.3 ? pick(Object.keys(Core.items)) : "", stones = item ? 0 : 15 + Math.floor(Math.random() * 26);
+    const item = Math.random() < 0.3 ? pick(Core.drops) : "", stones = item ? 0 : 15 + Math.floor(Math.random() * 26);
     addLoot(m, stones, item);
     toast("得到 " + (item ? Core.items[item].name : stones + " 靈石"));
     return advance();
@@ -1023,7 +1113,7 @@ function render() {
   }
   invExpire();
   document.body.classList?.toggle("invaded", page === "quiz" && session?.mode === "inv");
-  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals, sect, feats, gear, board, chuan }[page] || home)();
+  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, dun: dungeons, end, mind, xinfa: manuals, sect, feats, gear, board, chuan, job: jobPage }[page] || home)();
   document.querySelectorAll("nav button, .tools [data-page]").forEach((b) => b.classList.toggle("active", b.dataset.page === (page === "filter" ? "home" : page)));
   document.querySelector("#nav").hidden = page === "quiz";
   bubbleRender();
@@ -1075,6 +1165,8 @@ function validate(b) {
     const v = b.invasion;
     if (!v || typeof v.id !== "string" || !count(v.at) || !count(v.deadline) || !Array.isArray(v.qids) || v.qids.some((x) => !bankMap.has(x)) || !Array.isArray(v.hit || []) || !Array.isArray(v.ok || []) || !["active", "won", "lost"].includes(v.status) || v.loot !== undefined && (!Array.isArray(v.loot) || v.loot.some((k) => !(k in Core.items)))) throw Error("入侵紀錄不合法");
   }
+  if (b.jobs !== undefined && (!b.jobs || typeof b.jobs !== "object" || Object.keys(b.jobs).some((k) => !(k in Core.JOBS)) || Object.values(b.jobs).some((j) => !j || !count(j.xp || 0) || j.pts !== undefined && !count(j.pts)))) throw Error("職業紀錄不合法");
+  if (b.vouchers !== undefined && (!Array.isArray(b.vouchers) || b.vouchers.length > Core.JOB.vouchers || b.vouchers.some((v) => !v || typeof v.id !== "string" || typeof v.name !== "string" || v.name.length > 12))) throw Error("兌換券紀錄不合法");
   if (b.retreat !== undefined && (!b.retreat || !count(b.retreat.n) || !count(b.retreat.at) || !count(b.retreat.best || 0))) throw Error("閉關紀錄不合法");
 }
 function toggle(a, v) {
@@ -1124,7 +1216,7 @@ document.addEventListener("click", (e) => {
     f = { cats: a === "weak" ? [v] : [], sources: ["board", "past"], y: "", t: "", range: a === "weak" ? "all" : v };
     go("filter");
   } else if (a === "trainmode") {
-    UI.mode = v === "ret" ? "ret" : "normal";
+    UI.mode = v === "ret" || v === "job" ? v : "normal";
     uiSave();
     render();
   } else if (a === "start" && UI.mode === "ret") {
@@ -1132,6 +1224,11 @@ document.addEventListener("click", (e) => {
     if (Core.retreatCount(s) === 0 && s.retreat?.n) toast("離開超過 15 分鐘，閉關重新計算");
     const list = Core.filter(bank, s, f), items = (f.from || f.to ? list.sort((x, y) => Core.qnum(x) - Core.qnum(y)) : Core.order(list, s)).slice(0, 200);
     if (items.length) begin("ret", items, {});
+  } else if (a === "start" && UI.mode === "job") {
+    const list = Core.filter(bank, s, f), items = f.from || f.to ? list.sort((x, y) => Core.qnum(x) - Core.qnum(y)) : Core.order(list, s);
+    if (items.length) begin("job", items, { job: jobOf(), n: 0 });
+  } else if (a === "jobpick") {
+    if (Core.JOBS[v]) { UI.job = v; uiSave(); render(); }
   } else if (a === "start") {
     const list = Core.filter(bank, s, f);
     session = { items: f.from || f.to ? list.sort((x, y) => Core.qnum(x) - Core.qnum(y)) : Core.order(list, s), i: 0, result: null };
@@ -1157,7 +1254,7 @@ document.addEventListener("click", (e) => {
       return go(session.items[session.i] ? "quiz" : "dun");
     }
     session.cut = null;
-    if (session.mode && session.mode !== "ret") {
+    if (session.mode && session.mode !== "ret" && session.mode !== "job") {
       if (nextStep() !== false) return;
     }
     view(nextIndex());
@@ -1317,7 +1414,13 @@ document.addEventListener("click", (e) => {
   } else if (a === "trib") {
     if (s.tribDay === Core.day(new Date())) return toast("渡劫一天一次，明日再來");
     const date = Core.day(new Date());
-    if (s.level < 8 && Core.xp(s) >= C.levels[s.level + 1] && Core.apply.tribStart(s, { date })) save("tribStart", { date }), begin("trib", Core.tribulation(bank, s), { to: s.level + 1, need: C.trib.need[s.level], lives: C.trib.lives, ok: 0, bad: 0 });
+    if (s.level < 8 && Core.xp(s) >= C.levels[s.level + 1] && Core.apply.tribStart(s, { date })) {
+      save("tribStart", { date });
+      // 避劫符：渡劫時自動使用，護體 +1
+      const ward = Core.bag(s).ward > 0 && Core.apply.use(s, { item: "ward" });
+      if (ward) save("use", { item: "ward" }), toast("避劫符生效：護體多一點");
+      begin("trib", Core.tribulation(bank, s), { to: s.level + 1, need: C.trib.need[s.level], lives: C.trib.lives + (ward ? 1 : 0), ok: 0, bad: 0 });
+    }
   } else if (a === "ret") {
     // 修行法門的閉關卡：到選擇修煉，預選閉關模式
     UI.mode = "ret";
@@ -1333,7 +1436,44 @@ document.addEventListener("click", (e) => {
     if (session?.mode === "dun") finish("離開" + dunOf(m.id).name, ["止步第 " + (m.floor + 1) + " 層。", m.log?.length ? "帶回：" + m.log.join("、") : "這趟沒有帶回寶物。"]);
     else if (session?.mode === "trib") finish("暫停渡劫", ["靈氣沒有損失，準備好了可以再渡一次。"]);
     else if (session?.mode === "inv") finish("暫時撤離", ["異獸還在山門外。時限內回來答完 " + Core.INVADE.need + " 題仍可擊退。"]);
+    else if (session?.mode === "job") { const j = m.job; finish("收工", [Core.JOBS[j].name + " Lv." + Core.jobLv(Core.jobs(s)[j].xp) + "。", jobStatus(j) + "。"]); }
     else if (session?.mode === "ret") finish("出關", ["這次連續作答 " + Core.retreatCount(s) + " 題。15 分鐘內回來可以接續。"]);
+  } else if (a === "jtab") {
+    if (Core.JOBS[v]) { UI.jobTab = v; uiSave(); arm = ""; render(); }
+  } else if (a === "jgo") {
+    if (Core.JOBS[v]) { UI.mode = "job"; UI.job = v; uiSave(); go("filter"); }
+  } else if (a === "jplant") {
+    const i = +v, name = (document.querySelector("#pn" + i)?.value || "").trim();
+    if (!name) return toast("先替靈植取個名字");
+    jobDo("plant", { slot: i, name, icon: radios("pi" + i), need: radios("pg" + i) }, "種下" + name);
+  } else if (a === "juproot") {
+    if (armed("u" + v)) jobDo("uproot", { slot: +v }, "剷除了");
+  } else if (a === "jharvest") {
+    const p = Core.jobs(s).plant.plots[+v];
+    jobDo("harvest", { slot: +v, key: crypto.randomUUID(), at: Date.now() }, p ? "收成：" + p.name + " 兌換券" : "");
+  } else if (a === "jbrew") {
+    const op = { rec: v, key: crypto.randomUUID() };
+    if (v === "custom") {
+      op.name = (document.querySelector("#dn")?.value || "").trim(); op.icon = radios("di"); op.need = radios("dg");
+      if (!op.name) return toast("先替丹藥取個名字");
+    }
+    jobDo("brew", op, "起爐");
+  } else if (a === "jquench") {
+    if (armed("q")) jobDo("quench", {}, "這爐丹棄了");
+  } else if (a === "jpour") {
+    const key = Core.jobs(s).dan.pot?.id;
+    if (key) { jobDo("pour", { key, at: Date.now() }); const l = Core.jobs(s).dan.last; if (l?.id === key) toast(l.ok ? "成丹：" + l.name : "炸爐了，得 " + Core.JOB.fail + " 靈石"); }
+  } else if (a === "jdraw") {
+    if (Core.jobs(s).fu.pts < (Core.JOB.fu[v] || Infinity)) return toast("符力不足");
+    jobDo("draw", { item: v }, "畫成" + Core.items[v].name);
+  } else if (a === "jsmith") {
+    if (Core.jobs(s).forge.pts < (Core.JOB.relics[v]?.cost || Infinity)) return toast("鍛造不足");
+    jobDo("smith", { relic: v }, "鑄成" + Core.JOB.relics[v].name);
+  } else if (a === "jsell") {
+    const price = Core.relicPrice(s, v);
+    jobDo("sell", { relic: v }, "賣得 " + price + " 靈石");
+  } else if (a === "jredeem") {
+    if (armed("r" + v)) jobDo("redeem", { key: v, at: Date.now() }, "兌現了，好好犒賞自己");
   } else if (a === "buy") {
     if (Core.apply.buy(s, { item: v })) {
       save("buy", { item: v });
@@ -1523,7 +1663,7 @@ async function sync(poll = false) {
   }
 }
 function captureForm() {
-  if (document.activeElement?.matches?.("textarea.note, .found input")) return true;
+  if (document.activeElement?.matches?.("textarea.note, .found input, .jobform input")) return true;
   if (page === "save" && $("#name") && (document.activeElement === $("#name") || $("#name").value !== s.profile.name || $("#root").value !== s.profile.root)) return true;
   return false;
 }

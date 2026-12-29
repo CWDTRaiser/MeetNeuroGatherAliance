@@ -23,7 +23,52 @@ const Core = (() => {
     shift: { name: '縮地符', price: 40, text: '作答時換一題' },
     heart: { name: '護心丹', price: 50, text: '下一次答錯不扣靈氣，天劫或秘境中也不扣護體' },
     qi: { name: '聚靈丹', price: 80, text: '接下來 5 次答對，靈氣加倍' },
+    // craft：只能由職業做出，坊市不賣、秘境與異獸不掉落
+    ward: { name: '避劫符', price: 0, craft: true, text: '渡劫時自動使用，護體多一點' },
   };
+  const drops = Object.keys(items).filter((k) => !items[k].craft);
+
+  // ── 職業：選一個工坊答題，答對推進該工坊；答錯不退進度 ──
+  const JOBS = {
+    plant: { name: '靈植師', hall: '靈田', verb: '照料靈田', text: '種下自訂的靈植，答對澆灌，收成兌換券犒賞自己' },
+    dan: { name: '煉丹師', hall: '丹房', verb: '看守丹爐', text: '答對添火，成丹率看這一爐的答對率' },
+    fu: { name: '符籙師', hall: '符堂', verb: '靜心畫符', text: '答對累積符力，畫出縮地符、天眼符、避劫符' },
+    forge: { name: '鑄器師', hall: '器閣', verb: '開爐鍛造', text: '答對累積鍛造，鑄成法器可換靈石' },
+  };
+  const JOB = {
+    lv: [0, 30, 100, 250, 500, 1000],            // 職業經驗（答對題數）門檻：Lv.1–6
+    grow: [20, 50, 100], plots: 3,               // 靈植所需答對題數；靈田最多 3 格（Lv.1 兩格、Lv.2 起三格）
+    pills: { qi: 30, heart: 40 }, fail: 15,      // 丹方所需答對題數；炸爐安慰 15 靈石
+    fu: { shift: 25, eye: 25, ward: 60 },        // 畫符所需符力
+    relics: { jade: { name: '玉佩', cost: 30, price: 50 }, bell: { name: '清心鈴', cost: 50, price: 90 }, mirror: { name: '照妖鏡', cost: 80, price: 150 }, sword: { name: '青鋒劍', cost: 120, price: 240 } },
+    icons: 12, vouchers: 100,
+  };
+  const jobs = (s) => {
+    const j = s.jobs ||= {};
+    j.plant ||= { xp: 0, plots: [null, null, null] }; j.dan ||= { xp: 0, pot: null }; j.fu ||= { xp: 0, pts: 0 }; j.forge ||= { xp: 0, pts: 0, relics: {} };
+    return j;
+  };
+  const jobLv = (xp) => JOB.lv.filter((t) => xp >= t).length;
+  const plotsOpen = (s) => Math.min(JOB.plots, jobLv(jobs(s).plant.xp) + 1);
+  const danRate = (s) => { const p = jobs(s).dan.pot; if (!p) return 0; const n = p.ok + p.bad; return Math.max(5, Math.min(100, (n ? Math.round(100 * p.ok / n) : 100) + 5 * (jobLv(s.jobs.dan.xp) - 1))); };
+  const relicPrice = (s, k) => Math.round(JOB.relics[k].price * (1 + 0.1 * (jobLv(jobs(s).forge.xp) - 1)));
+  const okName = (n) => typeof n === 'string' && n.trim().length >= 1 && n.trim().length <= 12;
+  const okIcon = (i) => Number.isInteger(i) && i >= 1 && i <= JOB.icons;
+  function work(s, job, correct) {
+    const j = jobs(s)[job];
+    if (job === 'dan' && j.pot && j.pot.ok < j.pot.need) correct ? j.pot.ok++ : j.pot.bad++;
+    if (!correct) return;
+    j.xp++;
+    if (job === 'plant') j.plots.forEach((p) => { if (p && p.got < p.need) p.got++; });
+    if (job === 'fu' || job === 'forge') j.pts++;
+  }
+  function voucher(s, v) {
+    const list = s.vouchers ||= [];
+    if (list.some((x) => x.id === v.id)) return false;
+    list.push(v);
+    while (list.length > JOB.vouchers) { const i = list.findIndex((x) => x.used); if (i < 0) break; list.splice(i, 1); }
+    return true;
+  }
   // 秘境：[代碼, 名稱, 科別（空陣列＝全科）, 開放境界, 年度（古戰場）]
   const duns = [
     ['blood', '血河谷', ['vasc'], 0], ['thunder', '雷音洞', ['epi'], 0], ['wood', '顫木林', ['move'], 0], ['maze', '百骸迷宮', ['loc'], 0],
@@ -167,7 +212,7 @@ const Core = (() => {
   const total = r => (r?.right || 0) + (r?.wrong || 0);
   // boon：緊急任務等非答題來源的靈氣增減（不會跌破目前境界的門檻）
   const xp = s => Math.max(C.levels[s.level], Object.values(s.events).reduce((a, e) => a + e.delta, 0) + (s.boon || 0));
-  const bag = s => (s.bag ||= { eye: 0, shift: 0, heart: 0, qi: 0 });
+  const bag = s => { const b = s.bag ||= {}; for (const k in items) b[k] ??= 0; return b; };
   const buffs = s => (s.buffs ||= { qi: 0, heart: 0 });
   const retreatLevel = n => Math.min(C.ret.max, Math.floor(n / C.ret.every));
   // 閉關中斷超過 keep 就從頭算
@@ -194,6 +239,7 @@ const Core = (() => {
       if (buffs(s).heart > 0) { delta = 0; s.buffs.heart--; shield = true; }
       r.wrong++; r.streak = 0; r.due = t;
     }
+    if (opt.job && Object.hasOwn(JOBS, opt.job)) work(s, opt.job, correct);
     const inv = s.invasion;
     if (opt.inv && inv && inv.id === opt.inv && inv.status === 'active' && +now <= inv.deadline && inv.qids.includes(q.id) && !inv.hit?.includes(q.id)) {
       inv.hit = [...(inv.hit || []), q.id];
@@ -271,6 +317,8 @@ const Core = (() => {
     for (let [id, m] of Object.entries(b.marks)) s.marks[id] = { ...s.marks[id], ...m };
     if (b.clears) { s.clears = { ...a.clears }; for (const [k, n] of Object.entries(b.clears)) s.clears[k] = Math.max(s.clears[k] || 0, n); }
     if (b.owned) s.owned = { ...a.owned, ...b.owned };
+    if (b.jobs && !a.jobs) s.jobs = b.jobs;
+    if (b.vouchers && !a.vouchers) s.vouchers = b.vouchers;
     if (b.retreat) s.retreat = { ...(a.retreat || { n: 0, at: 0 }), best: Math.max(a.retreat?.best || 0, b.retreat.best || 0) };
     return s;
   }
@@ -307,7 +355,7 @@ const Core = (() => {
       const v = s.invasion;
       if (!v || v.id !== id || v.status !== 'active' || (v.hit?.length || 0) < INVADE.need) return false;
       // 答對一題得三分之一：全對才拿滿 150 靈氣、150 靈石、3 件道具；全錯也算擊退但沒有獎勵
-      const r = seeded(id), keys = Object.keys(items), k = Math.min(INVADE.need, v.ok?.length || 0);
+      const r = seeded(id), keys = drops, k = Math.min(INVADE.need, v.ok?.length || 0);
       v.status = 'won'; v.loot = []; v.reward = invReward(k);
       s.boon = (s.boon || 0) + v.reward.qi; s.wallet = (s.wallet || 0) + v.reward.stones;
       for (let i = 0; i < v.reward.items; i++) { const k = keys[Math.floor(r() * keys.length)]; bag(s)[k]++; v.loot.push(k); }
@@ -401,9 +449,71 @@ const Core = (() => {
       if (!p || s.level < p.level || (s.sect.rank || 0) < p.rank) return false;
       s.sect.post = post; return true;
     },
+    // ── 職業 ──
+    plant(s, { slot, name, icon, need }) {
+      const j = jobs(s).plant;
+      if (!Number.isInteger(slot) || slot < 0 || slot >= plotsOpen(s) || j.plots[slot] || !okName(name) || !okIcon(icon) || !JOB.grow.includes(need)) return false;
+      j.plots[slot] = { name: name.trim(), icon, need, got: 0 };
+      return true;
+    },
+    uproot(s, { slot }) { const j = jobs(s).plant; if (!Number.isInteger(slot) || !j.plots[slot]) return false; j.plots[slot] = null; return true; },
+    // key：兌換券、丹爐的編號（不用 id，op 本身的 id 另有用途）
+    harvest(s, { slot, key, at }) {
+      const j = jobs(s).plant, p = Number.isInteger(slot) && j.plots[slot];
+      if (!p || p.got < p.need || !/^[a-z0-9-]{6,40}$/.test(key || '') || !Number.isSafeInteger(at)) return false;
+      if (!voucher(s, { id: key, name: p.name, icon: p.icon, from: 'plant', at })) return false;
+      j.plots[slot] = null;
+      return true;
+    },
+    brew(s, { rec, name, icon, need, key }) {
+      const j = jobs(s).dan, id = key;
+      if (j.pot || !/^[a-z0-9-]{6,40}$/.test(id || '')) return false;
+      if (Object.hasOwn(JOB.pills, rec)) j.pot = { id, rec, need: JOB.pills[rec], ok: 0, bad: 0 };
+      else if (rec === 'custom' && okName(name) && okIcon(icon) && JOB.grow.includes(need)) j.pot = { id, rec, name: name.trim(), icon, need, ok: 0, bad: 0 };
+      else return false;
+      return true;
+    },
+    quench(s) { const j = jobs(s).dan; if (!j.pot) return false; j.pot = null; return true; },
+    // 開爐：以爐號為種子擲成丹率，重播結果相同
+    pour(s, { key: id, at }) {
+      const j = jobs(s).dan, p = j.pot;
+      if (!p || p.id !== id || p.ok < p.need || !Number.isSafeInteger(at)) return false;
+      const rate = danRate(s), ok = seeded(id)() * 100 < rate;
+      if (ok && p.rec === 'custom') voucher(s, { id, name: p.name, icon: p.icon, from: 'dan', at });
+      else if (ok) bag(s)[p.rec]++;
+      else s.wallet = (s.wallet || 0) + JOB.fail;
+      j.last = { id, ok, rate, name: p.rec === 'custom' ? p.name : items[p.rec].name };
+      j.pot = null;
+      return true;
+    },
+    draw(s, { item }) {
+      const j = jobs(s).fu, cost = Object.hasOwn(JOB.fu, item) && JOB.fu[item];
+      if (!cost || j.pts < cost) return false;
+      j.pts -= cost; bag(s)[item]++;
+      return true;
+    },
+    smith(s, { relic }) {
+      const j = jobs(s).forge, r = Object.hasOwn(JOB.relics, relic) && JOB.relics[relic];
+      if (!r || j.pts < r.cost) return false;
+      j.pts -= r.cost; j.relics[relic] = (j.relics[relic] || 0) + 1;
+      return true;
+    },
+    sell(s, { relic }) {
+      const j = jobs(s).forge;
+      if (!Object.hasOwn(JOB.relics, relic) || !(j.relics[relic] > 0)) return false;
+      j.relics[relic]--; s.wallet = (s.wallet || 0) + relicPrice(s, relic);
+      return true;
+    },
+    // 兌換券是現實中的犒賞：兌現後留紀錄，不能交易
+    redeem(s, { key: id, at }) {
+      const v = s.vouchers?.find((x) => x.id === id);
+      if (!v || v.used || !Number.isSafeInteger(at) || at <= 0) return false;
+      v.used = at;
+      return true;
+    },
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
-  return { qnum, stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+  return { JOBS, JOB, jobs, jobLv, plotsOpen, danRate, relicPrice, drops, qnum, stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
