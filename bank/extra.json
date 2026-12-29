@@ -130,7 +130,10 @@
 "r": "Nelson Textbook of Pediatrics 22e：Status Epilepticus – Nonconvulsive",
 "u": "https://pubmed.ncbi.nlm.nih.gov/?term=nonconvulsive+status+epilepticus+children+EEG",
 "k": "past",
-"src": "105 年兒專第 60 題"
+"src": "105 年兒專第 60 題",
+"tp": [
+"eeg"
+]
 },
 {
 "id": "p105-61",
@@ -453,7 +456,10 @@
 "r": "Nelson Textbook of Pediatrics 22e：Guillain-Barré Syndrome – Treatment",
 "u": "https://pubmed.ncbi.nlm.nih.gov/?term=Guillain-Barre+syndrome+corticosteroids+ineffective+IVIG",
 "k": "past",
-"src": "108 年兒專第 69 題"
+"src": "108 年兒專第 69 題",
+"tp": [
+"gbs"
+]
 },
 {
 "id": "p108-70",
@@ -624,7 +630,10 @@
 "r": "Nelson Textbook of Pediatrics 22e：Guillain-Barré Syndrome",
 "u": "https://pubmed.ncbi.nlm.nih.gov/?term=Guillain-Barre+ascending+weakness+lower+limbs+first",
 "k": "past",
-"src": "109 年兒專第 79 題"
+"src": "109 年兒專第 79 題",
+"tp": [
+"gbs"
+]
 },
 {
 "id": "p109-80",
@@ -909,7 +918,10 @@
 "r": "Nelson Textbook of Pediatrics 22e：Guillain-Barré Syndrome",
 "u": "https://pubmed.ncbi.nlm.nih.gov/?term=Guillain-Barre+syndrome+children+clinical+features+Miller+Fisher",
 "k": "past",
-"src": "112 年兒專第 15 題"
+"src": "112 年兒專第 15 題",
+"tp": [
+"gbs"
+]
 },
 {
 "id": "p113-14",

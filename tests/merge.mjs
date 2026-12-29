@@ -212,4 +212,8 @@ assert.equal(old.wallet,Core.C.stones.first);
   const t=Core.fresh(), F={cats:[],sources:['board'],y:'115',t:'A',range:'all',from:5,to:18};
   assert.equal(Core.filter(B,t,F).length,14); assert.equal(Core.qnum({id:'b112AII25'}),25);
   assert.equal(Core.filter(B,t,{...F,y:''}).length,21); assert.equal(Core.filter(B,t,{...F,from:'',to:3}).length,3); }
-console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe, demons, manuals, sect & daily, custom sect, achievements, invasion, daily tribulation, number range');
+// 指定主題（多選＝任一符合）
+{ const B=[{id:'b1A1',k:'board',y:110,t:'A',c:'nm',d:1,tp:['mg']},{id:'b1A2',k:'board',y:110,t:'A',c:'epi',d:1,tp:['lgs','eeg']},{id:'b1A3',k:'board',y:110,t:'A',c:'epi',d:1}];
+  const t=Core.fresh(), F={cats:[],sources:['board'],y:'',t:'',range:'all'};
+  assert.equal(Core.filter(B,t,{...F,tp:['mg']}).length,1); assert.equal(Core.filter(B,t,{...F,tp:['mg','eeg']}).length,2); assert.equal(Core.filter(B,t,{...F,tp:[]}).length,3); assert.equal(Core.filter(B,t,F).length,3); }
+console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe, demons, manuals, sect & daily, custom sect, achievements, invasion, daily tribulation, number range, topics');

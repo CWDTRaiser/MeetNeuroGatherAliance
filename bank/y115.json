@@ -921,7 +921,10 @@
 "t": "A",
 "src": "115 年神專 A 第 42 題",
 "lb": "Pompe：GAA 活性",
-"xh": "<p>近端無力、早期呼吸肌受影響（平躺時 FVC 下降超過 20%，代表橫膈無力）、CK 輕度上升、EMG 在脊旁肌有大量纖維顫動且無肌強直，強烈提示晚發型 Pompe 病，下一步是乾血片或白血球的酸性 α-葡萄糖苷酶（GAA）活性檢測，確診後再做基因與酵素補充。DM1 會有肌強直放電；重症肌無力題目已否認眼與延腦症狀；ragged-red fiber 是粒線體肌病變。</p>"
+"xh": "<p>近端無力、早期呼吸肌受影響（平躺時 FVC 下降超過 20%，代表橫膈無力）、CK 輕度上升、EMG 在脊旁肌有大量纖維顫動且無肌強直，強烈提示晚發型 Pompe 病，下一步是乾血片或白血球的酸性 α-葡萄糖苷酶（GAA）活性檢測，確診後再做基因與酵素補充。DM1 會有肌強直放電；重症肌無力題目已否認眼與延腦症狀；ragged-red fiber 是粒線體肌病變。</p>",
+"tp": [
+"metamyo"
+]
 },
 {
 "id": "b115A43",
@@ -1295,7 +1298,10 @@
 "t": "A",
 "src": "115 年神專 A 第 59 題",
 "lb": "FVC、MIP 持續下降",
-"xh": "<p>GBS 病人插管時機應依床邊呼吸功能的趨勢：FVC < 20 mL/kg、MIP 弱於 −30 cmH2O、MEP < 40 cmH2O，或快速下降（「20/30/40 規則」），EAN/PNS 指引也建議規律監測。PaCO2 上升出現得太晚，不應作為篩檢；臉部雙側麻痺、輕度代謝性鹼中毒與心搏過速本身都不是插管指標，不過延腦無力、無法清痰時需提早插管。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/37814552/\" target=\"_blank\" rel=\"noopener noreferrer\">EAN/PNS GBS 指引</a></p>"
+"xh": "<p>GBS 病人插管時機應依床邊呼吸功能的趨勢：FVC < 20 mL/kg、MIP 弱於 −30 cmH2O、MEP < 40 cmH2O，或快速下降（「20/30/40 規則」），EAN/PNS 指引也建議規律監測。PaCO2 上升出現得太晚，不應作為篩檢；臉部雙側麻痺、輕度代謝性鹼中毒與心搏過速本身都不是插管指標，不過延腦無力、無法清痰時需提早插管。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/37814552/\" target=\"_blank\" rel=\"noopener noreferrer\">EAN/PNS GBS 指引</a></p>",
+"tp": [
+"gbs"
+]
 },
 {
 "id": "b115A60",
@@ -1361,7 +1367,10 @@
 "t": "A",
 "src": "115 年神專 A 第 62 題",
 "lb": "感覺異常需兩條神經",
-"xh": "<p>2021 EAN/PNS 標準：典型 CIDP 需要至少<strong>兩條</strong>神經符合感覺傳導異常，遠端型 CIDP 等變異型的要求不同，故 B 最不適當。A：兩條運動神經符合為 CIDP，只有一條為 possible；C：至少測單側正中、尺（肘下刺激）、腓（腓骨頭下）、脛神經；D：肘部尺神經與膝部腓神經易受壓迫，不列入；E：傳導速度低於正常下限 30% 以上、兩條神經，是強烈支持脫髓鞘的條件之一。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/34327760/\" target=\"_blank\" rel=\"noopener noreferrer\">EAN/PNS CIDP 指引</a></p>"
+"xh": "<p>2021 EAN/PNS 標準：典型 CIDP 需要至少<strong>兩條</strong>神經符合感覺傳導異常，遠端型 CIDP 等變異型的要求不同，故 B 最不適當。A：兩條運動神經符合為 CIDP，只有一條為 possible；C：至少測單側正中、尺（肘下刺激）、腓（腓骨頭下）、脛神經；D：肘部尺神經與膝部腓神經易受壓迫，不列入；E：傳導速度低於正常下限 30% 以上、兩條神經，是強烈支持脫髓鞘的條件之一。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/34327760/\" target=\"_blank\" rel=\"noopener noreferrer\">EAN/PNS CIDP 指引</a></p>",
+"tp": [
+"gbs"
+]
 },
 {
 "id": "b115A63",
@@ -1383,7 +1392,10 @@
 "t": "A",
 "src": "115 年神專 A 第 63 題",
 "lb": "C. jejuni 多為軸突型",
-"xh": "<p>Campylobacter jejuni 是 GBS 最常見的前驅細菌感染，但主要與<strong>軸突型</strong>（AMAN、抗 GM1/GD1a 抗體）相關，不是脫髓鞘型，故 D 最不適當。GBS 感覺症狀通常輕微；第一週腦脊髓液蛋白可正常；早期最常見的電學異常是 H 反射消失與 F 波消失或延遲；血漿置換在發病兩週內開始效益最大（四週內仍有效）。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.2096（C. jejuni 與 AMAN 相關）</p>"
+"xh": "<p>Campylobacter jejuni 是 GBS 最常見的前驅細菌感染，但主要與<strong>軸突型</strong>（AMAN、抗 GM1/GD1a 抗體）相關，不是脫髓鞘型，故 D 最不適當。GBS 感覺症狀通常輕微；第一週腦脊髓液蛋白可正常；早期最常見的電學異常是 H 反射消失與 F 波消失或延遲；血漿置換在發病兩週內開始效益最大（四週內仍有效）。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.2096（C. jejuni 與 AMAN 相關）</p>",
+"tp": [
+"gbs"
+]
 },
 {
 "id": "b115A64",
@@ -1405,7 +1417,10 @@
 "t": "A",
 "src": "115 年神專 A 第 64 題",
 "lb": "原答有誤",
-"xh": "<p class=\"caution\"><strong>判讀提醒　原答與題意不符</strong></p><p>Pompe 病是<strong>體染色體隱性</strong>、溶小體<strong>酸性 α-葡萄糖苷酶</strong>（acid maltase，GAA）缺乏；α-galactosidase 缺乏是 Fabry 病。所以 A 是錯誤敘述，在「何者正確」的題目中不能選。B（典型嬰兒型：全身無力、低張、心臟肥大、肝腫大）、C（青少年型似肢帶型肌失養，呼吸肌易受影響）、D（CK 中度上升，成人可正常）、E（乾血片酵素活性為篩檢）都正確。</p><p><strong>補充</strong>　原卷答案為 A，較可能是題目原意為「何者錯誤（FALSE）」而題幹誤植為 TRUE。若照題幹作答，沒有唯一正解。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.2230（Pompe 為體染色體隱性、溶小體 α-glucosidase 缺乏）</p>"
+"xh": "<p class=\"caution\"><strong>判讀提醒　原答與題意不符</strong></p><p>Pompe 病是<strong>體染色體隱性</strong>、溶小體<strong>酸性 α-葡萄糖苷酶</strong>（acid maltase，GAA）缺乏；α-galactosidase 缺乏是 Fabry 病。所以 A 是錯誤敘述，在「何者正確」的題目中不能選。B（典型嬰兒型：全身無力、低張、心臟肥大、肝腫大）、C（青少年型似肢帶型肌失養，呼吸肌易受影響）、D（CK 中度上升，成人可正常）、E（乾血片酵素活性為篩檢）都正確。</p><p><strong>補充</strong>　原卷答案為 A，較可能是題目原意為「何者錯誤（FALSE）」而題幹誤植為 TRUE。若照題幹作答，沒有唯一正解。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.2230（Pompe 為體染色體隱性、溶小體 α-glucosidase 缺乏）</p>",
+"tp": [
+"metamyo"
+]
 },
 {
 "id": "b115A65",
@@ -1471,7 +1486,10 @@
 "t": "A",
 "src": "115 年神專 A 第 67 題",
 "lb": "空腹運動症狀加重",
-"xh": "<p>脂肪酸代謝異常（如 CPT2 缺乏）的病人在長時間耐力運動、空腹、寒冷或感染時症狀加重，因為這些情況下肌肉更依賴脂肪酸，E 對。運動前幾分鐘主要用肝醣（高強度短時間），30–40 分鐘以上的耐力運動才改以脂肪酸為主，所以 A、B、D 的時間與能量來源都說反了；肝醣代謝異常的人反而最怕短時間高強度運動（如舉重），C 錯。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.389（脂肪酸代謝異常者空腹運動症狀加重）</p>"
+"xh": "<p>脂肪酸代謝異常（如 CPT2 缺乏）的病人在長時間耐力運動、空腹、寒冷或感染時症狀加重，因為這些情況下肌肉更依賴脂肪酸，E 對。運動前幾分鐘主要用肝醣（高強度短時間），30–40 分鐘以上的耐力運動才改以脂肪酸為主，所以 A、B、D 的時間與能量來源都說反了；肝醣代謝異常的人反而最怕短時間高強度運動（如舉重），C 錯。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.389（脂肪酸代謝異常者空腹運動症狀加重）</p>",
+"tp": [
+"metamyo"
+]
 },
 {
 "id": "b115A68",
@@ -1537,7 +1555,10 @@
 "t": "A",
 "src": "115 年神專 A 第 70 題",
 "lb": "Anti-NF155 IgG4",
-"xh": "<p>年輕到中年男性、遠端為主的脫髓鞘多神經根病變，合併粗大的動作性震顫、感覺性失調、腦脊髓液蛋白很高、IVIG 反應差，是 anti-neurofascin 155 IgG4 結節病變（autoimmune nodopathy）的典型表現，治療以 rituximab 效果較好。Anti-CNTN1 多為急性發病、年紀較大、可合併腎病症候群；anti-NF186／泛 neurofascin 可很嚴重；IgM anti-GM1 是多灶性運動神經病變。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/39671536/\" target=\"_blank\" rel=\"noopener noreferrer\">Autoimmune nodopathy 回顧</a></p>"
+"xh": "<p>年輕到中年男性、遠端為主的脫髓鞘多神經根病變，合併粗大的動作性震顫、感覺性失調、腦脊髓液蛋白很高、IVIG 反應差，是 anti-neurofascin 155 IgG4 結節病變（autoimmune nodopathy）的典型表現，治療以 rituximab 效果較好。Anti-CNTN1 多為急性發病、年紀較大、可合併腎病症候群；anti-NF186／泛 neurofascin 可很嚴重；IgM anti-GM1 是多灶性運動神經病變。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/39671536/\" target=\"_blank\" rel=\"noopener noreferrer\">Autoimmune nodopathy 回顧</a></p>",
+"tp": [
+"ataxia"
+]
 },
 {
 "id": "b115A71",
@@ -1757,7 +1778,10 @@
 "t": "A",
 "src": "115 年神專 A 第 80 題",
 "lb": "抑制補體 C5",
-"xh": "<p>Ravulizumab 是長效抗 C5 單株抗體（eculizumab 的改良版），阻止 C5 分裂，阻斷膜攻擊複合物形成，用於 AChR 抗體陽性全身型重症肌無力，E 對。CD19 是 inebilizumab；FcRn 阻斷是 efgartigimod、rozanolixizumab；CD20 是 rituximab；IL-6 受體是 satralizumab、tocilizumab。</p><p><strong>補充</strong>　使用補體抑制劑前要施打腦膜炎雙球菌疫苗。</p>"
+"xh": "<p>Ravulizumab 是長效抗 C5 單株抗體（eculizumab 的改良版），阻止 C5 分裂，阻斷膜攻擊複合物形成，用於 AChR 抗體陽性全身型重症肌無力，E 對。CD19 是 inebilizumab；FcRn 阻斷是 efgartigimod、rozanolixizumab；CD20 是 rituximab；IL-6 受體是 satralizumab、tocilizumab。</p><p><strong>補充</strong>　使用補體抑制劑前要施打腦膜炎雙球菌疫苗。</p>",
+"tp": [
+"mg"
+]
 },
 {
 "id": "b115A81",
@@ -2241,7 +2265,11 @@
 "t": "A",
 "src": "115 年神專 A 第 102 題",
 "lb": "RT-QuIC 高特異",
-"xh": "<p>腦脊髓液 RT-QuIC 對朊病毒病的特異度接近 100%，敏感度約九成，陽性搭配快速進行的失智、肌躍與 DWI 皮質緞帶加上尾核殼核高訊號，即可診斷可能（probable）散發型 CJD，C 對。週期性尖波敏感度只有約六成，沒有也不能排除；14-3-3 偽陰性不少；生前診斷不需腦切片；DWI 皮質緞帶是診斷標準的一部分。</p><p class=\"srcline\"><strong>教科書核對</strong>　Adams & Victor 12th PDF p.778（RT-QuIC 取代 14-3-3）</p>"
+"xh": "<p>腦脊髓液 RT-QuIC 對朊病毒病的特異度接近 100%，敏感度約九成，陽性搭配快速進行的失智、肌躍與 DWI 皮質緞帶加上尾核殼核高訊號，即可診斷可能（probable）散發型 CJD，C 對。週期性尖波敏感度只有約六成，沒有也不能排除；14-3-3 偽陰性不少；生前診斷不需腦切片；DWI 皮質緞帶是診斷標準的一部分。</p><p class=\"srcline\"><strong>教科書核對</strong>　Adams & Victor 12th PDF p.778（RT-QuIC 取代 14-3-3）</p>",
+"tp": [
+"eeg",
+"ataxia"
+]
 },
 {
 "id": "b115A103",
@@ -2835,7 +2863,10 @@
 "t": "A",
 "src": "115 年神專 A 第 129 題",
 "lb": "VNS 可用於 LGS",
-"xh": "<p>LGS 屬全面性與多灶性的抗藥性癲癇，正是迷走神經刺激的適應症之一，胼胝體切開術也常用來減少跌倒發作，故 D 錯。LGS 在兒童期發病、有多種發作型態（強直發作為特徵）；EEG 為全面性慢棘慢波（< 2.5 Hz）與睡眠中的陣發性快波；cannabidiol、rufinamide、clobazam、fenfluramine 都可使用；常合併智能與行為問題。</p>"
+"xh": "<p>LGS 屬全面性與多灶性的抗藥性癲癇，正是迷走神經刺激的適應症之一，胼胝體切開術也常用來減少跌倒發作，故 D 錯。LGS 在兒童期發病、有多種發作型態（強直發作為特徵）；EEG 為全面性慢棘慢波（< 2.5 Hz）與睡眠中的陣發性快波；cannabidiol、rufinamide、clobazam、fenfluramine 都可使用；常合併智能與行為問題。</p>",
+"tp": [
+"lgs"
+]
 },
 {
 "id": "b115A130",
@@ -3033,7 +3064,10 @@
 "t": "A",
 "src": "115 年神專 A 第 138 題",
 "lb": "視丘網狀核",
-"xh": "<p>睡眠紡錘波（11–16 Hz）由 GABA 性的視丘網狀核與視丘皮質中繼神經元之間反覆的抑制–反彈興奮產生，再經視丘皮質投射到皮質，所以頭皮中央區最明顯。海馬產生 sharp-wave ripple；基底前腦、中縫核與視交叉上核分別調控清醒、REM 與晝夜節律。</p>"
+"xh": "<p>睡眠紡錘波（11–16 Hz）由 GABA 性的視丘網狀核與視丘皮質中繼神經元之間反覆的抑制–反彈興奮產生，再經視丘皮質投射到皮質，所以頭皮中央區最明顯。海馬產生 sharp-wave ripple；基底前腦、中縫核與視交叉上核分別調控清醒、REM 與晝夜節律。</p>",
+"tp": [
+"eeg"
+]
 },
 {
 "id": "b115A139",
@@ -3077,7 +3111,10 @@
 "t": "A",
 "src": "115 年神專 A 第 140 題",
 "lb": "Pompe 是肌病變型 MUAP",
-"xh": "<p>Pompe 病（晚發型）是肌病變，近端肌與脊旁肌的 MUAP 典型為小振幅、短時程、多相，並可見肌強直放電、纖維顫動與複雜重複放電，尤其脊旁肌；大振幅、長時程、多相是慢性神經性變化，故 D 錯。ALS 是活化差與徵召減少；顏面肌躍可見於橋腦病灶、GBS 與貝爾麻痺後期；IBM 常見明顯去神經電位。</p>"
+"xh": "<p>Pompe 病（晚發型）是肌病變，近端肌與脊旁肌的 MUAP 典型為小振幅、短時程、多相，並可見肌強直放電、纖維顫動與複雜重複放電，尤其脊旁肌；大振幅、長時程、多相是慢性神經性變化，故 D 錯。ALS 是活化差與徵召減少；顏面肌躍可見於橋腦病灶、GBS 與貝爾麻痺後期；IBM 常見明顯去神經電位。</p>",
+"tp": [
+"metamyo"
+]
 },
 {
 "id": "b115A141",
@@ -3121,7 +3158,10 @@
 "t": "A",
 "src": "115 年神專 A 第 142 題",
 "lb": "兩條神經確定傳導阻滯",
-"xh": "<p>2021 EAN/PNS 標準中，強烈支持脫髓鞘的條件包括：兩條神經的運動傳導阻滯（近端/遠端 CMAP 振幅下降 ≥ 30%，遠端 CMAP ≥ 20% LLN），或一條神經傳導阻滯加上另一神經另一項脫髓鞘參數，D 對。速度只要兩條神經低於 LLN 30% 以上，不需全部神經；遠端潛期需超過 ULN 50% 以上；感覺傳導正常不是脫髓鞘條件；F 波延遲需 ≥ 20%（CMAP 低時 ≥ 50%）且兩條神經即可。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/34327760/\" target=\"_blank\" rel=\"noopener noreferrer\">EAN/PNS CIDP 指引</a></p>"
+"xh": "<p>2021 EAN/PNS 標準中，強烈支持脫髓鞘的條件包括：兩條神經的運動傳導阻滯（近端/遠端 CMAP 振幅下降 ≥ 30%，遠端 CMAP ≥ 20% LLN），或一條神經傳導阻滯加上另一神經另一項脫髓鞘參數，D 對。速度只要兩條神經低於 LLN 30% 以上，不需全部神經；遠端潛期需超過 ULN 50% 以上；感覺傳導正常不是脫髓鞘條件；F 波延遲需 ≥ 20%（CMAP 低時 ≥ 50%）且兩條神經即可。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/34327760/\" target=\"_blank\" rel=\"noopener noreferrer\">EAN/PNS CIDP 指引</a></p>",
+"tp": [
+"gbs"
+]
 },
 {
 "id": "b115A143",

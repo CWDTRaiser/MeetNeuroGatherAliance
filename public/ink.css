@@ -429,3 +429,5 @@ button.link{border:0;background:none;padding:0 2px;color:var(--muted);font-size:
 [data-theme=dark] .dm-msg{background:#2b2924}[data-theme=dark] .dm-msg.mine{background:#3d2522}
 /* 題號範圍 */
 .num-range{align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:6px 0}.num-range input{width:4.2em;text-align:center;padding:6px 4px}.num-range button{padding:5px 12px}
+/* 指定主題 */
+.topic-g{margin:4px 0 8px}.topic-g>small{display:block;color:var(--muted);font-size:.78rem;margin:2px 0 4px}.chips button small{margin-left:5px;color:var(--muted);font-size:.78rem}

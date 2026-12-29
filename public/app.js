@@ -99,6 +99,16 @@ function resumable() {
 function resumePage() {
   return session?.mode === "dun" && !session.items[session.i] ? "dun" : "quiz";
 }
+// 指定主題：題目的 tp 由 scripts/tag_topics.py 依題幹與詳解標題標註（多選＝任一符合）
+const TOPIC_GROUPS = [
+  ["疾病", [["mg", "MG／肌無力症候群"], ["gbs", "GBS／CIDP"], ["lgs", "Lennox–Gastaut（LGS）"]]],
+  ["主題", [["channel", "離子通道病"], ["metamyo", "代謝性肌病"], ["ataxia", "後天性運動失調"]]],
+  ["題目形式", [["eeg", "腦波題"], ["img", "影像題"]]],
+];
+function topicChips() {
+  const sel = f.tp || [], n = (k) => bank.filter((q) => q.tp?.includes(k) && f.sources.includes(q.k)).length;
+  return `<div class="label">主題（未選＝不限，可多選）</div>${TOPIC_GROUPS.map(([g, list]) => `<div class="topic-g"><small>${g}</small><div class="chips">${list.map(([k, name]) => btn(`${name}<small>${n(k)}</small>`, "topic:" + k, sel.includes(k) ? "active" : "")).join("")}</div></div>`).join("")}`;
+}
 // 指定題號範圍：選定年度與題型後出現，例如 115 年 A 第 5–18 題；有範圍時依題號順序出題
 function numRange() {
   if (!f.y || !f.t) return `<div class="label">題號範圍</div><p class="muted">先選年度與題型，就能指定第幾題到第幾題。</p>`;
@@ -126,7 +136,7 @@ globalThis.document?.addEventListener?.("input", (e) => { if (ready && page === 
 function filters() {
   let count = Core.filter(bank, s, f).length;
   const ret = UI.mode === "ret";
-  return panel(`<h2>選擇修煉</h2><div class="label">修煉方式</div><div class="chips">${btn("一般修煉", "trainmode:normal", ret ? "" : "active")}${btn("閉關", "trainmode:ret", ret ? "active" : "")}</div>${ret ? `<p class="muted">閉關：連續作答（對錯都算），靈氣加成隨連續題數提高，最多 200 題；離開超過 15 分鐘重新計算。傳音浮球閉關中隱藏。</p>` : ""}${resumable() ? btn("繼續" + modeName() + (session.items[session.i] ? " · 第 " + (session.i + 1) + " 題" : ""), "go:" + resumePage(), "full") : ""}<div class="label">題源</div>${options([["board", "神專考古"], ["past", "兒專"]], f.sources, "source")}<div class="label">科別（未選＝全部）</div>${options(Object.entries(cats), f.cats, "cat")}<div class="label">範圍</div>${options([["new", "沒做過"], ["due", "到期複習"], ["wrong", "錯題"], ["star", "珍藏"], ["doubt", "存疑"], ["all", "全部"]], f.range, "range")}<div class="label">年度 · 僅神專</div>${options([["", "不限"], ...Array.from({ length: 6 }, (_, i) => [String(110 + i), String(110 + i)])], f.y, "year")}<div class="label">題型 · 僅神專</div>${options([["", "不限"], ["A", "A"], ["AII", "AⅡ"], ["C", "C"], ["K", "K"]], f.t, "type")}${numRange()}${countLine(count, ret)}`);
+  return panel(`<h2>選擇修煉</h2><div class="label">修煉方式</div><div class="chips">${btn("一般修煉", "trainmode:normal", ret ? "" : "active")}${btn("閉關", "trainmode:ret", ret ? "active" : "")}</div>${ret ? `<p class="muted">閉關：連續作答（對錯都算），靈氣加成隨連續題數提高，最多 200 題；離開超過 15 分鐘重新計算。傳音浮球閉關中隱藏。</p>` : ""}${resumable() ? btn("繼續" + modeName() + (session.items[session.i] ? " · 第 " + (session.i + 1) + " 題" : ""), "go:" + resumePage(), "full") : ""}<div class="label">題源</div>${options([["board", "神專考古"], ["past", "兒專"]], f.sources, "source")}<div class="label">科別（未選＝全部）</div>${options(Object.entries(cats), f.cats, "cat")}${topicChips()}<div class="label">範圍</div>${options([["new", "沒做過"], ["due", "到期複習"], ["wrong", "錯題"], ["star", "珍藏"], ["doubt", "存疑"], ["all", "全部"]], f.range, "range")}<div class="label">年度 · 僅神專</div>${options([["", "不限"], ...Array.from({ length: 6 }, (_, i) => [String(110 + i), String(110 + i)])], f.y, "year")}<div class="label">題型 · 僅神專</div>${options([["", "不限"], ["A", "A"], ["AII", "AⅡ"], ["C", "C"], ["K", "K"]], f.t, "type")}${numRange()}${countLine(count, ret)}`);
 }
 // 詳解 HTML 只留安全標籤：段落、粗體、清單、表格、https 連結
 function richText(html) {
@@ -1082,6 +1092,10 @@ document.addEventListener("click", (e) => {
     render();
   } else if (a === "range") {
     f.range = v;
+    render();
+  } else if (a === "topic") {
+    const tp = f.tp || [];
+    f.tp = tp.includes(v) ? tp.filter((x) => x !== v) : [...tp, v];
     render();
   } else if (a === "numclear") {
     f.from = f.to = "";

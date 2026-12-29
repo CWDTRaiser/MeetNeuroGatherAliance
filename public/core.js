@@ -220,7 +220,7 @@ const Core = (() => {
     const from = f.y && f.t && +f.from || 0, to = f.y && f.t && +f.to || 0;   // 題號範圍只在選定年度與題型時有效
     return bank.filter(q => {
       let r = s.records[q.id], m = s.marks[q.id] || {};
-      return (!from || qnum(q) >= from) && (!to || qnum(q) <= to) && (f.y || f.t ? q.k === 'board' : true) && f.sources.includes(q.k) && (!f.y || q.y === +f.y) && (!f.t || q.t === f.t) && (!f.cats.length || f.cats.includes(q.c)) && (!f.d || q.d === f.d)
+      return (!f.tp?.length || f.tp.some(t => q.tp?.includes(t))) && (!from || qnum(q) >= from) && (!to || qnum(q) <= to) && (f.y || f.t ? q.k === 'board' : true) && f.sources.includes(q.k) && (!f.y || q.y === +f.y) && (!f.t || q.t === f.t) && (!f.cats.length || f.cats.includes(q.c)) && (!f.d || q.d === f.d)
         && ({ new: !total(r), due: due(r) && !!r?.lastCorrect, wrong: r?.lastCorrect === false, star: m.star, doubt: m.doubt, all: true }[f.range]);
     });
   }
