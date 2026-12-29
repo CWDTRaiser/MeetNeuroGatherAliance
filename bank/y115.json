@@ -19,7 +19,7 @@
 "t": "A",
 "src": "115 年神專 A 第 1 題",
 "lb": "早期 DOAC 安全",
-"xh": "<p>ELAN 依梗塞大小分早晚：輕中度中風 48 小時內、重度中風第 6–7 天開始 DOAC，與指引式較晚啟動相比，症狀性顱內出血沒有增加，復發缺血與出血的合併事件反而略少。所以 B 對；A、E 的一律延後與 C 的「增加再中風」都與結果相反，ELAN 也沒有比較抗血小板橋接（D）。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/37222476/\" target=\"_blank\" rel=\"noopener noreferrer\">ELAN 試驗</a></p><p><strong>補充</strong>　本題 NIHSS 10、MRI 無出血轉化，屬中度梗塞，ELAN 的早期組會在 48 小時內開始。</p>"
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/37222476/\" target=\"_blank\" rel=\"noopener noreferrer\">ELAN 試驗</a> 依梗塞大小決定「早」是多早：輕、中度中風 <strong>48 小時內</strong>開始，重度中風第 6–7 天開始。和依指引較晚啟動相比，症狀性顱內出血沒有增加，選 B。一律等 14 天（A）或一週內絕對不給（E）都不符合試驗結果。早期組的再發缺血性中風沒有變多（C）。試驗沒有比較抗血小板橋接（D）。</p><p><strong>補充</strong>　本題 NIHSS 10、MRI 無出血轉化。ELAN 是看<strong>影像上的梗塞大小</strong>分組，不是只看 NIHSS，臨床上要先量梗塞範圍。</p>"
 },
 {
 "id": "b115A2",
@@ -41,7 +41,7 @@
 "t": "A",
 "src": "115 年神專 A 第 2 題",
 "lb": "考慮關閉 PFO",
-"xh": "<p>45 歲、栓塞型隱源性中風、其他檢查陰性，且 PFO 合併心房中膈瘤，屬於高 RoPE、高風險解剖特徵，正是 CLOSE、RESPECT、REDUCE 等試驗證實經導管關閉能降低再中風的族群。A 忽略臨床特徵；C 抗凝並未優於關閉；D 中膈瘤反而是關閉的理由；試驗收案多在 60 歲以下，E 正好相反。</p><p><strong>補充</strong>　B&D 第 58 章仍寫「aspirin、warfarin 與經皮關閉預防效果相當」，這是舊觀點，沒有反映 2017 年後 CLOSE、RESPECT 長期追蹤與 REDUCE 的結果；作答以新證據為準。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.970（第 58 章 PFO 段落，觀點較舊，見補充）</p>"
+"xh": "<p>45 歲、栓塞型中風、其他原因都查過，又有 PFO 合併<strong>心房中膈瘤</strong>，正是關閉 PFO 最有好處的族群，選 B。<a href=\"https://pubmed.ncbi.nlm.nih.gov/28902593/\" target=\"_blank\" rel=\"noopener noreferrer\">CLOSE</a> 收 16–60 歲、有中膈瘤或大分流的病人，關閉組 238 人沒有人再中風，單用抗血小板組 235 人有 14 人再中風；<a href=\"https://pubmed.ncbi.nlm.nih.gov/28902580/\" target=\"_blank\" rel=\"noopener noreferrer\">REDUCE</a> 與 <a href=\"https://pubmed.ncbi.nlm.nih.gov/28902590/\" target=\"_blank\" rel=\"noopener noreferrer\">RESPECT 長期追蹤</a> 也支持關閉。所以不能只因 PFO 常見就不處理（A）；warfarin 沒有被證明優於關閉（C）；中膈瘤是支持關閉的特徵，不是禁忌（D）；證據主要來自 60 歲以下，E 說反了。</p><p><strong>補充</strong>　B&amp;D 同一章前後不一致：有一段仍寫 aspirin、warfarin 與關閉效果相當，那是舊觀點。關閉後要留意新發心房顫動（CLOSE 為 4.6% 比 0.9%）。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 58 章，該章 PDF p.2：60 歲以下、栓塞型、其他檢查陰性時考慮關閉；Merritt 14th 第 45 章，該章 PDF p.20：多個大型試驗支持關閉可減少再中風</p>"
 },
 {
 "id": "b115A3",
@@ -62,8 +62,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 3 題",
-"lb": "慢性血腫",
-"xh": "<p>DWI 高訊號代表水分子擴散受限或 T2 效應：急性梗塞（A）、持續癲癇造成的細胞毒性水腫（B）、嚴重低血糖昏迷（C，常見皮質、基底核、內囊）都會亮。亞急性血腫（D）的血球內外變性血紅素在 DWI 也可呈高訊號。慢性血腫已被吸收成含鐵血黃素與腔洞，DWI 不亮，故選 E。</p>"
+"lb": "慢性血腫 DWI 不亮",
+"xh": "<p>慢性血腫的水分子擴散變得容易，又有含鐵血黃素的磁敏感效應，所以 DWI 是<strong>低訊號</strong>，選 E。<a href=\"https://pubmed.ncbi.nlm.nih.gov/11754324/\" target=\"_blank\" rel=\"noopener noreferrer\">腦出血各時期 DWI 研究</a> 的結果是：超急性期與<strong>晚期亞急性</strong>為高訊號，急性、早期亞急性與慢性為低訊號，因此 D 可以是高訊號。急性梗塞（A）與持續一小時的局部癲癇（B）都會造成細胞毒性水腫；長時間低血糖昏迷（C）也會在皮質、基底核出現擴散受限。</p><p><strong>補充</strong>　記法：DWI 亮的血腫是「剛流出來」與「紅血球剛破掉」兩個時期。看到 DWI 亮，仍要對照 T2* 或 SWI，才不會把血腫當成梗塞。</p>"
 },
 {
 "id": "b115A4",
@@ -84,8 +84,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 4 題",
-"lb": "bobbing 在橋腦",
-"xh": "<p>Ocular bobbing 是眼球快速往下、再緩慢回到中線，最典型病灶在橋腦（大範圍橋腦出血或梗塞），不是視丘，所以 D 錯。Opsoclonus 是各方向、無節律的大幅掃視，可為卵巢畸胎瘤或癌症的副腫瘤症候群；ocular dipping 方向相反：先慢下、再快速回中，多見於缺氧性腦病；ocular flutter 是只在水平面上連續、無間隔的掃視。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.46（典型 ocular bobbing 見於急性橋腦病灶）</p>"
+"lb": "Bobbing 病灶在橋腦",
+"xh": "<p>Ocular bobbing 是眼球<strong>快速往下、緩慢回正</strong>，典型病灶在<strong>橋腦</strong>（出血或大範圍梗塞），不是視丘，所以 D 錯。Opsoclonus 是各方向、無節律、沒有間隔的大幅掃視（A），可由卵巢腫瘤的副腫瘤症候群引起（B）。Ocular dipping 剛好相反，是慢下快回（C），多見於缺氧性腦病。Ocular flutter 是只在水平方向的連續掃視（E）。</p><p><strong>補充</strong>　口訣：bobbing 看<strong>快相往下</strong>，指向橋腦；dipping 是<strong>慢慢往下</strong>，指向瀰漫性皮質損傷。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 全書 PDF p.46：典型 ocular bobbing 見於急性橋腦病灶；Merritt 14th 第 19 章，該章 PDF p.14：bobbing 的動作與橋腦定位</p>"
 },
 {
 "id": "b115A5",
@@ -106,8 +106,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 5 題",
-"lb": "未破裂小動脈瘤",
-"xh": "<p>未破裂、小於 10 mm 的顱內動脈瘤不是靜脈血栓溶解的絕對禁忌，可以施打，故 D 不是禁忌。既往非外傷性腦出血、CAA 合併症狀性出血病史、7 天內的 STEMI（非與中風同時發生者），以及近期缺血性中風，都列在指引的禁忌之中。</p><p><strong>補充</strong>　與第 22 題對照：中風前一週內的 STEMI 屬禁忌，與中風同時發生的急性心肌梗塞則另有處理原則。</p>"
+"lb": "未破裂小動脈瘤可打",
+"xh": "<p><a href=\"https://www.stroke.org.tw/files/guideline/2025_2.V7%281%29-1-57.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">台灣腦中風學會 2025 指引</a> 認為<strong>未破裂、小於 10 mm</strong> 的顱內動脈瘤可以考慮靜脈血栓溶解；列為禁忌的是已破裂或大於 1 公分者。本題 0.8 公分，選 D。非外傷性顱內出血病史（A）、CAA 曾有症狀性腦實質出血（B）、一週內的 STEMI（C）、一個月內的缺血性中風（E）都在禁忌之列。</p><p><strong>補充</strong>　缺血性中風的間隔要分段記：<strong>1 個月內</strong>不建議，1–3 個月可個別評估。與中風<strong>同時</strong>發生的心肌梗塞另有處理方式，見第 22 題。</p>"
 },
 {
 "id": "b115A6",
@@ -128,8 +128,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 6 題",
-"lb": "0.25 mg/kg 單次推注",
-"xh": "<p>4.5 小時內的 tenecteplase 標準劑量為 0.25 mg/kg、最大 25 mg，單次靜脈推注，不需持續輸注。A 是 alteplase 的劑量與給法；0.4 mg/kg 在 EXTEND-IA TNK part 2 未優於 0.25 mg/kg，且出血較多；0.1 mg/kg 與固定 50 mg 都不是建議劑量。</p>"
+"lb": "TNK 0.25 mg/kg 單次推注",
+"xh": "<p><a href=\"https://www.stroke.org.tw/files/guideline/2025_2.V7%281%29-1-57.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">台灣腦中風學會 2025 指引</a> 與 <a href=\"https://www.stroke.org.tw/files/guideline/2026_%E6%80%A5%E6%80%A7%E7%BC%BA%E8%A1%80%E6%80%A7%E8%85%A6%E4%B8%AD%E9%A2%A8Tenecteplase%E9%9D%9C%E8%84%88%E8%A1%80%E6%A0%93%E6%BA%B6%E8%A7%A3%E6%B2%BB%E7%99%82%E5%85%B1%E8%AD%98.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">2026 TNK 共識</a> 建議 4.5 小時內使用 <strong>0.25 mg/kg、最大 25 mg、單次靜脈推注</strong>，選 C。A 是 alteplase 的劑量與給法。0.4 mg/kg（B）不建議使用。0.1 mg/kg（D）與固定 50 mg（E）都不是中風的建議劑量，50 mg 是心肌梗塞用藥的概念。</p><p><strong>補充</strong>　證據來源之一是 <a href=\"https://pubmed.ncbi.nlm.nih.gov/35779553/\" target=\"_blank\" rel=\"noopener noreferrer\">AcT 試驗</a>：TNK 0.25 mg/kg 的 90 天功能結果不劣於 alteplase。</p>"
 },
 {
 "id": "b115A7",
@@ -150,8 +150,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 7 題",
-"lb": "可用 LMWH 預防",
-"xh": "<p>有 CVST 病史的女性再懷孕時，孕期與產後使用預防劑量 LMWH 是合理的（AHA/ESO 建議）。CVST 風險以產後（尤其前幾週）與第三孕期最高，不是第一孕期；孕期確診 CVST 仍應抗凝，首選 LMWH；非顯影 CT 敏感度不足，診斷靠 MRV 或 CTV；臨床表現多元，頭痛最常見，但常合併癲癇、局部神經學缺損或意識改變。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th PDF p.4192、4194（孕期 CVT 多在晚期與產後；孕期用 LMWH）</p>"
+"lb": "再孕可用 LMWH 預防",
+"xh": "<p>有腦靜脈竇血栓病史的女性，之後懷孕與產後用 <strong>LMWH 預防</strong>是合理的，選 B。風險最高在<strong>產後</strong>與第三孕期，不是第一孕期（A）。孕期確診仍要抗凝，首選 LMWH，因為不通過胎盤（C）。非顯影 CT 常常正常，診斷要靠 MRV 或 CTV（D）。頭痛最常見，但常合併癲癇、局部缺損或意識改變（E）。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 41 章，該章 PDF p.18：有 CVT 病史者孕期與產後的 LMWH 預防</p>"
 },
 {
 "id": "b115A8",
@@ -172,8 +172,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 8 題",
-"lb": "多區域梗塞",
-"xh": "<p>PACNS 的 MRI 幾乎都不正常，最常見是多處、跨血管區域的梗塞（皮質與皮質下都有），其次是白質病變、軟腦膜顯影與出血。Takayasu 主要侵犯主動脈及其大分支；血管攝影的串珠狀變化不具特異性，RCVS、動脈硬化、感染都可出現；GCA 好發於 50 歲以上，不是兒童中風主因；PACNS 病理為侷限於中樞的中小型軟腦膜與實質血管炎，不是顱外大動脈。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th PDF p.1360（PACNS 的 MRI：多灶性梗塞，MRI 完全正常極罕見）</p>"
+"lb": "多處、跨血管區域梗塞",
+"xh": "<p>PACNS 的 MRI 最常見的是<strong>多處、跨血管區域的梗塞</strong>，皮質與皮質下都有，選 B。Takayasu 侵犯主動脈與其大分支，不是顱內小動脈（A）。串珠狀血管變化不具特異性，RCVS、動脈硬化、感染都會出現（C）。GCA 是 50 歲以上的病，不是兒童中風的主因（D）。PACNS 的病理是中樞內中小血管的發炎，不是顱外大動脈（E）。</p><p><strong>補充</strong>　PACNS 的 MRI 幾乎都不正常，MRI <strong>完全正常</strong>時要懷疑其他診斷。和 RCVS 的分別：RCVS 是雷擊樣頭痛、數週內恢復。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 43 章，該章 PDF p.10：PACNS 的 MRI 表現；Merritt 14th 第 43 章，該章 PDF p.10：症狀嚴重卻 MRI 正常極為罕見</p>"
 },
 {
 "id": "b115A9",
@@ -194,8 +194,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 9 題",
-"lb": "右側內側延髓",
-"xh": "<p class=\"caution\"><strong>判讀提醒　原卷側別需留意</strong></p><p>左偏癱、左側震動覺喪失，代表右側錐體束與右側內側蹄系，病灶在右側內側延髓（Dejerine 內側延髓症候群），由前脊髓動脈或椎動脈內側穿通支供應，故選 B。臉部與痛溫覺正常，排除外側延髓（PICA）、橋腦與大腦病灶。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/28484930/\" target=\"_blank\" rel=\"noopener noreferrer\">內側延髓梗塞病例</a></p><p><strong>補充</strong>　典型內側延髓症候群中，舌下神經核或其神經束受損時舌頭偏向<strong>病灶同側</strong>（此例應偏右）。題目寫偏左，只能解釋為只傷及錐體內的皮質延髓纖維、未傷到 XII 神經束。作答時以肢體與震動覺定位為主。</p>"
+"lb": "右側內側延腦",
+"xh": "<p class=\"caution\"><strong>判讀提醒　題目的舌頭方向與典型不符</strong></p><p>典型內側延腦症候群的舌頭偏向<strong>病灶同側</strong>，本例病灶在右側，舌頭應偏右，題目卻寫偏左。可能的解釋是舌下神經核以上的皮質延腦纖維受損，造成病灶對側舌肌無力。作答以肢體無力與震動覺定位為主，官方答案仍是 B。</p><p>左偏癱加左側震動覺喪失，代表<strong>右側</strong>錐體與右側 medial lemniscus 受損；臉沒有無力、痛溫覺正常，把位置定在內側延腦（Dejerine 症候群），由前脊髓動脈或椎動脈的內側穿通支供應，選 B。PICA（A）造成外側延腦症候群，會有痛溫覺異常。AICA（C）會影響聽力與顏面。基底動脈（D）與左側 PCA（E）都不會只留下這組表現。本題出處是 <a href=\"https://pubmed.ncbi.nlm.nih.gov/28484930/\" target=\"_blank\" rel=\"noopener noreferrer\">雙側延腦錐體梗塞的病例</a>。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 65 章，該章 PDF p.11（書頁 974）：同側舌肌麻痺、對側偏癱、臉部保留</p>"
 },
 {
 "id": "b115A10",
@@ -216,8 +216,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 10 題",
-"lb": "可考慮 IVT",
-"xh": "<p>4.5–9 小時、無大血管阻塞、灌注影像符合 EXTEND 標準（核心 < 70 mL、mismatch ratio > 1.2、mismatch 體積 > 10 mL），靜脈血栓溶解可以考慮。本例核心 25 mL、ratio 2.2、mismatch 30 mL 皆符合。超過 4.5 小時不等於不能治療（A）；已有灌注影像就不必再等 MRI（C）；CTA 無大血管阻塞，不適合取栓（D）。</p>"
+"lb": "灌注影像符合可考慮 IVT",
+"xh": "<p><a href=\"https://www.stroke.org.tw/files/guideline/2025_2.V7%281%29-1-57.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">台灣腦中風學會 2025 指引</a> 對 4.5–9 小時的病人，條件是核心 <strong>&lt; 70 mL</strong>、比值 <strong>&gt; 1.2</strong>、差值 <strong>&gt; 10 mL</strong>。本例核心 25 mL、比值 2.2、差值 30 mL 都符合，選 B。這個標準來自 <a href=\"https://pubmed.ncbi.nlm.nih.gov/31067369/\" target=\"_blank\" rel=\"noopener noreferrer\">EXTEND 試驗</a>。所以超過 4.5 小時不等於不能治療（A）。已有灌注影像，不必再等 MRI（C）。CTA 沒有大血管阻塞，不適合取栓（D）。不能跳過溶栓評估直接給雙重抗血小板（E）。</p><p><strong>補充</strong>　指引的建議等級是「可以考慮」，題目也用 may be considered。藥品仿單與健保給付仍以 4.5 小時內為主，臨床使用前要另外確認。</p>"
 },
 {
 "id": "b115A11",
@@ -239,7 +239,7 @@
 "t": "A",
 "src": "115 年神專 A 第 11 題",
 "lb": "Suzuki 分期看血管攝影",
-"xh": "<p>Suzuki 分期依傳統血管攝影的血管狹窄與側枝（moyamoya vessels）變化分成六期，不是看 DWI，故 C 錯。RNF213 p.R4810K 是東亞人主要的易感變異；ACTA2 變異屬多系統平滑肌功能異常，需追查主動脈等全身血管；是否手術主要看反覆缺血症狀與 SPECT/PET 的腦血流儲備，兒童病人間接繞道（如 EDAS）可有效減少中風事件。 <a href=\"https://doi.org/10.2176/nmc.52.299\" target=\"_blank\" rel=\"noopener noreferrer\">Moyamoya 文獻</a></p>"
+"xh": "<p>Suzuki 分期是依<strong>血管攝影</strong>上 ICA 末端狹窄與 moyamoya 血管的變化分六期，不是看 DWI，所以 C 錯，源自 <a href=\"https://pubmed.ncbi.nlm.nih.gov/5775283/\" target=\"_blank\" rel=\"noopener noreferrer\">Suzuki 1969 年原著</a>。RNF213 p.R4810K 是 <a href=\"https://pubmed.ncbi.nlm.nih.gov/22688066/\" target=\"_blank\" rel=\"noopener noreferrer\">東亞人的主要易感變異</a>（A）。<a href=\"https://pubmed.ncbi.nlm.nih.gov/37587538/\" target=\"_blank\" rel=\"noopener noreferrer\">ACTA2 變異</a> 會合併主動脈瘤與剝離，要查全身血管（B）。手術看反覆缺血症狀與腦血流儲備，不是只看分期（D），見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/35197402/\" target=\"_blank\" rel=\"noopener noreferrer\">日本 2021 指引</a>。兒童做 <a href=\"https://pubmed.ncbi.nlm.nih.gov/29856299/\" target=\"_blank\" rel=\"noopener noreferrer\">EDAS</a> 後長期中風率很低（E）。</p><p><strong>補充</strong>　Suzuki 分期不等於嚴重度。中間幾期 moyamoya 血管最明顯，<strong>後期反而會變少</strong>，因為改由外頸動脈供應。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 44 章，該章 PDF p.25：RNF213 易感變異；Merritt 14th 第 44 章，該章 PDF p.28：依血管攝影分期</p>"
 },
 {
 "id": "b115A12",
@@ -260,8 +260,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 12 題",
-"lb": "R544C 少見顳極",
-"xh": "<p>台灣 CADASIL 以 NOTCH3 p.R544C（exon 11）最常見；與 exon 2–6 的典型變異相比，R544C 病人的前顳葉白質病變<strong>較少見</strong>，這也是本地病人常被漏診的原因，故 B 錯。C 是 CADASIL 的典型三聯症；CARASIL 為 HTRA1 雙等位變異，合併早禿與腰椎間盤病變；CARASAL 為 CTSA 體染色體顯性，合併難治高血壓。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/26308724/\" target=\"_blank\" rel=\"noopener noreferrer\">台灣 CADASIL 研究</a></p>"
+"lb": "R544C 較少侵犯前顳葉",
+"xh": "<p>台灣 CADASIL 以 NOTCH3 <strong>p.R544C</strong>（exon 11）最多（A）。和 exon 1–6 的變異相比，R544C 的前顳葉白質病變<strong>比較少</strong>，不是比較多，所以 B 錯，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/26308724/\" target=\"_blank\" rel=\"noopener noreferrer\">台灣 CADASIL 研究</a>。偏頭痛先兆、情緒障礙與皮質下血管性失智是 CADASIL 的典型表現（C）。CARASIL 是 HTRA1 雙套變異，合併早禿與腰椎間盤病變（D）。CARASAL 是 CTSA 的顯性遺傳，合併難治高血壓（E）。</p><p><strong>補充</strong>　臨床意義：台灣病人<strong>沒有前顳葉病灶也不能排除</strong> CADASIL。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 65 章，該章 PDF p.25（書頁 985）：CADASIL 的臨床與基因</p>"
 },
 {
 "id": "b115A13",
@@ -282,8 +282,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 13 題",
-"lb": "不該高劑量無橋接",
-"xh": "<p>蛋白 C 缺乏的人開始 warfarin 時，蛋白 C 先下降而凝血因子尚未降，容易發生 warfarin 引起的皮膚壞死，因此應先用肝素橋接、以低劑量開始，E 的做法完全相反。VKORC1 1639 A/A 與 CYP2C9 *3/*3 都讓 warfarin 需要量降低；機械瓣膜仍應使用 warfarin，DOAC 禁用；急性血栓期測得的蛋白 C 偏低可能是消耗所致，需日後復測才能診斷遺傳性缺乏。 <a href=\"https://doi.org/10.1056/NEJMoa1300615\" target=\"_blank\" rel=\"noopener noreferrer\">RE-ALIGN（機械瓣膜）</a></p>"
+"lb": "不可高劑量又不橋接",
+"xh": "<p>蛋白 C 缺乏的人開始 warfarin 時，蛋白 C 比凝血因子先下降，會短暫變得更容易血栓，甚至皮膚壞死。所以要<strong>低劑量開始並先用肝素重疊</strong>，E 完全相反。VKORC1 -1639 A/A 使酵素表現少，warfarin 需要量較低（A），見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/15930419/\" target=\"_blank\" rel=\"noopener noreferrer\">VKORC1 研究</a>。CYP2C9 *3/*3 使 S-warfarin 清除變慢，劑量也要低（B）。機械瓣膜仍用 warfarin（C），<a href=\"https://pubmed.ncbi.nlm.nih.gov/23991661/\" target=\"_blank\" rel=\"noopener noreferrer\">RE-ALIGN</a> 中 dabigatran 的血栓與出血都較多。急性血栓期蛋白 C 可能被消耗而偏低，不能一次就診斷遺傳性缺乏（D），<a href=\"https://pubmed.ncbi.nlm.nih.gov/35645034/\" target=\"_blank\" rel=\"noopener noreferrer\">英國血液學會指引</a> 專門談這類檢查的時機。</p><p><strong>補充</strong>　本例兩個基因型都指向「很敏感」，照一般劑量給就容易過量出血。</p>"
 },
 {
 "id": "b115A14",
@@ -304,8 +304,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 14 題",
-"lb": "單放 EVD 不足",
-"xh": "<p>小腦出血若神經學惡化、壓迫腦幹或造成水腦，建議儘快手術清除血腫；只放 EVD 而不減壓，可能造成向上疝脫且不足以解除腦幹壓迫，故 E 錯。A 是 CT 上血腫擴大的徵象；B 符合 INTERACT3 照護包的早期降壓；idarucizumab 是 dabigatran 的專一反轉劑；warfarin 相關出血、INR ≥ 2 時，4F-PCC 加靜脈維他命 K 優於 FFP。</p>"
+"lb": "小腦出血不能只放 EVD",
+"xh": "<p>小腦出血若神經惡化、壓迫腦幹或水腦，要<strong>盡快清除血腫</strong>，不能只放 EVD，所以 E 錯。<a href=\"https://www.stroke.org.tw/files/guideline/2023_682711909-2-V5-4-259-306.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">台灣腦中風學會 2023 指引</a> 把血腫 ≥ 15 mL 也列為手術條件。同一份指引也支持其他選項：CT 上密度不均與邊緣不規則是擴大徵象（A）；2 小時內開始降壓、1 小時內達標（B）；idarucizumab 專門反轉 dabigatran（C）；warfarin 且 INR ≥ 2.0 時用 4F-PCC 加靜脈維他命 K（D）。<a href=\"https://pubmed.ncbi.nlm.nih.gov/37245517/\" target=\"_blank\" rel=\"noopener noreferrer\">INTERACT3</a> 的照護包也證實早期綜合處置有好處。</p><p><strong>補充</strong>　降壓目標是 130–150 mmHg，<strong>低於 130 可能有害</strong>。選項 B 寫「低於 140」，考試可接受，臨床不要一路往下壓。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 39 章，該章 PDF p.24：小腦出血大於 3 公分的手術建議</p>"
 },
 {
 "id": "b115A15",
@@ -327,7 +327,7 @@
 "t": "A",
 "src": "115 年神專 A 第 15 題",
 "lb": "核心 42、比值 1.43",
-"xh": "<p>4.5–9 小時的灌注影像選擇沿用 EXTEND 標準：缺血核心 < 70 mL、penumbra/core ratio > 1.2、絕對 mismatch 體積 > 10 mL，三項都要符合。只有 B 全部通過；A、E 比值不足，C 的 mismatch 體積只有 8 mL，D 核心超過 70 mL。</p>"
+"xh": "<p>4.5–9 小時的灌注條件三項要<strong>同時</strong>符合：核心 &lt; 70 mL、比值 &gt; 1.2、差值 &gt; 10 mL，見 <a href=\"https://www.stroke.org.tw/files/guideline/2025_2.V7%281%29-1-57.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">台灣腦中風學會 2025 指引</a>。只有 B 三項都過。A 的比值 1.18 不夠。C 的差值只有 8 mL。D 的核心 73 mL 太大，比值也剛好沒有超過 1.2。E 的比值與差值都不夠。</p><p><strong>補充</strong>　三個數字記成「<strong>70、1.2、10</strong>」，來自 <a href=\"https://pubmed.ncbi.nlm.nih.gov/31067369/\" target=\"_blank\" rel=\"noopener noreferrer\">EXTEND 試驗</a>。</p>"
 },
 {
 "id": "b115A16",
@@ -348,8 +348,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 16 題",
-"lb": "顱內剝離不必常規抗凝",
-"xh": "<p>顱內動脈剝離的外膜薄，容易破裂造成蜘蛛膜下腔出血，因此不建議常規抗凝；顱外剝離則抗血小板與抗凝效果相近（CADISS、TREAT-CAD），故 D 錯。A、B、C 分別是機轉、臨床表現與血管攝影徵象；年輕、FMD 與家族史是再剝離的危險因子。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.1089–1090（顱內剝離應避免抗凝，以免蜘蛛膜下腔出血）</p>"
+"lb": "顱內剝離避免抗凝",
+"xh": "<p>顱內動脈的外膜薄，剝離後容易破成蜘蛛膜下腔出血，所以<strong>顱內剝離應避免抗凝</strong>，D 錯。剝離是血液穿入內膜下、沿血管壁縱向延伸（A）。可造成缺血、Horner 症候群、頭頸痛、腦神經麻痺或蜘蛛膜下腔出血（B）。血管攝影可見 pearl-and-string、雙腔、逐漸變細的阻塞或假性動脈瘤（C）。年輕、FMD 與家族史使再剝離風險較高（E）。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 65 章，該章 PDF p.18（書頁 979）：剝離的機轉；B&amp;D 8th 第 65 章，該章 PDF p.19（書頁 980）：顱內剝離不給抗凝</p>"
 },
 {
 "id": "b115A17",
@@ -371,7 +371,7 @@
 "t": "A",
 "src": "115 年神專 A 第 17 題",
 "lb": "後循環可壓迫腦幹",
-"xh": "<p>延長擴張型（dolichoectatic）動脈瘤多在後循環，尤其基底動脈，常與動脈硬化與高血壓相關，可大到數公分，壓迫腦神經或腦幹，故 C 對。穿通支被拉扯扭曲會造成缺血中風，也可破裂造成蜘蛛膜下腔出血，所以 A、B、D、E 都錯。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.1153（延長擴張型動脈瘤多在後循環，壓迫腦神經與腦幹）</p>"
+"xh": "<p>延長擴張型（dolichoectatic）動脈瘤多在<strong>後循環</strong>，會壓迫腦神經或腦幹，選 C，所以 B 說在前循環是錯的。它和動脈硬化關係密切（A）。穿通支被拉扯、扭折會造成缺血性中風（D），也可能破裂造成蜘蛛膜下腔出血（E）。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 67 章，該章 PDF p.3（書頁 1033）：好發後循環與併發症</p>"
 },
 {
 "id": "b115A18",
@@ -393,7 +393,7 @@
 "t": "A",
 "src": "115 年神專 A 第 18 題",
 "lb": "立即給第二線藥",
-"xh": "<p>已給足量 benzodiazepine 仍持續發作，屬於確立期（established）SE，下一步是靜脈 fosphenytoin、levetiracetam 或 valproate（ESETT 顯示三者療效相近）。不應再等待；magnesium 只用於子癲前症；麻醉劑持續輸注是第二線無效後的第三線；EEG 不應延誤給藥。</p>"
+"xh": "<p>已給 lorazepam 仍抽超過 5 分鐘，是對 benzodiazepine 無效的癲癇重積，下一步是靜脈 <strong>fosphenytoin、levetiracetam 或 valproate</strong>，選 C。<a href=\"https://pubmed.ncbi.nlm.nih.gov/31774955/\" target=\"_blank\" rel=\"noopener noreferrer\">ESETT 試驗</a> 顯示三種藥效果相近，約一半病人在 60 分鐘內停止發作。不能再等 20 分鐘（A）。硫酸鎂用於子癇（B）。麻醉劑持續輸注是第二線無效後才用（D）。先做 EEG 會耽誤治療（E）。</p><p><strong>補充</strong>　選哪一種看病人：懷孕或肝病避開 valproate，心臟傳導異常或低血壓避開 fosphenytoin，腎功能差時 levetiracetam 要減量。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 7 章，該章 PDF p.1：癲癇重積的處理順序</p>"
 },
 {
 "id": "b115A19",
@@ -414,8 +414,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 19 題",
-"lb": "藥物等 5 個半衰期",
-"xh": "<p>2023 AAN/AAP/CNS/SCCM 成人與兒童腦死判定指引要求排除中樞抑制藥物干擾：至少等待藥物 5 個排除半衰期（肝腎功能不良者更久），或測得血中濃度在治療範圍以下，故 B 對。核心體溫須 ≥ 36 °C（A 錯）；MAP 須 ≥ 60 mmHg（C 錯）；輔助檢查要顯示顱內<strong>無</strong>血流，近端內頸動脈有弱血流不算（D 錯）；瞳孔應固定於中間或放大位置，針尖狀瞳孔提示藥物或橋腦病灶，不符腦死（E 錯）。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/37821233/\" target=\"_blank\" rel=\"noopener noreferrer\">2023 腦死判定指引</a></p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th PDF p.781（建議等待藥物 5–7 個排除半衰期）</p>"
+"lb": "藥物等 5–7 個半衰期",
+"xh": "<p class=\"caution\"><strong>判讀提醒　半衰期的數字兩個來源略有不同</strong></p><p>2023 年指引寫「至少 5 個半衰期」，Merritt 寫「5 到 7 個」。B 依 Merritt 出題，仍是唯一正確的選項。</p><p>判定腦死前要排除中樞抑制藥物，等 <strong>5–7 個排除半衰期</strong>，肝腎功能差時更久，選 B。<a href=\"https://pubmed.ncbi.nlm.nih.gov/37821233/\" target=\"_blank\" rel=\"noopener noreferrer\">2023 年腦死判定指引</a> 的成人條件是體溫 <strong>≥ 36°C</strong>，所以 35°C 不夠（A）；收縮壓 ≥ 100 且 <strong>MAP ≥ 75 mmHg</strong>，所以 50 mmHg 不夠（C），數字可對照 <a href=\"https://www.msdmanuals.com/professional/multimedia/table/guidelines-for-determining-brain-deathdeath-by-neurologic-criteria-in-patients-37-weeks-old\" target=\"_blank\" rel=\"noopener noreferrer\">MSD 手冊整理表</a>。輔助檢查要顯示<strong>完全沒有</strong>顱內血流，還有微弱血流不算（D）。瞳孔應固定在中間或放大，針尖瞳孔要想到鴉片類藥物或橋腦病灶（E）。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 20 章，該章 PDF p.4：等待藥物排除的半衰期；Merritt 14th 第 20 章，該章 PDF p.5：體溫下限；Merritt 14th 第 20 章，該章 PDF p.10：血管攝影的判讀</p>"
 },
 {
 "id": "b115A20",
@@ -437,7 +437,7 @@
 "t": "A",
 "src": "115 年神專 A 第 20 題",
 "lb": "AmB 加 flucytosine",
-"xh": "<p>隱球菌腦膜炎的誘導治療是 amphotericin B（liposomal 優先）合併 flucytosine，至少兩週，再接 fluconazole 鞏固與維持。India ink 敏感度只有約七成，陰性不能排除，應做隱球菌抗原；抗原效價下降很慢，不適合追蹤即時療效，應看臨床與培養轉陰；類固醇會增加不良預後（CryptoDex）；顱內壓高先以反覆腰椎穿刺引流，持續無效才考慮分流。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th PDF p.2194、2196–2197（第 67 章：AmB＋flucytosine；CrAg 效價不適合判斷療效；India ink 用於無 CrAg 時）</p>"
+"xh": "<p>隱球菌腦膜炎的誘導治療是 <strong>amphotericin B 加 flucytosine</strong>，選 B。India ink 陰性不能排除，要驗隱球菌抗原（A）。抗原效價下降慢，不適合追蹤即時療效（C）。<a href=\"https://pubmed.ncbi.nlm.nih.gov/26863355/\" target=\"_blank\" rel=\"noopener noreferrer\">CryptoDex 試驗</a> 中 dexamethasone 沒有降低死亡率，失能與不良事件反而較多（D）。顱內壓高先反覆腰椎穿刺引流，無效才考慮分流，不是昏迷就立刻放（E）。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 67 章，該章 PDF p.13：合併治療優於單用；Merritt 14th 第 67 章，該章 PDF p.12：India ink 的角色</p>"
 },
 {
 "id": "b115A21",
@@ -458,8 +458,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 21 題",
-"lb": "Andexanet 說法錯",
-"xh": "<p>ANNEXA-I 中 andexanet 雖較能止住血腫擴大，但血栓事件（含缺血性中風）明顯<strong>多於</strong>常規處置，功能結果與死亡率沒有改善，因此不能說它的血栓風險比 4F-PCC 低，D 錯。A：GCS 9 分（1 分）＋體積 ≥ 30 mL（1 分）＝ ICH score 2；B 符合 MISTIE III、ENRICH 等研究的結論；抗凝相關出血可見液面（fluid–blood level），代表凝血異常與擴大風險；已在用的 statin 急性期可以繼續。</p>"
+"lb": "Andexanet 血栓較多",
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/38749032/\" target=\"_blank\" rel=\"noopener noreferrer\">ANNEXA-I</a> 中 andexanet 止血較好，但血栓事件<strong>較多</strong>（10.3% 比 5.6%），缺血性中風也較多（6.5% 比 1.5%），功能與死亡沒有改善；對照組有 85.5% 用 PCC。所以「血栓較少」是錯的，選 D。</p><p>ICH score：GCS 9 分（1 分）加體積 ≥ 30 mL（1 分）＝ 2 分；MAX-ICH：NIHSS 23（3 分）加抗凝藥（1 分）加體積（1 分）＝ 5 分，A 對。微創清除可降低死亡，長期功能的好處仍不確定（B）。液面代表凝血異常、血腫較易擴大（C）。原本就在吃的 statin 可以繼續（E）。</p><p><strong>補充</strong>　<a href=\"https://www.fda.gov/safety/medical-product-safety-information/update-safety-andexxa-astrazeneca-fda-safety-communication\" target=\"_blank\" rel=\"noopener noreferrer\">FDA 安全通告</a> 指出 andexanet 的血栓風險，廠商已停止在美國銷售。<a href=\"https://www.stroke.org.tw/files/guideline/20261028_001.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">台灣腦中風學會 2026 建議</a> 也提到國內沒有 Xa 抑制劑的專用反轉劑，可考慮 PCC。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 66 章，該章 PDF p.12（書頁 1025）：液面是血腫擴大的徵象；B&amp;D 8th 第 66 章，該章 PDF p.19：微創清除：死亡率下降，功能未明顯改善</p>"
 },
 {
 "id": "b115A22",
@@ -481,7 +481,7 @@
 "t": "A",
 "src": "115 年神專 A 第 22 題",
 "lb": "STEMI 一週內不施打",
-"xh": "<p>台灣腦中風學會 2025 靜脈血栓溶解指引把「中風前 7 天內的 STEMI」列為禁忌，主要顧慮心肌破裂、心包填塞與左心室血栓栓塞，故 B 對、A 錯。NSTEMI 不在此限，可依常規評估；左心室血栓與機械併發症以<strong>前壁</strong>心梗最常見；與中風同時發生的急性心梗可先打中風劑量，再依心臟科處置，不必等心肌酶恢復。</p>"
+"xh": "<p><a href=\"https://www.stroke.org.tw/files/guideline/2025_2.V7%281%29-1-57.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">台灣腦中風學會 2025 指引</a> 不建議對<strong>中風前一週內有 STEMI</strong> 的病人做靜脈血栓溶解，擔心心包出血與心肌破裂，選 B，所以 A 說過 72 小時就可以是錯的。若是 NSTEMI，三個月內仍可以考慮施打（C）。左心室血栓與機械併發症以<strong>前壁</strong>梗塞最常見，不是下壁（D）。心肌梗塞與中風<strong>同時</strong>發生時，可以先給中風劑量再處理心臟，不用等心肌酶正常（E）。</p><p><strong>補充</strong>　整理：同時發生可打，STEMI 1 週內不打，STEMI 1 週到 3 個月個別評估，NSTEMI 3 個月內可考慮。</p>"
 },
 {
 "id": "b115A23",
@@ -502,8 +502,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 23 題",
-"lb": "無運動反應最不特異",
-"xh": "<p>心跳停止後昏迷的預後判斷，指甲床壓迫沒有運動反應（M1–2）敏感但不特異，常受鎮靜、低溫與肌肉鬆弛劑干擾，B&D 也是要觀察 3 天以上、且最多只有伸展反應才列為不良徵象，早期單獨出現不能預測不良結果，故選 C。雙側 N20 消失（SSEP）、全面性 DWI 皮質高訊號、burst-suppression 或惡性 EEG、早期持續性肌躍（status myoclonus）都是 ERC/ESICM 列入的不良預後指標。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.51（3 天後仍無優於伸展的運動反應才列為不良預後）</p>"
+"lb": "早期無運動反應最不準",
+"xh": "<p>早期對疼痛<strong>沒有運動反應</strong>，常受鎮靜、低體溫與肌肉鬆弛劑影響，不一定代表預後差，所以 C 最不能推測不良預後。教科書也說要到第 3 天以後再看運動反應。Burst-suppression（A）、24 小時內的持續肌躍（B）、DWI 廣泛皮質高訊號（D）與雙側 N20 消失（E）都比較能指向不良預後。</p><p><strong>補充</strong>　其中以<strong>雙側 N20 消失</strong>的特異性最高。預後判斷要多項合併，並排除藥物影響。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 83 章，該章 PDF p.2（書頁 1270）：初始無運動反應不一定預後差；B&amp;D 8th 全書 PDF p.51：3 天後仍無優於伸展的運動反應才列為不良預後</p>"
 },
 {
 "id": "b115A24",
@@ -524,8 +524,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 24 題",
-"lb": "等張生理食鹽水",
-"xh": "<p>SAH 後低血鈉、尿鈉高、尿液濃縮，加上多尿、體液負平衡與脫水徵象，是腦性耗鹽（CSW）而非 SIADH。治療是補充等張食鹽水（必要時 fludrocortisone），維持正常容積以預防血管痙攣造成的遲發性缺血。限水（B）與利尿（E）會讓容積更低；病人清醒、無癲癇，不需立即 3% 鹽水；tolvaptan 用於 SIADH，會加重脫水。</p>"
+"lb": "等張食鹽水補水補鈉",
+"xh": "<p>低血鈉、尿鈉高、尿液濃，再加上<strong>多尿、體液負平衡與脫水</strong>，是腦性耗鹽（CSW），要用等張食鹽水補水又補鈉，選 A。限水（B）與利尿（E）會讓容積更低，增加血管痙攣後缺血的風險。病人清醒、沒有癲癇，不需要立刻打 3% 食鹽水（C）。Tolvaptan 會再排水，不適合脫水的人（D）。</p><p><strong>補充</strong>　CSW 與 SIADH 的檢驗幾乎一樣，差在<strong>容積</strong>：CSW 是缺水，SIADH 是正常或略多。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 50 章，該章 PDF p.15：腦性耗鹽的治療</p>"
 },
 {
 "id": "b115A25",
@@ -547,7 +547,7 @@
 "t": "A",
 "src": "115 年神專 A 第 25 題",
 "lb": "DVT 合併 PFO",
-"xh": "<p>深部靜脈血栓經 PFO 造成反常栓塞，抗凝治療可用 DOAC。抗磷脂症候群（尤其三陽性）、機械瓣膜、中重度僧帽瓣狹窄都必須用 warfarin，DOAC 效果較差或禁用；頸動脈支架後的中風需要雙重抗血小板，不能只用 DOAC。 <a href=\"https://doi.org/10.1161/STR.0000000000000513\" target=\"_blank\" rel=\"noopener noreferrer\">AHA/ASA 指引</a></p>"
+"xh": "<p>深部靜脈血栓經 PFO 跑到腦部，治療的是靜脈血栓，單用 <strong>DOAC</strong> 就可以，選 B。抗磷脂症候群（A）、機械瓣膜（C）、中重度僧帽瓣狹窄（D）都應使用 warfarin。頸動脈支架剛放完要用雙重抗血小板，不能只靠 DOAC（E）。原卷依據為 <a href=\"https://pubmed.ncbi.nlm.nih.gov/41582814/\" target=\"_blank\" rel=\"noopener noreferrer\">2026 年 AHA/ASA 急性中風指引</a>。</p><p><strong>補充</strong>　三個不能用 DOAC 的情況：<strong>抗磷脂症候群、機械瓣膜、中重度僧帽瓣狹窄</strong>。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 45 章，該章 PDF p.20：PFO 的反常栓塞與靜脈血栓</p>"
 },
 {
 "id": "b115A26",
@@ -568,8 +568,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 26 題",
-"lb": "SS 不一定 CPK 高",
-"xh": "<p>血清素症候群的 CPK 上升主要見於重度、持續肌陣攣或高熱的病例，並不像 NMS 那樣幾乎必然大幅上升，故 B 錯。NMS 與 PHS（巴金森病人突然停藥）都以高熱、僵直為主；三者都有自律神經失調；NMS 與 PHS 可用 bromocriptine 等多巴胺促效劑；PHS 與 SS 都可能在數天內逐漸發生，SS 也可能數小時內急性發作。</p>"
+"lb": "SS 的 CPK 不一定高",
+"xh": "<p>NMS 因持續的鉛管樣僵直，CPK 幾乎都明顯升高；血清素症候群多半正常或只輕微上升，嚴重時才高，所以 B 說兩者都很可能升高是錯的。NMS 與 PHS 都有高燒（A）。PHS 與 SS 都有自律神經失調（C）。NMS 與 PHS 可用 bromocriptine 等多巴胺促效劑（D）。兩者也都可能在幾天內漸漸出現（E），但 SS 較常在 24 小時內發作。</p><p><strong>補充</strong>　臨床鑑別：SS 是<strong>陣攣、反射亢進、腹瀉、瞳孔放大</strong>；NMS 是<strong>僵直、反射正常或下降</strong>。解藥也不同，SS 用 cyproheptadine，NMS 用 dantrolene 或 bromocriptine。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 133 章，該章 PDF p.24：各種中毒症候群的表現對照；Merritt 14th 第 133 章，該章 PDF p.20：各自的解藥；Merritt 14th 第 13 章，該章 PDF p.19：PHS 的處理</p>"
 },
 {
 "id": "b115A27",
@@ -591,7 +591,7 @@
 "t": "A",
 "src": "115 年神專 A 第 27 題",
 "lb": "FFP 含 kininase II",
-"xh": "<p>血栓溶解後的口舌血管性水腫多為緩激肽（bradykinin）介導，ACE（即 kininase II）負責分解緩激肽，FFP 含有這個酵素，因此是可考慮的救援治療，E 對。ACEI 會增加而非減少風險（A 錯）；TNK 與 alteplase 的血管性水腫發生率相近，沒有五倍差距；緩激肽型對類固醇與腎上腺素反應差（C 錯）。AHA 流程中進一步惡化時建議 0.1% epinephrine 0.3 mL <strong>皮下注射</strong>或 0.5 mL 吸入，不是肌肉注射。</p><p><strong>補充</strong>　其他可考慮的藥物：icatibant（緩激肽 B2 受體拮抗劑）、C1 esterase inhibitor。立即停止 alteplase/ACEI，並評估是否需要插管。</p>"
+"xh": "<p>溶栓後的口舌水腫是<strong>緩激肽</strong>造成的。ACE（又稱 kininase II）負責分解緩激肽，FFP 含有這個酵素，所以可當救援治療，選 E。ACE 抑制劑會<strong>增加</strong>風險，不是減少（A）。TNK 與 alteplase 的發生率相近，沒有五倍差（B），見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/38660788/\" target=\"_blank\" rel=\"noopener noreferrer\">TNK 血管性水腫的文獻</a>。緩激肽型對類固醇與腎上腺素反應差（C）。<a href=\"https://pubmed.ncbi.nlm.nih.gov/41582814/\" target=\"_blank\" rel=\"noopener noreferrer\">2026 年 AHA/ASA 指引</a> 的流程中，0.1% epinephrine 0.3 mL 是<strong>皮下注射</strong>或改用吸入，不是肌肉注射（D）。</p><p><strong>補充</strong>　處理順序：先顧呼吸道，停止溶栓藥與 ACE 抑制劑；其他可考慮 icatibant 或 C1 esterase inhibitor。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 36 章，該章 PDF p.35：溶栓後血管性水腫與 ACE 抑制劑的關係</p>"
 },
 {
 "id": "b115A28",
@@ -612,8 +612,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 28 題",
-"lb": "ghost core",
-"xh": "<p>症狀發作後極早期做 CT 灌注，缺血區域血流嚴重下降，軟體以 rCBF < 30% 計算核心時會把仍可救的組織算成梗塞，造成核心高估，稱為 ghost infarct core；非顯影 CT 只見輕微早期變化，再通後最終梗塞往往比預測小。Luxury perfusion 是再灌流後的過度灌流；perfusion scotoma 是灌注範圍沒涵蓋病灶造成的低估。</p>"
+"lb": "Ghost core 高估核心",
+"xh": "<p>很早期做 CT 灌注時，血流很低但還沒壞死的組織會被軟體算成核心，非顯影 CT 卻幾乎正常，這叫 <strong>ghost infarct core</strong>，選 B，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/27566491/\" target=\"_blank\" rel=\"noopener noreferrer\">首篇概念論文</a> 與 <a href=\"https://pubmed.ncbi.nlm.nih.gov/37248074/\" target=\"_blank\" rel=\"noopener noreferrer\">系統性回顧</a>。Luxury perfusion 是再灌流後血流過多，會讓核心被低估（A）。Steal phenomenon 是血流被其他血管區分走（C）。頸動脈狹窄會讓灌注延遲，但不是這個現象的名稱（D）。Perfusion scotoma 是掃描範圍沒有涵蓋到病灶（E）。</p><p><strong>補充</strong>　臨床意義：不要因為灌注軟體顯示「核心很大」就放棄再灌流，尤其是發作後時間很短、NCCT 又接近正常時。</p>"
 },
 {
 "id": "b115A29",
@@ -634,8 +634,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 29 題",
-"lb": "translabyrinthine 犧牲聽力",
-"xh": "<p>經迷路路徑要切除迷路，聽力與前庭功能都會喪失，所以用在已無有用聽力或不以保留聽力為目標的病人，B 對。聽神經瘤多源自前庭神經（下前庭神經多見），顏面神經保留是手術重點；中顱窩路徑適合內聽道內的小腫瘤以保留聽力，不適合大腫瘤；retrosigmoid 是到達小腦橋腦角最常用的路徑之一；腫瘤超過約 15 mm 後，聽力保存與顏面神經的併發症就會增加（原卷解析）。</p>"
+"lb": "經迷路路徑犧牲聽力",
+"xh": "<p>Translabyrinthine 要磨掉迷路，聽力會喪失，所以用在<strong>已沒有有用聽力</strong>或不求保留聽力的病人，選 B。聽神經瘤來自<strong>前庭神經</strong>，不是顏面神經，而顏面神經保留是手術重點（A）。中顱窩路徑適合內聽道內的小腫瘤，不是大腫瘤（C）。Retrosigmoid 正是到達小腦橋腦角的常用路徑（D）。併發症在還沒到 30 mm 時就會隨大小增加（E）。</p><p><strong>補充</strong>　<a href=\"https://pubmed.ncbi.nlm.nih.gov/29309632/\" target=\"_blank\" rel=\"noopener noreferrer\">CNS 指引</a> 指出：腫瘤小於 1.5 公分且術前聽力好，才適合嘗試用中顱窩或 retrosigmoid 保留聽力；腫瘤越大，喪失有用聽力的風險越高。原卷 E 的句尾重複了一段文字，不影響作答。</p>"
 },
 {
 "id": "b115A30",
@@ -656,8 +656,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 30 題",
-"lb": "WFNS 第 V 級",
-"xh": "<p class=\"caution\"><strong>判讀提醒　原卷缺圖</strong></p><p>WFNS 以 GCS 分級：GCS 3–6 為第 V 級，本例 E1V1M1＝3 分，所以 B 對。Hunt and Hess 深昏迷、去大腦姿勢屬第 V 級，不是 III 級；WFNS 正是以 GCS 為主、再加上局部運動缺損區分 II 與 III 級；高血壓等全身疾病在 Hunt and Hess 只加一級，不是兩級，體重不列入；Hunt and Hess 沒有第 VI 級。</p><p><strong>補充</strong>　題幹提到 Figure 1，但原卷 PDF 沒有附圖，不影響作答。</p>"
+"lb": "GCS 3 分是 WFNS 第 V 級",
+"xh": "<p class=\"caution\"><strong>判讀提醒　原卷缺圖</strong></p><p>題幹提到 Figure 1，但原卷 PDF 沒有附圖，不影響作答。</p><p>WFNS 依 <strong>GCS</strong> 分級，3–6 分是第 V 級，本例 E1V1M1 共 3 分，選 B，所以 C 說它與 GCS 無關是錯的。深昏迷在 Hunt and Hess 是第 V 級，不是第 III 級（A）。Hunt and Hess 對嚴重全身疾病只加一級，體重不算（D）。它只有 I 到 V 級，沒有第 VI 級，也不看腦室出血（E）。</p><p><strong>補充</strong>　WFNS：15 分是 I；13–14 分無局部運動缺損是 II、有缺損是 III；7–12 分是 IV；3–6 分是 V。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 67 章，該章 PDF p.8（書頁 1038）：Hunt-Hess 與 WFNS 分級表</p>"
 },
 {
 "id": "b115A31",
@@ -678,8 +678,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 31 題",
-"lb": "PKD：肌張力不全與舞蹈",
-"xh": "<p>突然動作誘發、家族性（體染色體顯性）的陣發性運動異常，最可能是陣發性運動誘發性異動症（PKD，多為 PRRT2 變異）。發作以肌張力不全與舞蹈手足徐動為主，E 對。發作很短，多在 1 分鐘內；與鉀離子通道無關；首選低劑量 carbamazepine 等鈉通道阻斷劑；常有感覺異常等先兆。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.341–342（Table 24.4 陣發性異動症分類；PKD 每次數秒至數分鐘）</p>"
+"lb": "PKD 以肌張力不全與舞蹈為主",
+"xh": "<p>由突然動作誘發、父親也有，最像<strong>陣發性運動誘發性異動症（PKD）</strong>，多由 PRRT2 變異引起。發作時是肌張力不全或舞蹈手足徐動，選 E。每次只有幾秒，最多約 5 分鐘，不是數小時（A）。PRRT2 不是鉀離子通道（B）。首選低劑量 carbamazepine 等抗癲癇藥，不是 benzodiazepine（C）。發作前常有麻刺感等先兆（D）。</p><p><strong>補充</strong>　對照：<strong>PNKD</strong> 由酒精、咖啡或疲勞誘發，持續數分鐘到數小時，clonazepam 較有效；<strong>PED</strong> 由長時間運動誘發，要想到 GLUT1 缺乏。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 24 章，該章 PDF p.20（書頁 329）：陣發性異動症分類表：誘因、時間、基因與用藥</p>"
 },
 {
 "id": "b115A32",
@@ -700,8 +700,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 32 題",
-"lb": "SCA27B 是 GAA",
-"xh": "<p>SCA27B 是 FGF14 intron 1 的 <strong>GAA</strong> 重複擴增，不是 CAG，故 B 錯；其餘描述（陣發性失調、下跳性眼振、4-aminopyridine 有效）是對的。CTX 用 CDCA；GLUT1 缺乏用生酮飲食；AVED 需終身高劑量維他命 E；NPC 以 miglustat 減少受質合成。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/36065614/\" target=\"_blank\" rel=\"noopener noreferrer\">可治療的遺傳性失調</a></p>"
+"lb": "SCA27B 是 GAA 擴增",
+"xh": "<p>SCA27B 是 FGF14 基因內含子的 <strong>GAA</strong> 重複擴增，不是 CAG，所以 B 錯；它的陣發性失調、下跳性眼震與對 4-aminopyridine 有反應則是對的。腦腱黃瘤症用 CDCA（A）；GLUT1 缺乏用生酮飲食（C）；維他命 E 缺乏型失調要終身補充（D）；Niemann-Pick C 用 miglustat 減少受質（E）。整理見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/36065614/\" target=\"_blank\" rel=\"noopener noreferrer\">可治療的失調症回顧</a>。</p><p><strong>補充</strong>　成人晚發、一陣一陣的失調，加上<strong>下跳性眼震</strong>，要想到 SCA27B。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 23 章，該章 PDF p.23（書頁 307）：可治療的隱性失調；Merritt 14th 第 79 章，該章 PDF p.49：GLUT1 缺乏與運動誘發症狀</p>"
 },
 {
 "id": "b115A33",
@@ -723,7 +723,7 @@
 "t": "A",
 "src": "115 年神專 A 第 33 題",
 "lb": "單基因癲癇其實少見",
-"xh": "<p>多數癲癇屬於多基因或複雜遺傳，單一基因致病變異只佔少數，在沒有家族史的人中更少，故 A 錯。雙胞胎與族群研究支持局部與全面性癲癇都有遺傳因素；IGE 同卵雙胞胎一致率很高；基因型與表現型之間有基因異質性與表型異質性；GLUT1 缺乏用生酮飲食是精準醫療的代表。</p><p><strong>補充</strong>　原卷 E 的 Prevision 應為 precision。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th PDF p.1961（單基因癲癇屬少見）</p>"
+"xh": "<p>多數癲癇是<strong>多基因</strong>遺傳，單一基因造成的只佔少數，所以 A 說常見是錯的。雙胞胎與族群研究支持局部與全面性癲癇都有遺傳成分（B）。特發性全面性癲癇的同卵雙胞胎一致率超過 75%（C）。同一基因可有不同表現，同一表現也可來自不同基因（D）。GLUT1 缺乏用生酮飲食是精準治療的例子（E）。</p><p><strong>補充</strong>　原卷 E 的 Prevision 應為 precision。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 60 章，該章 PDF p.8：單基因癲癇少見；Merritt 14th 第 60 章，該章 PDF p.8：同卵雙胞胎一致率</p>"
 },
 {
 "id": "b115A34",
@@ -744,8 +744,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 34 題",
-"lb": "RFC1 雙等位 AAGGG",
-"xh": "<p>CANVAS 由 RFC1 intron 2 的雙等位五核苷酸（AAGGG）重複擴增造成，B 對。全外顯子定序無法偵測重複擴增，需重複引子 PCR 或長讀長定序；神經病變是大纖維為主的感覺神經節病變，本體感覺差、無疼痛為主；平滑追視也受損，因此 VVOR（visually enhanced VOR）異常是特徵；屬退化性疾病，IVIg 無效。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/36046423/\" target=\"_blank\" rel=\"noopener noreferrer\">CANVAS 文獻</a></p>"
+"lb": "RFC1 雙套五核苷酸擴增",
+"xh": "<p>CANVAS 來自 <strong>RFC1 內含子的雙套五核苷酸（AAGGG）重複擴增</strong>，選 B，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/36046423/\" target=\"_blank\" rel=\"noopener noreferrer\">RFC1 相關疾病回顧</a>。全外顯子定序看不到內含子的重複擴增，要做重複引子 PCR 或長讀長定序（A）。神經病變是<strong>感覺神經節</strong>病變，大纖維也壞，本體感覺差，不是只傷小纖維（C）。平滑追視也受損，所以頭動時眼睛無法代償（D）。它是退化性疾病，IVIG 沒有戲劇性效果（E）。</p><p><strong>補充</strong>　小腦失調、感覺神經病變、雙側前庭功能喪失三者同在，再加上<strong>慢性咳嗽</strong>，就很像 CANVAS。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 82 章，該章 PDF p.31：CANVAS 的基因；B&amp;D 8th 第 23 章，該章 PDF p.18（書頁 303）：重複序列的種類</p>"
 },
 {
 "id": "b115A35",
@@ -766,8 +766,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 35 題",
-"lb": "CYP2C19 PM 效果差",
-"xh": "<p>Clopidogrel 是前驅藥，需要 CYP2C19 轉成活性代謝物；poor metabolizer 活化不足、抗血小板效果<strong>降低</strong>，中風或支架血栓風險較高，故 A 錯。NUDT15 失功能用 azathioprine 易骨髓抑制；HLA-B*15:02 陽性應避免 carbamazepine（SJS/TEN）；CYP2C9 poor metabolizer 使 phenytoin 中毒風險上升；SLCO1B1 與 ABCG2 都和 statin 肌病變相關（後者與 rosuvastatin 較相關）。</p>"
+"lb": "CYP2C19 弱代謝者藥效差",
+"xh": "<p>Clopidogrel 是前驅藥，要靠 CYP2C19 活化。弱代謝者活化不足，抗血小板效果<strong>下降</strong>，不是增加，所以 A 錯，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/35034351/\" target=\"_blank\" rel=\"noopener noreferrer\">CPIC clopidogrel 指引</a>。<a href=\"https://pubmed.ncbi.nlm.nih.gov/30447069/\" target=\"_blank\" rel=\"noopener noreferrer\">NUDT15</a> 失去功能時，azathioprine 容易造成骨髓抑制（B）。HLA-B*1502 陽性應避開 carbamazepine（C）。CYP2C9 弱代謝者容易 phenytoin 中毒（D）。<a href=\"https://pubmed.ncbi.nlm.nih.gov/35152405/\" target=\"_blank\" rel=\"noopener noreferrer\">SLCO1B1 與 ABCG2</a> 都會影響 statin 濃度與肌肉症狀（E）。</p><p><strong>補充</strong>　記法：<strong>前驅藥</strong>（clopidogrel、codeine）代謝差就沒效；<strong>活性藥</strong>（phenytoin、warfarin）代謝差就中毒。</p><p class=\"srcline\"><strong>教科書核對</strong>　台灣癲癇診療指引第七版 PDF p.55：carbamazepine 用藥前的基因檢測</p>"
 },
 {
 "id": "b115A36",
@@ -789,7 +789,7 @@
 "t": "A",
 "src": "115 年神專 A 第 36 題",
 "lb": "Agalsidase 是酵素補充",
-"xh": "<p>Agalsidase beta 是重組 α-galactosidase A 的酵素補充療法（ERT），不是 RNAi，故 B 錯。Onasemnogene abeparvovec 以 AAV9 帶入 SMN1；vutrisiran 與 givosiran 都是 GalNAc 修飾的 siRNA，分別抑制 TTR 與 ALAS1；satralizumab 是抗 IL-6 受體單株抗體。</p><p><strong>補充</strong>　原卷 Saltralizumab 應為 satralizumab。</p>"
+"xh": "<p>Agalsidase beta 是把缺乏的 α-galactosidase A <strong>直接補進去</strong>的酵素治療，不是 RNAi，所以 B 錯。Onasemnogene abeparvovec 用 AAV9 帶入 SMN1（A），見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/29091557/\" target=\"_blank\" rel=\"noopener noreferrer\">首次臨床試驗</a>。Vutrisiran（C）與 givosiran（D）都是 siRNA，分別抑制 TTR 與 ALAS1。Satralizumab 是抗 IL-6 受體的單株抗體（E）。</p><p><strong>補充</strong>　看字尾分類：<strong>-siran</strong> 是 siRNA，<strong>-rsen</strong> 是反義寡核苷酸，<strong>-mab</strong> 是單株抗體。原卷 E 的 Saltralizumab 應為 satralizumab。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 106 章，該章 PDF p.36：Fabry 病的酵素補充；Merritt 14th 第 73 章，該章 PDF p.1：NMOSD 用藥</p>"
 },
 {
 "id": "b115A37",
@@ -810,8 +810,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 37 題",
-"lb": "FSHD 不是三核苷酸",
-"xh": "<p>FSHD1 是 4q35 D4Z4 巨衛星重複單元<strong>縮短</strong>（每單元 3.3 kb），使 DUX4 去抑制，不是三核苷酸擴增。Huntington（CAG）、DM1（CTG）、多數 SCA（CAG；SCA10 為 ATTCT、SCA37 為 ATTTC 五核苷酸）、NIID（NOTCH2NLC 的 GGC）都是三核苷酸重複擴增。</p>"
+"lb": "FSHD 是 D4Z4 變短",
+"xh": "<p>FSHD1 是 4q35 的 <strong>D4Z4 重複變少</strong>，使 DUX4 被打開，不是三核苷酸擴增，選 D。Huntington 是 CAG（A）。DM1 是 CTG（B）。多數 SCA 是 CAG（C）。NIID 是 NOTCH2NLC 的 GGC（E）。</p><p><strong>補充</strong>　例外要記：SCA10、SCA31、SCA37 是<strong>五</strong>核苷酸，SCA36 是<strong>六</strong>核苷酸，DM2 是<strong>四</strong>核苷酸（CCTG），C9orf72 是<strong>六</strong>核苷酸。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 109 章，該章 PDF p.19（書頁 1995）：FSHD 的致病機轉</p>"
 },
 {
 "id": "b115A38",
@@ -832,8 +832,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 38 題",
-"lb": "PMP22 複製數",
-"xh": "<p>三代、體染色體顯性、均勻性脫髓鞘、正中神經 MCV 約 22 m/s，是 CMT1A 的典型表現，最常見原因是 PMP22 重複（duplication），先做 PMP22 複製數分析，A 對。GJB1（CMTX1）傳導速度多為中間型且無男傳男；MFN2 屬軸突型 CMT2A；RFC1 是 CANVAS；TTR 是類澱粉沉積神經病變。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/16481890/\" target=\"_blank\" rel=\"noopener noreferrer\">CMT 基因檢測策略</a></p>"
+"lb": "先看 PMP22 複製數",
+"xh": "<p>三代都有、從小高足弓、神經傳導<strong>均勻變慢</strong>（約 22 m/s），是典型的 CMT1A，最常見原因是 <strong>PMP22 重複</strong>，所以先做複製數分析，選 A。策略見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/16481890/\" target=\"_blank\" rel=\"noopener noreferrer\">CMT 基因檢測研究</a>。GJB1 是性聯，傳導速度多為中間型，也不會父傳子（B）。MFN2 是軸突型 CMT2A（C）。RFC1 造成感覺神經節病變與失調（D）。TTR 是類澱粉病變（E）。</p><p><strong>補充</strong>　同一段基因：<strong>多一份</strong>是 CMT1A，<strong>少一份</strong>是遺傳性壓迫易感性神經病變（HNPP）。定序看不出整段多或少，所以要先做複製數。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 106 章，該章 PDF p.23（書頁 1875）：CMT1A 的重複</p>"
 },
 {
 "id": "b115A39",
@@ -854,8 +854,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 39 題",
-"lb": "MLPA 找 SPAST 缺失",
-"xh": "<p>SPAST 是體染色體顯性遺傳性痙攣性下身麻痺最常見的基因（SPG4），約兩成的致病變異是外顯子層級的大片段缺失或重複，一般 NGS panel 抓不到，下一步應以 MLPA 等複製數方法檢測，B 對。ATXN2 是 SCA2；肌肉切片、粒線體定序與寡株帶對單純型 HSP 的價值低。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/17035675/\" target=\"_blank\" rel=\"noopener noreferrer\">SPAST 大片段缺失</a></p>"
+"lb": "MLPA 找 SPAST 大片段",
+"xh": "<p>顯性遺傳的單純型痙攣性下肢麻痺最常見是 <strong>SPAST</strong>（SPG4）。一般定序沒抓到點突變時，下一步是用 MLPA 等方法找<strong>外顯子層級的缺失或重複</strong>，選 B。<a href=\"https://pubmed.ncbi.nlm.nih.gov/17035675/\" target=\"_blank\" rel=\"noopener noreferrer\">SPAST 大片段缺失研究</a> 顯示這類變異並不少見。ATXN2 是小腦失調的 SCA2（A）。肌肉切片（C）、粒線體定序（D）與寡株帶（E）對這個表現的幫助都很小。</p><p><strong>補充</strong>　同樣的道理也用在 Duchenne（DMD）與 CMT1A：<strong>先查缺失或重複，再查點突變</strong>。</p>"
 },
 {
 "id": "b115A40",
@@ -876,8 +876,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 40 題",
-"lb": "Fabry 病 GLA",
-"xh": "<p>年輕男性中風、兒童期起的肢端燒灼痛、軀幹下部與陰囊的血管角質瘤、蛋白尿與腎功能不全、肥厚型心肌病變，是 Fabry 病（X 染色體性聯，GLA 基因）的典型組合，D 對。NOTCH3、HTRA1、CTSA、COL4A1 都會造成小血管病，但沒有這些全身表現。</p>"
+"lb": "Fabry 病查 GLA",
+"xh": "<p>年輕中風、從小<strong>四肢燒灼痛</strong>、下軀幹與陰囊的<strong>血管角質瘤</strong>、蛋白尿與肥厚型心肌病變，是 Fabry 病，基因是 X 染色體上的 <strong>GLA</strong>，選 D。NOTCH3（A）是 CADASIL，HTRA1（B）是 CARASIL，CTSA（C）是 CARASAL，COL4A1（E）是腦小血管病合併出血與眼、腎病變，都沒有這組皮膚與疼痛表現。</p><p><strong>補充</strong>　Fabry 可用酵素補充或 migalastat 治療，所以年輕中風合併腎臟或心臟問題時值得篩檢。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 106 章，該章 PDF p.36：皮膚病灶與全身表現</p>"
 },
 {
 "id": "b115A41",
@@ -898,8 +898,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 41 題",
-"lb": "Miyoshi：dysferlin",
-"xh": "<p class=\"caution\"><strong>判讀提醒　原答非排他</strong></p><p>年輕人小腿後側（腓腸肌）萎縮、無法單腳墊腳尖、背屈正常，是 Miyoshi 遠端肌病變的典型表現，最常見的致病基因是 DYSF（dysferlin），與 LGMD R2（舊稱 LGMD2B）同屬 dysferlinopathy，故選 D。Welander（TIA1）以手部伸肌開始；GNE 肌病變以脛前肌為主、股四頭肌保留；Emery-Dreifuss 有早期攣縮與心臟傳導異常。</p><p><strong>補充</strong>　LGMD R12（ANO5）也會造成 Miyoshi 樣表現（MMD3），且在歐洲常見；若題目只看小腿表現，E 也說得通。本題原答依最常見的 DYSF 出題。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.2208（遠端肌病變表：Miyoshi 1 為 dysferlin、Miyoshi 2 為 anoctamin 5）</p>"
+"lb": "Miyoshi 與 dysferlin",
+"xh": "<p class=\"caution\"><strong>判讀提醒　E 也有可能，但 D 最常見</strong></p><p>LGMD R12 是 anoctamin 5（ANO5）變異，也會有 Miyoshi 樣的小腿後側無力。題目沒有基因結果，只能依最常見的 DYSF 作答，官方答案 D 合理但不完全排他。</p><p>年輕人<strong>小腿後側萎縮、無法墊腳尖</strong>，背屈正常，是 Miyoshi 肌病變，最常由 <strong>DYSF</strong> 引起，與 LGMD R2 同屬 dysferlinopathy，選 D。Welander 從手指伸肌開始（A）。GNE 肌病變先傷脛前肌、垂足，股四頭肌保留（B）。Emery-Dreifuss 有早期攣縮與心臟傳導異常（C）。</p><p><strong>補充</strong>　Dysferlin 與 anoctamin 5 的 CK 都常常很高。遠端肌病變先看<strong>前側還是後側</strong>：後側想 Miyoshi，前側想 GNE。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 109 章，該章 PDF p.13（書頁 1989）：dysferlin 與 Miyoshi 的關係；B&amp;D 8th 第 109 章，該章 PDF p.14（書頁 1990）：ANO5 也有相似表現</p>"
 },
 {
 "id": "b115A42",
@@ -920,8 +920,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 42 題",
-"lb": "Pompe：GAA 活性",
-"xh": "<p>近端無力、早期呼吸肌受影響（平躺時 FVC 下降超過 20%，代表橫膈無力）、CK 輕度上升、EMG 在脊旁肌有大量纖維顫動且無肌強直，強烈提示晚發型 Pompe 病，下一步是乾血片或白血球的酸性 α-葡萄糖苷酶（GAA）活性檢測，確診後再做基因與酵素補充。DM1 會有肌強直放電；重症肌無力題目已否認眼與延腦症狀；ragged-red fiber 是粒線體肌病變。</p>",
+"lb": "晚發型 Pompe 驗 GAA",
+"xh": "<p>近端無力，再加上<strong>平躺時 FVC 大幅下降</strong>，代表橫膈無力；EMG 在脊旁肌有大量纖維顫動，最像成人型 Pompe 病，下一步驗 <strong>GAA 酵素活性</strong>，選 E。肌炎抗體（A）解釋不了這麼早的橫膈無力。DM1 會有肌強直（B）。沒有眼瞼下垂、複視或波動，不像重症肌無力（C）。Ragged-red fiber 是粒線體肌病變（D）。</p><p><strong>補充</strong>　乾血片就能驗。平躺與坐姿 FVC 相差<strong>超過 20–25%</strong> 就要懷疑橫膈無力。Pompe 有酵素補充治療，不要漏掉。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 109 章，該章 PDF p.30（書頁 2006）：成人型表現；EMG 4th 第 38 章，該章 PDF p.5：脊旁肌的 EMG 異常</p>",
 "tp": [
 "metamyo"
 ]
@@ -945,8 +945,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 43 題",
-"lb": "GLUT1 腦脊髓液乳酸不高",
-"xh": "<p>GLUT1 缺乏症是腦部葡萄糖運輸不足：腦脊髓液葡萄糖低（多 < 40 mg/dL，CSF/血糖比 < 0.45），乳酸<strong>正常或偏低</strong>，這是與粒線體病或感染的區別，故 D 錯。SLC2A1 多為異型合子新突變；表現隨年齡變化，可有失神癲癇、運動失調與陣發性運動誘發異動症；空腹與運動會誘發；生酮飲食提供替代能源，是主要治療。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/37076312/\" target=\"_blank\" rel=\"noopener noreferrer\">GLUT1 缺乏症血液檢測</a></p>"
+"lb": "GLUT1 的 CSF 乳酸不高",
+"xh": "<p>GLUT1 缺乏是葡萄糖進不了腦，腦脊髓液<strong>葡萄糖低、乳酸正常或偏低</strong>，所以 D 說乳酸高是錯的。SLC2A1 多為異型合子變異（A）。表現隨年齡而變，可有運動誘發的異動症（B），空腹與運動會誘發（C）。生酮飲食用酮體代替葡萄糖，是主要治療（E）。<a href=\"https://pubmed.ncbi.nlm.nih.gov/23890838/\" target=\"_blank\" rel=\"noopener noreferrer\">GLUT1 回顧</a> 有完整說明，<a href=\"https://pubmed.ncbi.nlm.nih.gov/37076312/\" target=\"_blank\" rel=\"noopener noreferrer\">血液檢測研究</a> 提供不必腰椎穿刺的初步檢查。</p><p><strong>補充</strong>　腦脊髓液葡萄糖低時看乳酸：<strong>乳酸也高</strong>想感染或粒線體病，<strong>乳酸不高</strong>想 GLUT1。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 139 章，該章 PDF p.4：GLUT1 的腦脊髓液特徵</p>"
 },
 {
 "id": "b115A44",
@@ -967,8 +967,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 44 題",
-"lb": "VPS13A 體染色體隱性",
-"xh": "<p>舞蹈、抽動、癲癇、肌萎縮與反射消失、自咬唇舌與「舌推出食物」的進食型肌張力不全、棘狀紅血球與 CK 上升，是舞蹈棘紅血球症（chorea-acanthocytosis），VPS13A 體染色體隱性，C 對。McLeod 症候群（XK，性聯）也有棘紅血球與高 CK，但多為成年男性、合併心肌病變，進食型肌張力不全與自咬較少；ATN1 是 DRPLA；C9orf72 是 FTD/ALS；NKX2-1 是良性遺傳性舞蹈症。</p>"
+"lb": "VPS13A 隱性遺傳",
+"xh": "<p>舞蹈、癲癇、肌萎縮、反射消失、<strong>咬嘴唇舌頭</strong>與把食物推出來的進食型肌張力不全，加上棘狀紅血球與 CK 高，是 chorea-acanthocytosis，<strong>VPS13A、體染色體隱性</strong>，選 C。McLeod 症候群（XK）是性聯，也有棘紅血球，但較少進食型肌張力不全，心肌病變較多（B）。ATN1 是 DRPLA（A）。C9orf72 以 ALS 與額顳葉失智為主（D）。NKX2-1 是良性遺傳性舞蹈症（E）。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 96 章，該章 PDF p.26（書頁 1523）：神經棘紅血球症的分型</p>"
 },
 {
 "id": "b115A45",
@@ -990,7 +990,7 @@
 "t": "A",
 "src": "115 年神專 A 第 45 題",
 "lb": "MRgFUS 主要治震顫",
-"xh": "<p>依台灣巴金森病治療共識，MR 導引聚焦超音波主要用於藥物難治、以震顫為主的病人（單側視丘 Vim 燒灼）；藥物難治的動作波動與異動症主要考慮 DBS 或連續輸注療法，故 E 錯。A–D 都符合共識：症狀輕微可用 MAO-B 抑制劑；年長且影響生活者優先 levodopa；年輕人可先用多巴胺促效劑但需監測衝動控制障礙；動作波動先調整藥物。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/37674429/\" target=\"_blank\" rel=\"noopener noreferrer\">台灣巴金森治療共識</a></p>"
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/37674429/\" target=\"_blank\" rel=\"noopener noreferrer\">台灣巴金森治療共識</a> 中，MRgFUS 主要用於<strong>藥物控制不佳的震顫</strong>。藥物難治的動作波動與異動症，主要考慮 DBS 或持續輸注治療，所以 E 錯。症狀輕微可用 MAO-B 抑制劑（A）。年長且影響生活者優先 levodopa（B）。年輕人可先用多巴胺促效劑，但要注意衝動控制障礙（C）。出現動作波動要先調藥，再談進階治療（D）。</p><p><strong>補充</strong>　進階治療分工：<strong>震顫</strong>想 MRgFUS 或 DBS，<strong>波動與異動症</strong>想 DBS 或持續輸注。</p>"
 },
 {
 "id": "b115A46",
@@ -1011,8 +1011,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 46 題",
-"lb": "原發性直立性震顫",
-"xh": "<p>站立數秒後出現不穩，坐下、扶靠或開始走路就消失，下肢表面 EMG 顯示兩側高度同步的高頻放電（約 13–18 Hz，B&D 寫 14–16 Hz），是原發性直立性震顫（primary orthostatic tremor）的特徵。病人常說的是「不穩」而非抖動，肉眼不易看到，需靠 EMG 或聽診腓腸肌的「直升機聲」。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.332（站立數秒後下肢 14–16 Hz 規律收縮）</p>"
+"lb": "站立時 14–16 Hz",
+"xh": "<p>站著幾秒就不穩，坐下、扶著或開始走就好，腿部 EMG 有<strong>高度同步的 14–16 Hz</strong> 放電，是原發性直立性震顫，選 C。本態性震顫頻率較低，也不是只在站立時出現（A）。肌張力不全震顫不規則，與姿勢有關（B）。Holmes 震顫頻率很慢（約 4.5 Hz 以下），靜止、姿勢、動作時都有（D）。功能性震顫的頻率會變、會被分心影響（E）。</p><p><strong>補充</strong>　病人說的是「站不穩」而不是「抖」，把聽診器放在小腿可聽到像直升機的聲音。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 24 章，該章 PDF p.11（書頁 320）：直立性震顫的 EMG 頻率</p>"
 },
 {
 "id": "b115A47",
@@ -1033,8 +1033,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 47 題",
-"lb": "Primidone",
-"xh": "<p>雙側動作與姿勢性手抖，無巴金森或小腦徵象，是本態性震顫。第一線藥物是 propranolol 與 primidone；此人有嚴重氣喘與二度房室傳導阻滯，β-blocker 禁忌，因此選 primidone。Levodopa、trihexyphenidyl、pramipexole 對本態性震顫無效。</p>"
+"lb": "氣喘與房室阻滯選 primidone",
+"xh": "<p>雙手姿勢與動作時抖、沒有巴金森或小腦徵象，是本態性震顫。第一線是 propranolol 與 primidone；<strong>氣喘與二度房室傳導阻滯</strong>不能用 propranolol（A），所以選 B。Levodopa（C）、trihexyphenidyl（D）與 pramipexole（E）是治療巴金森病的藥，對本態性震顫沒有角色。</p><p><strong>補充</strong>　Primidone 要從很低的劑量睡前開始，第一顆常有嗜睡、噁心與走路不穩。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 76 章，該章 PDF p.13：本態性震顫的用藥；Merritt 14th 第 76 章，該章 PDF p.14：propranolol 的禁忌</p>"
 },
 {
 "id": "b115A48",
@@ -1055,8 +1055,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 48 題",
-"lb": "震顫頻率被帶動",
-"xh": "<p>要求病人另一手做固定節律的動作時，原本的震顫頻率跟著改變成相同節律（entrainment），或注意力分散時震顫減輕或停止，是功能性震顫的特徵。Overflow、指鼻試驗加重、飲酒改善、工作特異性都見於器質性疾病（如肌張力不全、意向性震顫、本態性震顫）。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th PDF p.577（Table 13.4 功能性動作障礙警訊，含 entrainment）</p>"
+"lb": "震顫頻率被帶走",
+"xh": "<p>請病人用另一隻手跟著打拍子，原本的震顫<strong>改成同樣的節奏</strong>，叫 entrainment，是功能性震顫的特徵，選 C。Overflow 是肌張力不全擴散到鄰近肌肉（A）。指鼻時變差是小腦意向性震顫（B）。喝酒會好是本態性震顫或 myoclonus-dystonia（D）。只在特定動作出現是局部肌張力不全（E）。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 13 章，該章 PDF p.16：功能性動作障礙的檢查線索</p>"
 },
 {
 "id": "b115A49",
@@ -1077,8 +1077,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 49 題",
-"lb": "父源才有提前",
-"xh": "<p>Huntington 病的提前發病（anticipation）主要見於<strong>父親</strong>遺傳時，因為 CAG 重複在精子生成中較不穩定、易擴增；青少年型多由父親遺傳，故 D 錯。PRKN 失去 E3 泛素連接酶功能，影響粒線體自噬；MAPT 是 tau 包涵體，GRN 是 TDP-43；GBA 是巴金森病與路易體失智症最常見的遺傳危險因子；Friedreich 失調是 FXN intron 1 的 GAA 擴增造成轉錄沉默。</p>"
+"lb": "父親遺傳才容易提前",
+"xh": "<p>Huntington 病的提前發病主要發生在 CAG 由<strong>父親</strong>遺傳時，因為精子形成時重複數容易增加，所以 D 說母親是錯的。PRKN 是隱性的早發巴金森，失去 E3 泛素連接酶功能（A）。MAPT 是 tau 包涵體，GRN 是 TDP-43（B）。GBA 是巴金森病與路易體失智最常見的遺傳風險因子（C）。Friedreich 失調是 FXN 內含子 1 的 GAA 擴增（E）。</p><p><strong>補充</strong>　對照：<strong>先天型肌強直失養症（DM1）</strong> 相反，通常由<strong>母親</strong>遺傳。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 96 章，該章 PDF p.25（書頁 1522）：父源遺傳與提前發病；Merritt 14th 第 86 章，該章 PDF p.9：GBA 與巴金森病的風險</p>"
 },
 {
 "id": "b115A50",
@@ -1099,8 +1099,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 50 題",
-"lb": "Lesch-Nyhan 點突變",
-"xh": "<p>傳統全外顯子定序擅長找點突變與小片段插入缺失，不能可靠偵測重複擴增。Lesch-Nyhan 症候群是 HPRT1 的點突變或小缺失，WES 可以找到。DRPLA（ATN1 CAG）、Huntington（HTT CAG）、FXTAS（FMR1 CGG premutation）、NIID（NOTCH2NLC GGC）都是重複擴增，需要特定 PCR 或長讀長定序。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th PDF p.2792（WES 不易偵測重複擴增與大片段缺失）</p>"
+"lb": "WES 找得到點突變",
+"xh": "<p>全外顯子定序擅長找<strong>點突變與小片段插入或缺失</strong>，但不容易抓到重複擴增。Lesch-Nyhan 是 HPRT1 的點突變或小缺失，最可能被找到，選 B。DRPLA（A）、Huntington（C）、FXTAS（D）與 <a href=\"https://pubmed.ncbi.nlm.nih.gov/38586597/\" target=\"_blank\" rel=\"noopener noreferrer\">NIID</a>（E）都是<strong>重複擴增</strong>，要用專門的 PCR 或長讀長定序。</p><p><strong>補充</strong>　所以懷疑遺傳性失調或舞蹈症時，<strong>先做重複擴增檢測</strong>，陰性再做外顯子定序，不要反過來。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 82 章，該章 PDF p.1：先驗重複擴增，陰性再考慮外顯子定序</p>"
 },
 {
 "id": "b115A51",
@@ -1121,8 +1121,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 51 題",
-"lb": "D2 受體阻斷",
-"xh": "<p>Metoclopramide 是中樞 D2 受體拮抗劑，阻斷紋狀體突觸後多巴胺受體造成藥物性巴金森症，常為兩側對稱，停藥後數週至數月改善，故 B。A 是巴金森病本身的機轉；藥物性巴金森症若停藥後仍不改善，要懷疑潛在的巴金森病被藥物揭露。</p>"
+"lb": "D2 受體被擋住",
+"xh": "<p>Metoclopramide 會進入腦部阻斷<strong>突觸後 D2 受體</strong>，造成對稱性的藥物性巴金森症，停藥後改善，選 B。黑質神經元退化是巴金森病本身（A），停藥不會好。這類藥是擋住受體，不是增加多巴胺釋放（C）。視丘下核破壞會造成 hemiballism（D）。銅沉積是 Wilson 病（E）。</p><p><strong>補充</strong>　停藥幾個月仍不好，要懷疑是<strong>被藥物提早揭露的巴金森病</strong>，可做多巴胺轉運體影像區分。止吐可改用不太進腦的 domperidone。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 86 章，該章 PDF p.5：造成藥物性巴金森症的藥</p>"
 },
 {
 "id": "b115A52",
@@ -1144,7 +1144,7 @@
 "t": "A",
 "src": "115 年神專 A 第 52 題",
 "lb": "銅藍蛋白低、尿銅高",
-"xh": "<p>年輕人構音障礙、肌張力不全、黃疸，加上 Kayser-Fleischer 環，是 Wilson 病。支持診斷的檢驗是血清銅藍蛋白降低、24 小時尿銅增加（> 100 μg/day），B 對。A 方向相反；鐵蛋白升高見於鐵沉積症；anti-GAD65 是僵直人症候群；銅藍蛋白低而尿銅也低，可見於 aceruloplasminemia 或營養不良，不是 Wilson。</p>"
+"xh": "<p>年輕人構音障礙、肌張力不全、黃疸，加上 <strong>Kayser-Fleischer 環</strong>，是 Wilson 病，檢驗是<strong>血清銅藍蛋白低、24 小時尿銅高</strong>，選 B。A 的方向相反。C 指向鐵代謝疾病。anti-GAD65 與僵直人症候群、小腦失調有關（D）。銅藍蛋白低但尿銅也低，要想到 aceruloplasminemia 或缺銅（E）。</p><p><strong>補充</strong>　銅藍蛋白是急性期蛋白，發炎或懷孕時會被拉高，<strong>正常也不能排除</strong> Wilson 病。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 96 章，該章 PDF p.31（書頁 1528）：Wilson 病的診斷檢驗</p>"
 },
 {
 "id": "b115A53",
@@ -1165,8 +1165,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 53 題",
-"lb": "PSP（Richardson）",
-"xh": "<p>發病第一年內反覆跌倒、明顯姿勢不穩、垂直（向下）隨意眼動受限但頭眼反射保留（核上性麻痺）、軸性僵直、無靜止型震顫、levodopa 反應差，是進行性核上眼神經麻痺 Richardson 型。MSA-P 以自律神經失調與小腦徵象為線索；CBD 以不對稱失用、異己肢為主；DLB 有早期失智、視幻覺與波動。</p>"
+"lb": "一年內跌倒加下視困難",
+"xh": "<p>發病第一年就<strong>反覆跌倒</strong>、<strong>主動往下看困難</strong>但頭眼反射仍在（核上性）、軸心僵硬、levodopa 反應差，是 PSP 的 Richardson 型，選 B。巴金森病不會這麼早跌倒，且多有靜止震顫（A）。MSA-P 以自律神經失調為主（C）。CBD 明顯不對稱，有失用與異手（D）。DLB 有失智、視幻覺與意識波動（E）。</p><p><strong>補充</strong>　影像線索是中腦萎縮的「蜂鳥徵象」。頭眼反射保留，代表問題在<strong>核以上</strong>，不是眼動神經核。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 87 章，該章 PDF p.4：PSP 的早期姿勢不穩；Merritt 14th 第 87 章，該章 PDF p.4：主動下視困難</p>"
 },
 {
 "id": "b115A54",
@@ -1187,8 +1187,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 54 題",
-"lb": "年紀大不是不良預測",
-"xh": "<p>高齡本身不是分流手術反應差的獨立預測因子，許多 80 歲以上病人分流後仍有改善，故 E 錯。NPH 造成腦室周圍白質功能異常與退化；步態寬基、磁吸樣；失智與尿失禁明顯（病程較晚期）者分流效果較差；開放壓在正常上限者，分流成功機會可能較高。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th PDF p.3658（高齡不是分流反應差的顯著預測因子）</p>"
+"lb": "高齡不是效果差的因子",
+"xh": "<p>年紀大<strong>並不能</strong>預測分流效果不好，所以 E 錯。NPH 會造成腦室周圍白質功能異常與退化（A）。步態是寬底、小步、腳像黏在地上（B）。已有失智與尿失禁的人，分流失敗較常見（C）。腦脊髓液壓力在正常偏高，分流較可能有效（D）。</p><p><strong>補充</strong>　三大症狀中<strong>步態</strong>最早出現，也最容易改善；失智最難恢復。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 110 章，該章 PDF p.24：年齡與分流反應；Merritt 14th 第 110 章，該章 PDF p.23：開放壓與預後</p>"
 },
 {
 "id": "b115A55",
@@ -1209,8 +1209,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 55 題",
-"lb": "失智、神經病變、腦炎樣發作",
-"xh": "<p class=\"caution\"><strong>判讀提醒　題幹誤植</strong></p><p>神經元核內包涵體病（NIID）的表現多樣：失智、周邊神經病變、類腦炎發作（意識障礙、頭痛、局部缺損）、自律神經失調等，B 對。致病為 NOTCH2NLC 的 <strong>GGC</strong> 重複擴增（A 寫 GCC）；包涵體也見於膠質細胞、皮膚纖維母細胞與汗腺細胞，皮膚切片是重要診斷工具；DWI 皮質與髓質交界的高訊號會隨時間延伸；週期性尖波是 CJD 的 EEG 表現。</p><p><strong>補充</strong>　題幹寫「normal pressure hydrocephalus (NIID)」，依括號與選項應指 NIID。</p>"
+"lb": "失智、神經病變、類腦炎",
+"xh": "<p class=\"caution\"><strong>判讀提醒　題幹疾病名稱誤植</strong></p><p>題幹寫「normal pressure hydrocephalus (NIID)」，依括號縮寫與選項，問的是<strong>神經元核內包涵體病（NIID）</strong>。</p><p>NIID 表現多樣，有<strong>失智、周邊神經病變與類似腦炎的發作</strong>，選 B，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/37332983/\" target=\"_blank\" rel=\"noopener noreferrer\">急性腦病變的 NIID 病例</a>。基因是 NOTCH2NLC 的 <strong>GGC</strong> 擴增，不是 GCC（A）。包涵體不只在神經元，皮膚的汗腺細胞與脂肪細胞也有，所以皮膚切片可以診斷（C），見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/35411397/\" target=\"_blank\" rel=\"noopener noreferrer\">台灣 NIID 研究</a>。DWI 皮質髓質交界的亮帶會隨時間延伸，不是固定不變（D）。1–2 Hz 週期性尖波是 CJD（E）。</p><p><strong>補充</strong>　台灣這篇研究在原因不明的成人白質病變中，約兩成（32/161）是 NIID。</p>"
 },
 {
 "id": "b115A56",
@@ -1231,8 +1231,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 56 題",
-"lb": "Ashkenazi、GAG 缺失",
-"xh": "<p>DYT1（TOR1A）早發型全身性肌張力不全，在 Ashkenazi 猶太人較常見，絕大多數是 exon 5 的同框 GAG 缺失（ΔE302/303），A 對。典型以兒童或青少年肢體（常為下肢）開始、再擴散，很少以喉部為主；體染色體顯性、外顯率約 30%；多在 26 歲前發病；torsinA 屬 AAA+ ATPase，參與核膜與內質網功能，不是多巴胺轉運體。</p>"
+"lb": "Ashkenazi 與 GAG 缺失",
+"xh": "<p>DYT1 在 <strong>Ashkenazi 猶太人</strong>較常見，幾乎都是 TOR1A <strong>exon 5 少一組 GAG</strong>，選 A。多在兒童期從<strong>腿或手</strong>開始再擴散，不是以喉部為主（B）。遺傳是<strong>顯性但外顯率低</strong>，不是隱性（C）。40 歲以後才發病極為罕見（D）。TorsinA 是 ATPase 家族的蛋白，與內質網及核膜有關，不是多巴胺轉運體（E）。</p><p><strong>補充</strong>　外顯率約 <strong>30%</strong>，所以帶因的父母常常完全沒有症狀。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 96 章，該章 PDF p.28（書頁 1525）：DYT1 的族群分布；B&amp;D 8th 第 96 章，該章 PDF p.28（書頁 1525）：發病年齡</p>"
 },
 {
 "id": "b115A57",
@@ -1253,8 +1253,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 57 題",
-"lb": "THAP1、ATP1A3 反應差",
-"xh": "<p>遺傳性肌張力不全中，TOR1A（DYT1）對 GPi-DBS 反應最好；THAP1（DYT6）以顱頸部與喉部為主，改善較少；ATP1A3（快速發作肌張力不全巴金森症）反應差或不一致，E 對。活動型（mobile）比固定姿勢型反應好；後天性（如腦性麻痺）與 MRI 有結構異常者反應較差。</p>"
+"lb": "THAP1、ATP1A3 效果差",
+"xh": "<p>GPi-DBS 對 <strong>TOR1A</strong> 肌張力不全效果最好，對 THAP1 較不穩定，對 ATP1A3（快速發作型肌張力不全巴金森症）則差，選 E，所以 B 說 TOR1A 效果差是錯的。<a href=\"https://pubmed.ncbi.nlm.nih.gov/38646731/\" target=\"_blank\" rel=\"noopener noreferrer\">長期 GPi-DBS 研究與統合分析</a> 也顯示不同基因的效果差很多。會動的肌張力不全比固定姿勢的反應好（A）。後天性如腦性麻痺的效果比單純遺傳型差（C）。MRI 有結構異常時預後較差（D）。</p><p><strong>補充</strong>　臨床意義：做 DBS 前先做基因檢查，有助於事先說明能期待多少改善。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 79 章，該章 PDF p.19：ATP1A3 型對 DBS 無效</p>"
 },
 {
 "id": "b115A58",
@@ -1275,8 +1275,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 58 題",
-"lb": "VEGF 上升是主要診斷依據",
-"xh": "<p>POEMS 症候群的強制條件是多發性神經病變與單株漿細胞增生（幾乎都是 λ），主要條件包括 Castleman 病、硬化性骨病變與血清 <strong>VEGF</strong> 上升，B 對。必須是單株（不是多株）；類澱粉沉積是 AL 類澱粉症；POEMS 骨病變以硬化性為主，不是多發性骨髓瘤的打洞狀溶骨；anti-GM1 見於多灶性運動神經病變。</p>"
+"lb": "VEGF 上升是主要條件",
+"xh": "<p>POEMS 的主要條件包含多發性神經病變、<strong>單株</strong>漿細胞病、<strong>硬化性</strong>骨病灶、<strong>VEGF 上升</strong>與 Castleman 病，選 B，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/31012139/\" target=\"_blank\" rel=\"noopener noreferrer\">POEMS 2019 更新</a>。是單株不是多株（A）。類澱粉沉積是 AL 類澱粉病（C）。打洞狀溶骨是多發性骨髓瘤（D）。anti-GM1 是多灶性運動神經病變（E）。</p><p><strong>補充</strong>　像 CIDP 但 <strong>IVIG 無效</strong>，再加上視乳頭水腫、皮膚變黑、器官腫大，就要驗 VEGF 與單株蛋白。視乳頭水腫、器官腫大與皮膚變化屬於<strong>次要</strong>條件。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 106 章，該章 PDF p.58（書頁 1900）：POEMS 與 VEGF</p>"
 },
 {
 "id": "b115A59",
@@ -1297,8 +1297,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 59 題",
-"lb": "FVC、MIP 持續下降",
-"xh": "<p>GBS 病人插管時機應依床邊呼吸功能的趨勢：FVC < 20 mL/kg、MIP 弱於 −30 cmH2O、MEP < 40 cmH2O，或快速下降（「20/30/40 規則」），EAN/PNS 指引也建議規律監測。PaCO2 上升出現得太晚，不應作為篩檢；臉部雙側麻痺、輕度代謝性鹼中毒與心搏過速本身都不是插管指標，不過延腦無力、無法清痰時需提早插管。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/37814552/\" target=\"_blank\" rel=\"noopener noreferrer\">EAN/PNS GBS 指引</a></p>",
+"lb": "看 FVC、MIP 的下降趨勢",
+"xh": "<p>GBS 是否早期插管，看<strong>床邊呼吸功能的下降趨勢</strong>，選 A。常用界線是 FVC &lt; 20 mL/kg、MIP 弱於 30 cmH2O、MEP &lt; 40 cmH2O，或比基準下降超過 30%。PaCO₂ 上升是很晚的變化，不能拿來篩檢（B）。只有雙側臉麻痺不是插管指標（C）。輕微代謝性鹼中毒（D）與心跳快（E）也不是。<a href=\"https://pubmed.ncbi.nlm.nih.gov/37814552/\" target=\"_blank\" rel=\"noopener noreferrer\">EAN/PNS GBS 指引</a></p><p><strong>補充</strong>　記成「<strong>20、30、40 規則</strong>」。能講完整句子不代表安全，咳嗽無力已是警訊。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 106 章，該章 PDF p.45（書頁 1887）：預測呼吸衰竭的數值</p>",
 "tp": [
 "gbs"
 ]
@@ -1323,7 +1323,7 @@
 "t": "A",
 "src": "115 年神專 A 第 60 題",
 "lb": "心臟超音波與 PYP",
-"xh": "<p>ATTRv 常合併心臟類澱粉沉積：超音波見對稱性心室中膈與心室壁增厚，99mTc-PYP 心肌攝取陽性，B 對。台灣最常見的是 <strong>Ala97Ser</strong>（A97S），不是 Ala117Ser；diflunisal 與 tafamidis 是四聚體穩定劑，不會降低 TTR 濃度；inotersen 是反義寡核苷酸（ASO），patisiran 才是 siRNA，D、E 兩者對調。</p>"
+"xh": "<p>遺傳性 TTR 類澱粉病常侵犯心臟：超音波看到心室中膈與室壁<strong>增厚</strong>，<strong>99mTc-PYP 陽性</strong>支持心臟沉積，選 B。Diflunisal 與 tafamidis 是穩定四聚體，不會讓血中 TTR 大幅下降（C）。D 與 E 剛好寫反：<strong>inotersen 是反義寡核苷酸</strong>，<strong>patisiran 才是 siRNA</strong>，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/29972753/\" target=\"_blank\" rel=\"noopener noreferrer\">patisiran 試驗</a>。</p><p>A 的前半句是對的。台灣最多的就是 p.Ala117Ser，它和常說的 <strong>Ala97Ser（A97S）是同一個變異</strong>，差別只在編號是否計入前 20 個胺基酸，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/37456942/\" target=\"_blank\" rel=\"noopener noreferrer\">台大 A97S 研究</a>。所以 A 的問題在後半句，也就是皮膚切片剛果紅染色的比較，本題出處為 <a href=\"https://pubmed.ncbi.nlm.nih.gov/41571506/\" target=\"_blank\" rel=\"noopener noreferrer\">2026 年台灣回顧</a>。</p><p><strong>補充</strong>　同理，Val30Met 就是 p.Val50Met。舊編號加 20 就是新編號。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 106 章，該章 PDF p.34：TTR 穩定劑；Merritt 14th 第 91 章，該章 PDF p.1：穩定劑與基因沉默藥物</p>"
 },
 {
 "id": "b115A61",
@@ -1345,7 +1345,7 @@
 "t": "A",
 "src": "115 年神專 A 第 61 題",
 "lb": "FSHD2 是低甲基化",
-"xh": "<p>FSHD2 由 SMCHD1（少數 DNMT3B、LRIF1）變異造成 D4Z4 <strong>低甲基化</strong>，染色質鬆開、DUX4 表現，不是高甲基化，故 D 錯。FSHD 為體染色體顯性，約一到三成是新突變；致病核心是原本沉默的 DUX4 異常表現；FSHD1 是 D4Z4 重複縮短（原卷 contracture 應為 contraction）；不對稱無力是臨床特色。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.2219（FSHD2：SMCHD1 變異致 D4Z4 低甲基化）</p>"
+"xh": "<p>FSHD2 多由 <strong>SMCHD1</strong> 變異引起，使 D4Z4 <strong>低甲基化</strong>、DUX4 被打開，所以 D 說 hypermethylation 是錯的。FSHD 是顯性遺傳，但也有新突變造成的散發個案（A）。關鍵是平常關著的 DUX4 異常表現（B）。FSHD1 是 D4Z4 重複<strong>變短</strong>（C）。左右不對稱是臨床特色（E）。</p><p><strong>補充</strong>　兩型的終點相同，都是 <strong>DUX4 表現</strong>。原卷 C 的 contracture 應為 contraction。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 109 章，該章 PDF p.19（書頁 1995）：FSHD2 的基因；B&amp;D 8th 第 109 章，該章 PDF p.19（書頁 1995）：D4Z4 低甲基化</p>"
 },
 {
 "id": "b115A62",
@@ -1366,8 +1366,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 62 題",
-"lb": "感覺異常需兩條神經",
-"xh": "<p>2021 EAN/PNS 標準：典型 CIDP 需要至少<strong>兩條</strong>神經符合感覺傳導異常，遠端型 CIDP 等變異型的要求不同，故 B 最不適當。A：兩條運動神經符合為 CIDP，只有一條為 possible；C：至少測單側正中、尺（肘下刺激）、腓（腓骨頭下）、脛神經；D：肘部尺神經與膝部腓神經易受壓迫，不列入；E：傳導速度低於正常下限 30% 以上、兩條神經，是強烈支持脫髓鞘的條件之一。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/34327760/\" target=\"_blank\" rel=\"noopener noreferrer\">EAN/PNS CIDP 指引</a></p>",
+"lb": "感覺異常要兩條神經",
+"xh": "<p>2021 年標準中，典型 CIDP 的<strong>感覺傳導異常至少要在兩條神經</strong>，不是一條，所以 B 最不適當。運動傳導要兩條神經符合，只有一條時是 possible（A）。先測單側的正中、尺、腓、脛神經（C）。肘部尺神經與膝部腓神經容易受壓，不列入（D）。兩條神經傳導速度比下限慢 30% 以上，是強烈支持脫髓鞘的條件之一（E）。<a href=\"https://pubmed.ncbi.nlm.nih.gov/34327760/\" target=\"_blank\" rel=\"noopener noreferrer\">EAN/PNS 指引</a></p><p class=\"srcline\"><strong>教科書核對</strong>　EAN/PNS 2021 CIDP 指引 PDF p.5：典型 CIDP 的感覺條件</p>",
 "tp": [
 "gbs"
 ]
@@ -1392,7 +1392,7 @@
 "t": "A",
 "src": "115 年神專 A 第 63 題",
 "lb": "C. jejuni 多為軸突型",
-"xh": "<p>Campylobacter jejuni 是 GBS 最常見的前驅細菌感染，但主要與<strong>軸突型</strong>（AMAN、抗 GM1/GD1a 抗體）相關，不是脫髓鞘型，故 D 最不適當。GBS 感覺症狀通常輕微；第一週腦脊髓液蛋白可正常；早期最常見的電學異常是 H 反射消失與 F 波消失或延遲；血漿置換在發病兩週內開始效益最大（四週內仍有效）。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.2096（C. jejuni 與 AMAN 相關）</p>",
+"xh": "<p>Campylobacter jejuni 是 GBS 最常見的細菌性前驅感染，但主要和<strong>軸突型</strong>（AMAN）有關，不是脫髓鞘型，所以 D 最不適當。感覺喪失通常不明顯，多是遠端震動覺變差（A）。第一週腦脊髓液蛋白可以正常（B）。早期最常見的電學變化是 H 反射消失、F 波消失或變慢（C）。血漿置換在兩週內開始最好（E）。</p><p><strong>補充</strong>　對照：<strong>CMV</strong> 感染後較常見脫髓鞘型，且感覺症狀較重。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 106 章，該章 PDF p.43：C. jejuni 與軸突型；B&amp;D 8th 第 106 章，該章 PDF p.41（書頁 1883）：早期電學變化</p>",
 "tp": [
 "gbs"
 ]
@@ -1416,8 +1416,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 64 題",
-"lb": "原答有誤",
-"xh": "<p class=\"caution\"><strong>判讀提醒　原答與題意不符</strong></p><p>Pompe 病是<strong>體染色體隱性</strong>、溶小體<strong>酸性 α-葡萄糖苷酶</strong>（acid maltase，GAA）缺乏；α-galactosidase 缺乏是 Fabry 病。所以 A 是錯誤敘述，在「何者正確」的題目中不能選。B（典型嬰兒型：全身無力、低張、心臟肥大、肝腫大）、C（青少年型似肢帶型肌失養，呼吸肌易受影響）、D（CK 中度上升，成人可正常）、E（乾血片酵素活性為篩檢）都正確。</p><p><strong>補充</strong>　原卷答案為 A，較可能是題目原意為「何者錯誤（FALSE）」而題幹誤植為 TRUE。若照題幹作答，沒有唯一正解。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.2230（Pompe 為體染色體隱性、溶小體 α-glucosidase 缺乏）</p>",
+"lb": "官方答案 A 是錯誤敘述",
+"xh": "<p class=\"caution\"><strong>判讀提醒　官方答案與題幹不符</strong></p><p>Pompe 病是<strong>體染色體隱性</strong>、缺乏溶小體的<strong>酸性 α-葡萄糖苷酶（GAA）</strong>。A 寫成顯性、α-galactosidase，兩處都錯，後者其實是 Fabry 病。題幹問何者 TRUE，官方卻給 A，較可能是題幹原本要問 FALSE。照題幹字面作答，B、C、D、E 都正確，沒有唯一答案。</p><p>A 是唯一的錯誤敘述。其他選項都符合教科書：典型嬰兒型在出生幾個月內出現低張、心臟肥大與肝腫大（B）；青少年型像 Duchenne 或肢帶型肌失養症，呼吸肌容易先受影響（C）；CK 中度上升，但成人可以正常（D）；乾血片酵素檢查適合當篩檢（E）。</p><p><strong>補充</strong>　易混淆：<strong>Pompe 缺 α-glucosidase，Fabry 缺 α-galactosidase</strong>。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 109 章，該章 PDF p.30（書頁 2006）：Pompe 的遺傳與酵素；B&amp;D 8th 第 109 章，該章 PDF p.30（書頁 2006）：篩檢方法</p>",
 "tp": [
 "metamyo"
 ]
@@ -1441,8 +1441,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 65 題",
-"lb": "Tofersen 適用",
-"xh": "<p>Tofersen 是鞘內注射的反義寡核苷酸，降解 SOD1 mRNA，同時降低突變型與野生型 SOD1 蛋白，FDA 已核准用於 SOD1-ALS，A 對。Riluzole 對散發型與家族型都有小幅延長存活；口服 edaravone 獲 FDA 核准，但 EMA 未核准；VALOR 在 28 週的 ALSFRS-R 主要終點未達統計顯著，是依神經絲輕鏈下降加速核准；確診 SOD1 變異後 riluzole 應繼續併用。 <a href=\"https://doi.org/10.1001/jama.2026.6385\" target=\"_blank\" rel=\"noopener noreferrer\">JAMA ALS 回顧</a></p>"
+"lb": "SOD1 用 tofersen",
+"xh": "<p>Tofersen 是<strong>鞘內注射</strong>的反義寡核苷酸，會同時降低突變型與正常型 SOD1 蛋白，適合這位帶 SOD1 變異的病人，選 A。Riluzole 對散發型也有效（B）。口服 edaravone 在美國核准，歐盟並未核准（C）。<a href=\"https://pubmed.ncbi.nlm.nih.gov/36129998/\" target=\"_blank\" rel=\"noopener noreferrer\">VALOR 試驗</a> 的 28 週 ALSFRS-R 主要終點<strong>沒有達到</strong>（D）。Riluzole 應繼續併用，不是停掉（E），見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/42113599/\" target=\"_blank\" rel=\"noopener noreferrer\">JAMA 2026 ALS 回顧</a>。</p><p><strong>補充</strong>　VALOR 雖未達主要終點，但 SOD1 蛋白與神經絲輕鏈明顯下降，52 週時早用組退步較少，這是核准的依據。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 97 章，該章 PDF p.29（書頁 1563）：ALS 的基本用藥</p>"
 },
 {
 "id": "b115A66",
@@ -1464,7 +1464,7 @@
 "t": "A",
 "src": "115 年神專 A 第 66 題",
 "lb": "氨上升、乳酸不升",
-"xh": "<p>運動數分鐘內抽筋、劇烈運動後肌紅素尿、休息片刻後出現「second wind」，是 McArdle 病（肌肉肝醣磷酸化酶缺乏，GSD V）。前臂運動試驗時，肝醣無法分解產生乳酸，但腺苷酸去胺正常，因此氨正常上升而乳酸不升，C 對。D 兩者都不升代表努力不足；B 乳酸上升而氨不升見於肌腺苷酸去胺酶（MAD）缺乏。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.2229（McArdle：前臂運動試驗乳酸不升、氨上升）</p>"
+"xh": "<p>運動幾分鐘就抽筋、深色尿，休息一下再低強度運動反而輕鬆（<strong>second wind</strong>），是 McArdle 病。肌肉不能分解肝醣，前臂運動試驗<strong>乳酸不升、氨正常上升</strong>，選 C。兩者都上升是正常人（A）。乳酸升而氨不升，是 myoadenylate deaminase 缺乏（B）。兩者都不升，多半是<strong>沒有用力</strong>（D）。乳酸過度上升要想到粒線體疾病（E）。</p><p><strong>補充</strong>　氨在這個試驗中是「有沒有認真做」的內建對照。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 109 章，該章 PDF p.29（書頁 2005）：McArdle 病的前臂運動試驗</p>"
 },
 {
 "id": "b115A67",
@@ -1485,8 +1485,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 67 題",
-"lb": "空腹運動症狀加重",
-"xh": "<p>脂肪酸代謝異常（如 CPT2 缺乏）的病人在長時間耐力運動、空腹、寒冷或感染時症狀加重，因為這些情況下肌肉更依賴脂肪酸，E 對。運動前幾分鐘主要用肝醣（高強度短時間），30–40 分鐘以上的耐力運動才改以脂肪酸為主，所以 A、B、D 的時間與能量來源都說反了；肝醣代謝異常的人反而最怕短時間高強度運動（如舉重），C 錯。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.389（脂肪酸代謝異常者空腹運動症狀加重）</p>",
+"lb": "空腹運動更不舒服",
+"xh": "<p>脂肪酸代謝異常的人，<strong>空腹時運動</strong>症狀會加重，因為這時身體更依賴脂肪酸，選 E。他們可以承受運動的<strong>初期</strong>，真正受不了的是 30–60 分鐘的耐力運動（A）。運動 30–40 分鐘後肌肉主要用脂肪酸，不是碳水化合物（B）。肝醣代謝異常的人最怕的正是舉重這種短而強的運動（C）。頭幾分鐘就痛是肝醣代謝異常，不是脂肪酸問題（D）。</p><p><strong>補充</strong>　一句話：<strong>肝醣管短跑，脂肪管長跑</strong>。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 28 章，該章 PDF p.15：空腹與脂肪酸代謝異常；B&amp;D 8th 第 28 章，該章 PDF p.15：耐力運動時的失能</p>",
 "tp": [
 "metamyo"
 ]
@@ -1510,8 +1510,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 68 題",
-"lb": "RDA 只要約 1–2 mg",
-"xh": "<p>成人維他命 B6 每日建議攝取量只有約 1.3–2 mg，不是 200 mg，故 A 錯。每天 1 g 以上數月可造成感覺神經節病變（感覺性失調、反射消失、Romberg 陽性）；長年每天 200 mg 也有輕度感覺為主的神經病變報告；治療用途一般建議每日不超過 50 mg。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.1424（維他命 B6 每日建議量約 2 mg）</p>"
+"lb": "每日需要量約 2 mg",
+"xh": "<p>維他命 B6 的每日建議量只有約 <strong>2 mg</strong>，不是 200 mg，所以 A 錯。每天 1000 mg 以上，幾個月內就會造成感覺神經病變（B）。長期高劑量會有感覺性失調、反射消失與 Romberg 陽性（C）。每天 200 mg 吃多年，也有輕度感覺神經病變的報告（D）。治療用量最好每天不超過 50 mg（E）。</p><p><strong>補充</strong>　B6 <strong>太多或太少都會傷神經</strong>。用 isoniazid 時會缺 B6，要補充，但不要補過量。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 85 章，該章 PDF p.6（書頁 1296）：每日建議量；B&amp;D 8th 第 85 章，該章 PDF p.6（書頁 1296）：治療用量上限</p>"
 },
 {
 "id": "b115A69",
@@ -1533,7 +1533,7 @@
 "t": "A",
 "src": "115 年神專 A 第 69 題",
 "lb": "約兩成有感覺異常",
-"xh": "<p>平山病（良性局灶肌萎縮、青少年節段性肌萎縮）多在青少年晚期發病，以單側前臂與手部下運動神經元表現為主、二頭肌反射常保留；頸部屈曲 MRI 可見下頸髓萎縮與硬膜後壁前移；對側無症狀肢體的 EMG 也可見輕微神經性變化。B&D 提到約 20% 病人有針刺與觸覺過敏（多在手背），所以「完全沒有感覺異常」的 E 錯（原卷解析）。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.1694（約 20% 手背針刺與觸覺過敏）</p>"
+"xh": "<p>平山病（良性局灶性肌萎縮）以下運動神經元症狀為主，但 B&amp;D 記載約 <strong>20%</strong> 的病人對針刺與觸摸<strong>過度敏感</strong>，所以 E 說完全沒有感覺異常是錯的。多在青少年後期發病，少數到三十多歲（A）。前臂萎縮但肱二頭肌反射保留（B）。低頭姿勢的 MRI 可見 C5 到 T1 脊髓萎縮（C）。沒有症狀的另一側，EMG 也可有輕微變化（D）。</p><p><strong>補充</strong>　特色是肱橈肌保留的「<strong>斜坡狀萎縮</strong>」，通常進展幾年後停止。避免長時間低頭或戴頸圈，目的是減少脊髓受壓。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 97 章，該章 PDF p.14（書頁 1548）：感覺異常的比例</p>"
 },
 {
 "id": "b115A70",
@@ -1555,7 +1555,7 @@
 "t": "A",
 "src": "115 年神專 A 第 70 題",
 "lb": "Anti-NF155 IgG4",
-"xh": "<p>年輕到中年男性、遠端為主的脫髓鞘多神經根病變，合併粗大的動作性震顫、感覺性失調、腦脊髓液蛋白很高、IVIG 反應差，是 anti-neurofascin 155 IgG4 結節病變（autoimmune nodopathy）的典型表現，治療以 rituximab 效果較好。Anti-CNTN1 多為急性發病、年紀較大、可合併腎病症候群；anti-NF186／泛 neurofascin 可很嚴重；IgM anti-GM1 是多灶性運動神經病變。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/39671536/\" target=\"_blank\" rel=\"noopener noreferrer\">Autoimmune nodopathy 回顧</a></p>",
+"xh": "<p>年輕成人、<strong>遠端無力、粗大的動作性震顫、感覺性失調</strong>、腦脊髓液蛋白很高、<strong>IVIG 無效</strong>，是 anti-<strong>NF155</strong> IgG4 的典型樣貌，選 A。CNTN1 多為較年長、快速進展，可合併腎病症候群（B）。CASPR1 常有明顯神經痛與腦神經侵犯（C）。NF186 少見，可以很嚴重（D）。anti-GM1 IgM 是多灶性運動神經病變（E）。詳見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/39671536/\" target=\"_blank\" rel=\"noopener noreferrer\">自體免疫結節病變回顧</a>。</p><p><strong>補充</strong>　IgG4 不太活化補體，也不太與 Fc 受體結合，所以 IVIG 效果差，<strong>rituximab</strong> 較有效。可參考 <a href=\"https://pubmed.ncbi.nlm.nih.gov/39467232/\" target=\"_blank\" rel=\"noopener noreferrer\">難治 CIDP 中辨認 NF155 的病例</a>。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 106 章，該章 PDF p.50（書頁 1892）：NF155 抗體的臨床表現；B&amp;D 8th 第 106 章，該章 PDF p.52（書頁 1894）：治療選擇</p>",
 "tp": [
 "ataxia"
 ]
@@ -1579,8 +1579,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 71 題",
-"lb": "典型表現＋肌內膜發炎",
-"xh": "<p>2024 ENMC 修訂的包涵體肌炎標準以臨床表現為核心：年齡、病程，以及手指深屈肌與膝伸肌（股四頭肌）不對稱無力。在典型臨床表現下，肌肉切片看到肌內膜發炎浸潤（常侵入非壞死肌纖維）即可支持診斷，C 對。Rimmed vacuole 不是唯一必要條件；MHC-I 是瀰漫上調，束周分布是皮肌炎；anti-cN1A 只是支持性；MRI 多見股四頭肌（尤其股內側肌）受累而股直肌相對保留，E 說反了。</p>"
+"lb": "典型表現加肌內膜發炎",
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/38522330/\" target=\"_blank\" rel=\"noopener noreferrer\">2024 年 ENMC 標準</a> 以臨床表現為核心。<strong>手指深屈肌與膝伸肌</strong>不對稱無力這麼典型時，切片看到<strong>肌內膜發炎</strong>就足夠診斷，選 C。Rimmed vacuole 不是唯一必要條件（A）。MHC-I 是廣泛增加；只在肌束邊緣較像皮肌炎（B）。anti-cN1A 只是輔助（D）。MRI 是股內側肌與股外側肌嚴重受侵犯，<strong>股直肌相對保留</strong>，E 剛好說反。</p><p><strong>補充</strong>　50 歲以上「握不緊、上樓腳軟、吞嚥卡」，先想 IBM。它對類固醇與免疫抑制劑的反應差。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 94 章，該章 PDF p.18：臨床定義的 IBM</p>"
 },
 {
 "id": "b115A72",
@@ -1602,7 +1602,7 @@
 "t": "A",
 "src": "115 年神專 A 第 72 題",
 "lb": "Valsalva 第 IV 期",
-"xh": "<p>Valsalva 第 IV 期放氣後回心血量恢復，血壓「超射」，壓力感受器反射使心跳變慢，測的是副交感（迷走）的傳入與傳出，B 對（原卷解析）。等長運動與冷壓試驗主要測交感傳出（血壓上升）；軀幹輻射加熱使手部血流<strong>增加</strong>，由交感神經介導；0.1% adrenaline 對正常瞳孔幾乎無作用，只有節後交感去神經（如 Horner）的瞳孔才會因去神經過敏而明顯放大。</p><p class=\"srcline\"><strong>教科書核對</strong>　Adams & Victor 12th PDF p.551（自律神經功能檢查表）</p>"
+"xh": "<p>Valsalva 第 IV 期血壓<strong>衝過頭、心跳變慢</strong>，這個反射測的是副交感（迷走）的傳入與傳出，選 B。等長握力測的是<strong>交感</strong>血壓反應（A）。軀幹加熱會讓手部血流<strong>增加</strong>，由交感神經控制（C）。0.1% adrenaline 對正常瞳孔幾乎沒作用，瞳孔明顯放大代表節後交感去神經後的過敏（D）。冷壓試驗測的是交感血管收縮，不是迷走神經（E）。</p><p><strong>補充</strong>　看心跳的檢查（深呼吸、Valsalva 比值）多半測<strong>副交感</strong>；看血壓與流汗的檢查多半測<strong>交感</strong>。</p><p class=\"srcline\"><strong>教科書核對</strong>　Adams &amp; Victor 12th 全書 PDF p.551：自律神經功能檢查表；B&amp;D 8th 第 107 章，該章 PDF p.10（書頁 1939）：各項檢查的意義</p>"
 },
 {
 "id": "b115A73",
@@ -1623,8 +1623,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 73 題",
-"lb": "OPMD 顯性遺傳",
-"xh": "<p>PABPN1 外顯子的 GCG（丙胺酸）重複擴增，是眼咽型肌失養（OPMD）：體染色體顯性，多在 60–70 歲左右（A&V 表列第 6–7 個十年）出現眼瞼下垂、吞嚥困難與眼外肌無力，D 對。CK 多正常或輕度上升；intron 的 CCTG 擴增是 DM2（CNBP）；E 把兩種病混在一起：手指、肘、膝攣縮是 Bethlem 肌病變（collagen VI），與 LGMD1A 同源的是肌原纖維肌病變（myotilin）。</p><p class=\"srcline\"><strong>教科書核對</strong>　Adams & Victor 12th PDF p.1407（肌失養症表：OPMD 為 PABPN1 外顯子 GCG 擴增、第 6–7 個十年發病）</p>"
+"lb": "OPMD 是顯性遺傳",
+"xh": "<p>眼瞼下垂、吞嚥困難、眼外肌無力，加上 <strong>PABPN1 的 GCG 擴增</strong>，是眼咽型肌失養症（OPMD），<strong>顯性遺傳</strong>，多在五、六十歲以後發病，選 D。所以 A 的隱性與 CK 十倍、B 的一、二十歲發病都不對。內含子 CCTG 擴增是 DM2（C）。手指、肘、膝攣縮是 Bethlem 肌病變等 collagen VI 疾病，不是 OPMD（E）。</p><p><strong>補充</strong>　晚發的眼瞼下垂合併吞嚥困難，若<strong>不會波動</strong>又有家族史，要想到 OPMD，不是重症肌無力。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 109 章，該章 PDF p.20（書頁 1996）：OPMD 的遺傳；Adams &amp; Victor 12th 全書 PDF p.1407：肌失養症整理表</p>"
 },
 {
 "id": "b115A74",
@@ -1645,8 +1645,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 74 題",
-"lb": "心電圖必做",
-"xh": "<p>Pembrolizumab 引起的免疫相關重症肌無力常合併肌炎（CK 上升）與心肌炎，三者重疊（MG–myositis–myocarditis）死亡率高，必須做 12 導程心電圖、troponin，必要時心臟 MRI，D 對。指引仍以高劑量類固醇為第一線，嚴重者再加 IVIG 或血漿置換；不必先做肌肉切片；ICI 相關 MG 主要是 IgG1 AChR 抗體，IVIG 可用；換成 ipilimumab（CTLA-4）免疫相關副作用更多。 <a href=\"https://doi.org/10.3390/cancers17132063\" target=\"_blank\" rel=\"noopener noreferrer\">ICI 神經副作用回顧</a></p>"
+"lb": "一定要做心電圖",
+"xh": "<p>免疫檢查點抑制劑引起的重症肌無力常和<strong>肌炎、心肌炎</strong>一起出現，<a href=\"https://pubmed.ncbi.nlm.nih.gov/40647363/\" target=\"_blank\" rel=\"noopener noreferrer\">三合一重疊的住院死亡率接近 40%</a>，所以一定要做 <strong>12 導程心電圖</strong>，並驗 troponin，選 D。類固醇仍是第一線，不過要小心短暫惡化，嚴重者同時加 IVIG 或血漿置換（A）。不必等切片才治療（B）。IVIG 可以用（C）。換成 ipilimumab 仍是檢查點抑制劑，副作用不會比較少（E）。</p><p><strong>補充</strong>　看到 CK 很高的「重症肌無力」，要立刻想到合併肌炎與心肌炎。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 108 章，該章 PDF p.15（書頁 1971）：檢查點抑制劑相關肌無力</p>"
 },
 {
 "id": "b115A75",
@@ -1667,8 +1667,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 75 題",
-"lb": "MMN 腦脊髓液蛋白多正常",
-"xh": "<p>多灶性運動神經病變（MMN）的腦脊髓液蛋白通常正常或只輕度上升（多 < 100 mg/dL），明顯蛋白細胞分離不是它的特徵，故 D 錯。高效價 IgM anti-GM1 支持 MMN，治療以 IVIG 為主，類固醇可能惡化；神經根肥厚與 T2 高訊號支持免疫性脫髓鞘；非壓迫處的確定傳導阻滯、同段 SNAP 正常，是 MMN 與 CIDP 的區別；延腦症狀與全身反射亢進提示 ALS。</p>"
+"lb": "MMN 的 CSF 蛋白多正常",
+"xh": "<p>多灶性運動神經病變（MMN）的腦脊髓液蛋白約 <strong>70% 正常</strong>，不會常見 &gt;100 mg/dL，所以 D 錯。IgM anti-GM1 支持 MMN，治療用 IVIG，類固醇可能惡化（A）。神經根肥厚與 T2 亮支持免疫性神經病變（B）。非壓迫處的運動傳導阻滯、感覺電位正常，是 MMN 的特徵（C）。延腦症狀加上全身反射亢進就要想 ALS（E）。</p><p><strong>補充</strong>　分辨三者：<strong>MMN</strong> 感覺正常、CSF 蛋白正常；<strong>CIDP</strong> 感覺異常、CSF 蛋白高；<strong>ALS</strong> 有上運動神經元徵象、沒有傳導阻滯。anti-GM1 只有約 50–60% 陽性，陰性不能排除 MMN。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 106 章，該章 PDF p.54（書頁 1896）：MMN、CIDP、ALS 鑑別表</p>"
 },
 {
 "id": "b115A76",
@@ -1690,7 +1690,7 @@
 "t": "A",
 "src": "115 年神專 A 第 76 題",
 "lb": "CBA 陰性不能排除",
-"xh": "<p>Cell-based assay 只能測已知抗原，陰性不能排除自體免疫腦炎：可能是未知抗原、抗體只在腦脊髓液，或檢驗敏感度不足，故 A 錯。小鼠腦組織染色（TBA）與活神經元培養可以補足 CBA，找出新抗體。</p><p><strong>補充</strong>　E 的比例偏高：NMDAR 腦炎只驗血清，漏診約一成多，因此應同時送腦脊髓液。即使如此，A 仍是明確錯誤的選項。</p>"
+"xh": "<p class=\"caution\"><strong>判讀提醒　E 的比例也偏高</strong></p><p>NMDAR 腦炎只驗血清並不會漏掉約 50%。<a href=\"https://pubmed.ncbi.nlm.nih.gov/24360484/\" target=\"_blank\" rel=\"noopener noreferrer\">Lancet Neurology 2014 年研究</a> 中血清敏感度約 85.6%、腦脊髓液 100%，B&amp;D 寫最多約 13% 只在腦脊髓液陽性。所以 E 也不精確，但 A 是最明確的錯誤，官方答案不變。</p><p>Cell-based assay 只能找到<strong>已知</strong>的抗體，陰性<strong>不能排除</strong>自體免疫腦炎，所以 A 錯。腦組織染色（B）與活神經元染色（C）可以補強，找出新的抗體。新抗體本來就可能被 CBA 漏掉（D）。</p><p><strong>補充</strong>　臨床做法：血清與腦脊髓液<strong>一起送</strong>。臨床很像時，不要因為抗體陰性就延後治療。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 82 章，該章 PDF p.1（書頁 1263）：只在腦脊髓液陽性的比例</p>"
 },
 {
 "id": "b115A77",
@@ -1711,8 +1711,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 77 題",
-"lb": "NMDAR 抗體是內化",
-"xh": "<p>Anti-NMDAR 抗體與受體結合後造成受體交聯與內化，突觸上的 NMDAR 數量減少，屬於可逆的功能性變化，補體與神經元壞死很少，所以多數病人治療後可恢復，C 錯。LGI1 腦炎常見顏面手臂肌張力不全發作，早期免疫治療有效；細胞表面抗體以 ELISA 偽陽性多；DPPX 抗體以腹瀉、體重減輕前驅，接著中樞過度興奮；Morvan 症候群（多為 CASPR2）合併胸腺瘤的比例較高。</p>"
+"lb": "抗體造成受體內化",
+"xh": "<p>Anti-NMDAR 抗體讓受體<strong>互相交聯、被收進細胞內</strong>，表面受體變少，這是<strong>可逆</strong>的，不是補體造成的神經元壞死，所以 C 錯，也因此多數病人治療後會恢復。LGI1 的顏面手臂肌張力不全發作很有特色，早期免疫治療有效（A）。ELISA 會讓抗原變形，細胞表面抗體容易偽陽性（B）。DPPX 先有嚴重腹瀉與體重減輕，再出現過度興奮（D）。Morvan 症候群合併胸腺瘤的比例較高（E）。</p><p><strong>補充</strong>　分界：<strong>細胞表面抗體</strong>多可逆、對治療反應好；<strong>細胞內抗原抗體</strong>由 T 細胞傷害神經元，恢復較差。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 82 章，該章 PDF p.3（書頁 1265）：NMDAR 抗體的作用；B&amp;D 8th 第 82 章，該章 PDF p.4（書頁 1266）：Morvan 與 CASPR2</p>"
 },
 {
 "id": "b115A78",
@@ -1733,8 +1733,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 78 題",
-"lb": "NMDAR 常見自律失調",
-"xh": "<p>Anti-NMDAR 腦炎在急性期常見自律神經不穩：心律不整、血壓波動、體溫異常、中樞性換氣不足，是需要加護照護的主要原因之一，故 D 錯。IgLON5 病以睡眠異常（NREM 與 REM 期異常行為、喘鳴）為先或同時，再出現延腦與步態問題，抗體以 IgG4 為主；NMDAR 腦炎的精神症狀、癲癇、記憶、意識下降與異動（口顏面最常見）都正確；成年女性約四成合併卵巢畸胎瘤。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.1392（Table 82.1：NMDAR 腦炎含自律神經障礙）</p>"
+"lb": "NMDAR 腦炎常見自律失調",
+"xh": "<p>Anti-NMDAR 腦炎<strong>常見</strong>自律神經不穩，例如心律不整、血壓與體溫波動，也常有換氣不足，所以 D 說不常見最不適當。IgLON5 病以特殊的睡眠障礙先出現或同時出現（A），抗體以 IgG4 為主（B）。NMDAR 腦炎的精神症狀、癲癇、記憶變差、意識下降與異動症都是典型（C）。成年女性約四成有卵巢畸胎瘤（E）。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 82 章，該章 PDF p.2（書頁 1264）：自律神經不穩；B&amp;D 8th 第 82 章，該章 PDF p.5（書頁 1267）：IgLON5 病的睡眠表現</p>"
 },
 {
 "id": "b115A79",
@@ -1755,8 +1755,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 79 題",
-"lb": "MOG-IgG",
-"xh": "<p>雙側視神經炎、圓錐（conus）病灶、腦部 MRI 正常、寡株帶陰性、AQP4 陰性，最該驗的是 MOG-IgG（以 cell-based assay）。MOGAD 常見雙側視神經炎與圓錐脊髓炎，2023 國際 MOGAD 診斷標準就是以這些核心臨床事件配合 MOG 抗體。MuSK 是重症肌無力；VGKC 複合體抗體不特異；GAD 是僵直人或小腦失調；NMDAR 是腦炎。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/36706773/\" target=\"_blank\" rel=\"noopener noreferrer\">MOGAD 診斷標準</a></p>"
+"lb": "驗 MOG-IgG",
+"xh": "<p><strong>雙側</strong>視神經炎、<strong>脊髓圓錐</strong>病灶、腦部 MRI 正常、沒有寡株帶、AQP4 陰性，最像 MOGAD，要驗 <strong>MOG-IgG</strong>，選 A，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/36706773/\" target=\"_blank\" rel=\"noopener noreferrer\">2023 年 MOGAD 診斷標準</a>。MuSK 是重症肌無力（B）。單驗 VGKC 不具特異性（C）。GAD 與僵直人症候群、小腦失調有關（D）。NMDAR 是腦炎（E）。</p><p><strong>補充</strong>　MOG 與 AQP4 對照：MOG 偏<strong>雙側視神經前段、圓錐</strong>，恢復較好；AQP4 偏<strong>視交叉、長段中央脊髓、延腦後側</strong>，恢復較差。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 72 章，該章 PDF p.4：MOGAD 的脊髓特徵</p>"
 },
 {
 "id": "b115A80",
@@ -1777,8 +1777,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 80 題",
-"lb": "抑制補體 C5",
-"xh": "<p>Ravulizumab 是長效抗 C5 單株抗體（eculizumab 的改良版），阻止 C5 分裂，阻斷膜攻擊複合物形成，用於 AChR 抗體陽性全身型重症肌無力，E 對。CD19 是 inebilizumab；FcRn 阻斷是 efgartigimod、rozanolixizumab；CD20 是 rituximab；IL-6 受體是 satralizumab、tocilizumab。</p><p><strong>補充</strong>　使用補體抑制劑前要施打腦膜炎雙球菌疫苗。</p>",
+"lb": "擋住補體 C5",
+"xh": "<p>Ravulizumab 是長效的 <strong>C5 抑制劑</strong>，阻止膜攻擊複合物形成，用於 AChR 抗體陽性的重症肌無力，選 E。CD19 是 inebilizumab（A）。FcRn 是 efgartigimod、rozanolixizumab（B）。CD20 是 rituximab（C）。IL-6 受體是 satralizumab、tocilizumab（D）。</p><p><strong>補充</strong>　用藥前要打<strong>腦膜炎雙球菌疫苗</strong>。MuSK 抗體以 IgG4 為主，不活化補體，所以這類藥不適合 MuSK 型。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 93 章，該章 PDF p.27：補體抑制劑治療重症肌無力</p>",
 "tp": [
 "mg"
 ]
@@ -1803,7 +1803,7 @@
 "t": "A",
 "src": "115 年神專 A 第 81 題",
 "lb": "κFLC index",
-"xh": "<p>2024 McDonald 修訂納入腦脊髓液 kappa 游離輕鏈（κFLC）指數，可與寡株帶擇一，作為鞘內 IgG 合成的證據；同時加入中央靜脈徵象（CVS）、paramagnetic rim lesion、視神經為第五個病灶區域等影像生物標記。NfL 與 GFAP 是預後與活性標記，不是診斷條件；MOG 與 AQP4 抗體用於鑑別其他疾病。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/40975101/\" target=\"_blank\" rel=\"noopener noreferrer\">2024 McDonald 標準</a></p>"
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/40975101/\" target=\"_blank\" rel=\"noopener noreferrer\">2024 年 McDonald 標準</a> 新增腦脊髓液 <strong>kappa 游離輕鏈（κFLC）指數</strong>，可以和寡株帶一樣當作鞘內抗體合成的證據，選 B。NfL（A）與 GFAP（C）和疾病活性、預後有關，不是診斷條件。MOG（D）與 AQP4（E）抗體用來排除其他疾病。</p><p><strong>補充</strong>　同次修訂也把<strong>視神經</strong>列為第五個部位，並納入中央靜脈徵象與順磁性邊緣病灶。</p>"
 },
 {
 "id": "b115A82",
@@ -1825,7 +1825,7 @@
 "t": "A",
 "src": "115 年神專 A 第 82 題",
 "lb": "寡株帶不是必要條件",
-"xh": "<p>2025 IPND 修訂沒有要求所有血清陰性病人必須有腦脊髓液寡株帶，反而寡株帶陽性比較傾向 MS，故 B 錯。新標準把 AQP4 陽性與雙陰性分開；AQP4 首選 cell-based assay；強調檢驗時機與品質，並納入 MRI 與視覺系統影像；MOG 陽性者歸為 MOGAD，不再算 NMOSD。 <a href=\"https://doi.org/10.1177/13524585251370543\" target=\"_blank\" rel=\"noopener noreferrer\">2025 IPND 標準</a></p>"
+"xh": "<p>NMOSD 病人只有<strong>不到兩成</strong>有寡株帶，寡株帶陽性反而偏向 MS，因此不可能要求血清陰性者都要有，B 錯。AQP4 陽性與雙陰性分開處理（A）。AQP4 首選 cell-based assay（C）。強調檢驗品質、時機，以及 MRI 與視覺系統影像（D）。MOG 陽性應歸為 MOGAD（E）。<a href=\"https://www.neurologylive.com/view/international-panel-revises-nmosd-diagnostic-criteria-based-evidence-based-consensus\" target=\"_blank\" rel=\"noopener noreferrer\">2025 年 IPND 修訂的報導</a></p><p><strong>補充</strong>　本題原始文獻為 Mult Scler 2025 年的 IPND 修訂。這次只查到報導與書目，沒有讀到全文，細部條文請以原文為準。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 73 章，該章 PDF p.18：寡株帶的比例；Merritt 14th 第 73 章，該章 PDF p.15：與 MS 的鑑別</p>"
 },
 {
 "id": "b115A83",
@@ -1846,8 +1846,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 83 題",
-"lb": "CD19 B 細胞",
-"xh": "<p>Inebilizumab 是抗 CD19 單株抗體，CD19 表現在前 B 細胞到成熟 B 細胞，以及部分漿母細胞與漿細胞，清除範圍比 CD20 廣，N-MOmentum 試驗證實能降低 AQP4 陽性 NMOSD 的復發。CD20 是 rituximab；CD52 是 alemtuzumab；IL-6R 是 satralizumab；C5 是 eculizumab、ravulizumab。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/31495497/\" target=\"_blank\" rel=\"noopener noreferrer\">N-MOmentum 試驗</a></p>"
+"lb": "CD19 範圍較廣",
+"xh": "<p>Inebilizumab 針對 <strong>CD19</strong>，從前 B 細胞一路到漿母細胞與部分漿細胞都會被清除，範圍比 CD20 廣，選 B。<a href=\"https://pubmed.ncbi.nlm.nih.gov/31495497/\" target=\"_blank\" rel=\"noopener noreferrer\">N-MOmentum 試驗</a> 證實能降低 AQP4 陽性 NMOSD 的發作。CD20 是 rituximab（A）。CD52 是 alemtuzumab（C）。IL-6 受體是 satralizumab（D）。C5 是 eculizumab（E）。</p><p><strong>補充</strong>　製造抗體的漿母細胞<strong>有 CD19 但多半沒有 CD20</strong>，這是改打 CD19 的理由。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 73 章，該章 PDF p.25：CD19 與 CD20 的範圍差異</p>"
 },
 {
 "id": "b115A84",
@@ -1869,7 +1869,7 @@
 "t": "A",
 "src": "115 年神專 A 第 84 題",
 "lb": "Anti-LGI1",
-"xh": "<p>年長男性亞急性記憶退化、每天數十次極短暫（< 3 秒）的單側臉與手臂抽動（faciobrachial dystonic seizures），加上低血鈉，是 anti-LGI1 腦炎的典型組合。FBDS 對抗癲癇藥反應差、對免疫治療反應好，早期治療可預防後續邊緣系統腦炎。CASPR2 以 Morvan、神經性肌強直為主；GABA-B 常合併小細胞肺癌與嚴重癲癇；NMDAR 多為年輕女性。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/21416487/\" target=\"_blank\" rel=\"noopener noreferrer\">FBDS 與 LGI1</a></p>"
+"xh": "<p>年長男性、記憶快速變差、每天幾十次<strong>不到 3 秒</strong>的同側臉與手抽動（FBDS），加上<strong>低血鈉</strong>，是 anti-<strong>LGI1</strong> 腦炎，選 B，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/21416487/\" target=\"_blank\" rel=\"noopener noreferrer\">FBDS 與 LGI1 研究</a>。CASPR2 以 Morvan 症候群與神經性肌強直為主（A）。IgLON5 以睡眠障礙與步態、延腦症狀為主（C）。GABA-B 有嚴重癲癇，常合併小細胞肺癌（D）。NMDAR 多為年輕女性（E）。</p><p><strong>補充</strong>　FBDS 對抗癲癇藥效果差，對<strong>免疫治療</strong>反應好，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/29272336/\" target=\"_blank\" rel=\"noopener noreferrer\">免疫治療研究</a>。早治療可以避免後來的認知受損。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 82 章，該章 PDF p.4（書頁 1266）：LGI1 的特徵性發作；B&amp;D 8th 第 100 章，該章 PDF p.22（書頁 1635）：LGI1 與癲癇</p>"
 },
 {
 "id": "b115A85",
@@ -1891,7 +1891,7 @@
 "t": "A",
 "src": "115 年神專 A 第 85 題",
 "lb": "Erb 點到頸髓之間",
-"xh": "<p>N9（Erb 點）正常，代表周邊到臂神經叢遠端的傳導沒問題；N13（頸髓後角）延遲，N20 延遲同樣多，N13–N20 中樞傳導時間正常。延遲因此落在 Erb 點與頸髓產生器之間，例如近端神經根或頸髓感覺路徑，C 對。腕部或臂神經叢遠端病灶會讓 N9 也延遲；視丘皮質或皮質病灶會延長 N13–N20 間期。</p>"
+"xh": "<p>N9 來自 <strong>Erb 點</strong>，正常代表手臂到臂神經叢沒問題；N13 來自<strong>頸髓</strong>，延遲代表問題在 N9 與 N13 之間；N13–N20 間隔正常，代表頸髓以上沒問題。所以病灶在近端神經根或頸髓感覺路徑，選 C。手腕正中神經（A）或 Erb 點以下的臂神經叢（B）病灶，N9 就會變慢。視丘皮質傳導（D）或感覺皮質（E）病灶，會讓 N13–N20 變長或 N20 消失。</p><p><strong>補充</strong>　三個波對應三站：<strong>N9 臂神經叢、N13 頸髓、N20 感覺皮質</strong>。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 26 章，該章 PDF p.18：各波的來源</p>"
 },
 {
 "id": "b115A86",
@@ -1912,8 +1912,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 86 題",
-"lb": "eTNS 也可預防",
-"xh": "<p>經皮三叉神經刺激（eTNS，如 Cefaly）刺激 V1 的眶上與滑車上分支，FDA 核准用於偏頭痛<strong>急性治療與預防</strong>兩種用途，故 B 錯。nVNS 同時核准用於叢發性頭痛與偏頭痛；sTMS 置於枕部，干擾有先兆偏頭痛的皮質擴散性抑制；rTMS 尚未獲 FDA 核准治療偏頭痛。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/30824632/\" target=\"_blank\" rel=\"noopener noreferrer\">非侵入神經調控回顧</a></p>"
+"lb": "eTNS 也能預防",
+"xh": "<p>眶上神經刺激器（eTNS）在美國<strong>最早就是核准用於預防</strong>偏頭痛，後來才加上急性治療，所以 B 說不能預防是錯的。它刺激三叉神經 V1 分支（A）。nVNS 核准用於叢發性頭痛與偏頭痛（C）。單次磁刺激放在枕部，用來干擾皮質擴散性抑制（D）。rTMS 尚未核准用於偏頭痛（E）。整理見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/30824632/\" target=\"_blank\" rel=\"noopener noreferrer\">非侵入神經調控回顧</a> 與 <a href=\"https://pubmed.ncbi.nlm.nih.gov/41117312/\" target=\"_blank\" rel=\"noopener noreferrer\">IHS 2025 年指引</a>。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 102 章，該章 PDF p.26（書頁 1766）：eTNS 核准用於預防</p>"
 },
 {
 "id": "b115A87",
@@ -1934,8 +1934,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 87 題",
-"lb": "中風應刺激患側 M1",
-"xh": "<p>2020 年 rTMS 實證指引中，促進中風後亞急性期手部恢復的是<strong>低頻</strong> rTMS 刺激對側（健側）M1（A 級），或高頻刺激患側 M1，以恢復兩半球平衡，不是高頻刺激健側 M1，故 C 錯。疼痛對側 M1 高頻止痛（A 級）、左側 DLPFC 高頻抗憂鬱（A 級）、右側額下回低頻治療慢性期非流暢失語（B 級）、雙側 M1 高頻改善巴金森動作（B 級）都正確。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/31901449/\" target=\"_blank\" rel=\"noopener noreferrer\">rTMS 實證指引</a></p>"
+"lb": "刺激健側要用低頻",
+"xh": "<p>中風後手部恢復，要用<strong>低頻抑制健側</strong> M1，或<strong>高頻活化患側</strong> M1。C 寫成高頻刺激健側，方向相反，所以錯。依 <a href=\"https://pubmed.ncbi.nlm.nih.gov/31901449/\" target=\"_blank\" rel=\"noopener noreferrer\">2020 年 rTMS 實證指引</a>：疼痛對側 M1 高頻可止痛（A）；左側 DLPFC 高頻可抗憂鬱（B）；右側額下回低頻可能改善非流利型失語（D）；雙側 M1 高頻可能改善巴金森病動作（E）。</p><p><strong>補充</strong>　記法：<strong>高頻活化，低頻抑制</strong>。中風後健側過度活躍會壓制患側，所以要把健側降下來。</p>"
 },
 {
 "id": "b115A88",
@@ -1956,8 +1956,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 88 題",
-"lb": "Neuromyotonia：Isaacs",
-"xh": "<p>持續性的極高頻（150–250 Hz）重複放電，聲音像「ping」，是 neuromyotonic discharge，臨床上有僵硬、抽筋、肌束如蟲蠕動（myokymia），見於 Isaacs 症候群（周邊神經過度興奮，常與 CASPR2 抗體相關）。肌強直放電是漸強漸弱、像俯衝轟炸機；僵直人症候群的 EMG 是持續正常運動單位放電；BCFS 是肌束顫動與抽筋放電。</p><p class=\"srcline\"><strong>教科書核對</strong>　EMG and Neuromuscular Disorders 4th PDF p.243（neuromyotonic 放電 150–250 Hz、聲音如 pinging）</p>"
+"lb": "Neuromyotonia 是 Isaacs",
+"xh": "<p>肌肉持續僵硬、像一袋蟲在動，EMG 有<strong>極高頻</strong>放電、聲音像 <strong>ping</strong>，是 neuromyotonic discharge，對應 <strong>Isaacs 症候群</strong>，選 C。肌強直放電忽大忽小，像俯衝轟炸機（A）。僵直人症候群的 EMG 是持續的正常運動單位電位，不是 neuromyotonia（B）。肌束顫動是單發、不規則的（D）。終板雜音是針碰到終板的正常現象，像海螺聲（E）。</p><p><strong>補充</strong>　放電頻率約 <strong>150–250 Hz</strong>，是針極 EMG 中最快的。睡眠時仍在，因為來自周邊神經。</p><p class=\"srcline\"><strong>教科書核對</strong>　EMG 4th 第 14 章，該章 PDF p.3：neuromyotonic 放電的聲音與頻率；EMG 4th 第 14 章，該章 PDF p.13：neuromyotonic 放電的特徵</p>"
 },
 {
 "id": "b115A89",
@@ -1978,8 +1978,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 89 題",
-"lb": "Marinacci 吻合",
-"xh": "<p>腕部刺激正中神經的 APB 振幅比肘部大，像傳導阻滯但臨床不符；肘部刺激尺神經卻在 APB 記到大 CMAP。這是前臂<strong>尺神經到正中神經</strong>的交叉纖維支配大魚際肌，也就是 Marinacci 吻合（反向 Martin-Gruber）。Martin-Gruber 是正中到尺神經；Riche-Cannieu 在手掌內，不會造成肘與腕的差異；CTS 不會讓肘部尺神經刺激引出 APB 反應。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.475（Martin-Gruber 吻合的傳導表現）</p>"
+"lb": "尺神經借道到正中神經",
+"xh": "<p>手腕刺激正中神經時 APB 有 8.0 mV，手肘只剩 4.5 mV，而<strong>手肘刺激尺神經卻讓 APB 出現大反應</strong>。代表有一部分支配 APB 的纖維在上臂走尺神經，到前臂才跨到正中神經，這就是 <strong>Marinacci 吻合</strong>，選 C，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/26599506/\" target=\"_blank\" rel=\"noopener noreferrer\">上肢神經吻合的統合分析</a>。Martin-Gruber 是<strong>正中到尺</strong>，方向相反（A）。腕隧道症候群不會讓尺神經刺激出現 APB 反應（B）。Riche-Cannieu 在<strong>手掌</strong>，手腕與手肘不會有差（D）。電極膏相連是技術問題，不會只在手肘刺激時出現（E）。</p><p><strong>補充</strong>　陷阱：手肘振幅掉下來很像傳導阻滯，診斷 MMN 或 CIDP 前要先排除交叉支配。</p><p class=\"srcline\"><strong>教科書核對</strong>　EMG 4th 第 7 章，該章 PDF p.1：常見的異常支配；B&amp;D 8th 第 36 章，該章 PDF p.5（書頁 451）：Martin-Gruber 的方向；B&amp;D 8th 第 36 章，該章 PDF p.6（書頁 452）：手掌的吻合</p>"
 },
 {
 "id": "b115A90",
@@ -2000,8 +2000,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 90 題",
-"lb": "可合併 NSAID",
-"xh": "<p>2024 IHS 偏頭痛急性治療建議：triptan 單用即使最佳化後仍只部分有效時，可與 NSAID 併用（如 sumatriptan/naproxen），故 D 錯。部分有效時可以加量或換另一種 triptan；噁心嘔吐時加止吐劑；早期嘔吐可用鼻噴劑或注射等非口服劑型。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/39133176/\" target=\"_blank\" rel=\"noopener noreferrer\">IHS 急性治療建議</a></p>"
+"lb": "可以加 NSAID",
+"xh": "<p>Triptan 已經調整好卻仍只有部分效果時，<strong>可以合併 NSAID</strong>，例如 sumatriptan 加 naproxen，所以 D 說不建議是錯的。只有部分效果時，可以加量（A）或換另一種 triptan（B）。有噁心嘔吐可加止吐藥（C）。很早就吐的人改用鼻噴劑等非口服劑型（E）。<a href=\"https://pubmed.ncbi.nlm.nih.gov/39133176/\" target=\"_blank\" rel=\"noopener noreferrer\">IHS 2024 年急性治療建議</a></p><p><strong>補充</strong>　同時要算用藥天數：triptan 每月 <strong>≥ 10 天</strong>、單純止痛藥每月 <strong>≥ 15 天</strong>，就有藥物過度使用頭痛的風險。</p>"
 },
 {
 "id": "b115A91",
@@ -2022,8 +2022,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 91 題",
-"lb": "Topiramate",
-"xh": "<p>選項中只有 topiramate 是 2022 台灣偏頭痛預防治療準則的第一線藥物，證據等級高，對發作型與慢性偏頭痛都有效。其餘選項不屬第一線，也要考慮台灣的給付條件；galcanezumab 等 CGRP 單株抗體多在傳統藥物失敗後使用。</p>"
+"lb": "發作型首選有 topiramate",
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/36089629/\" target=\"_blank\" rel=\"noopener noreferrer\">2022 年台灣偏頭痛預防治療準則</a> 中，<strong>發作型</strong>的第一線是 <strong>propranolol、flunarizine 與 topiramate</strong>，所以選 C。Amitriptyline（B）、valproic acid 與 galcanezumab（E）等 CGRP 單株抗體在發作型屬第二線。Verapamil（A）是叢發性頭痛的用藥。Gabapentin（D）也不在第一線。</p><p><strong>補充</strong>　<strong>慢性</strong>偏頭痛的第一線不同：topiramate、flunarizine、肉毒桿菌素與 CGRP 單株抗體。所以 E 換成慢性就會變對，看題目要先看是發作型還是慢性。</p>"
 },
 {
 "id": "b115A92",
@@ -2044,8 +2044,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 92 題",
-"lb": "無自律神經症狀",
-"xh": "<p>ICHD-3 原發性刺痛型頭痛：自發的單次或一連串刺痛，每次持續數秒，不規則頻率，且<strong>沒有</strong>顱部自律神經症狀，E 對。有自律神經症狀要考慮 SUNCT/SUNA；固定 1–6 cm 範圍是錢幣狀頭痛；碰觸誘發是三叉神經痛的特徵。</p>"
+"lb": "沒有自律神經症狀",
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/29368949/\" target=\"_blank\" rel=\"noopener noreferrer\">ICHD-3</a> 的原發性刺痛型頭痛，條件之一就是<strong>沒有顱部自律神經症狀</strong>，選 E，所以 A 說必須有是錯的。每次只有<strong>幾秒</strong>，不是 5–60 分鐘（B）。位置會變動，固定的 1–6 公分圓形區域是錢幣狀頭痛（C）。碰臉、洗臉誘發是三叉神經痛（D）。</p><p><strong>補充</strong>　有自律神經症狀的短暫刺痛，要改想 SUNCT 或 SUNA。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 102 章，該章 PDF p.37（書頁 1777）：原發性刺痛型頭痛的特徵</p>"
 },
 {
 "id": "b115A93",
@@ -2066,8 +2066,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 93 題",
-"lb": "Verapamil 第一線預防",
-"xh": "<p>叢發性頭痛的維持性預防仍以 verapamil 為第一線（使用前後需監測心電圖）。急性期高流量氧氣要用非再吸入面罩（non-rebreather），不是一般面罩；galcanezumab 只對發作型有效，慢性型試驗失敗；fremanezumab 的叢發性頭痛試驗未達主要終點；口服類固醇只作為短期過渡治療，不宜長期使用。</p>"
+"lb": "維持預防用 verapamil",
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/37431108/\" target=\"_blank\" rel=\"noopener noreferrer\">2022 年台灣叢發性頭痛準則</a> 仍以 <strong>verapamil</strong> 為維持性預防的第一線，選 B。氧氣要用<strong>非再吸入面罩</strong>，一般面罩濃度不夠（A）。Galcanezumab 對 <a href=\"https://pubmed.ncbi.nlm.nih.gov/31291515/\" target=\"_blank\" rel=\"noopener noreferrer\">發作型</a> 有效，對 <a href=\"https://pubmed.ncbi.nlm.nih.gov/32050782/\" target=\"_blank\" rel=\"noopener noreferrer\">慢性型</a> 的試驗失敗，準則列第二線（C）。Fremanezumab 的慢性型試驗因看不到效果而提早停止（D），見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/31686900/\" target=\"_blank\" rel=\"noopener noreferrer\">fremanezumab 回顧</a>。口服類固醇只當<strong>短期過渡</strong>，約兩週內停，不能一直吃（E）。</p><p><strong>補充</strong>　Verapamil 加量前後都要做<strong>心電圖</strong>，注意 PR 延長與房室傳導阻滯。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 102 章，該章 PDF p.32（書頁 1772）：急性期氧氣的給法</p>"
 },
 {
 "id": "b115A94",
@@ -2088,8 +2088,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 94 題",
-"lb": "1–600 秒單側刺痛",
-"xh": "<p>ICHD-3 中 SUNCT 與 SUNA 都是單側眼眶、眶上或顳部的短暫刺痛（1–600 秒），單發、連發或鋸齒狀，每天至少一次，D 對。與三叉神經痛不同，通常<strong>沒有</strong>不反應期；發作頻率很高，每天數十到數百次；SUNCT 需結膜充血<strong>且</strong>流淚，SUNA 只需其中一項或其他自律神經症狀；預防首選 lamotrigine，發作頻繁時可用靜脈 lidocaine。</p>"
+"lb": "1–600 秒的單側刺痛",
+"xh": "<p>依 <a href=\"https://pubmed.ncbi.nlm.nih.gov/29368949/\" target=\"_blank\" rel=\"noopener noreferrer\">ICHD-3</a>，SUNCT 與 SUNA 都是<strong>單側眼眶、眶上或顳部、1–600 秒</strong>的刺痛，選 D。和三叉神經痛不同，它們通常<strong>沒有不反應期</strong>，可以一直被誘發（A）。發作次數很多，一天可達數十到上百次，比叢發性頭痛多（B）。<strong>兩者都有</strong>結膜充血和流淚的是 SUNCT，SUNA 至多只有其中一項（C）。預防首選 lamotrigine，不是 verapamil（E）。</p><p><strong>補充</strong>　排序記時間：<strong>SUNCT/SUNA 秒到 10 分鐘 &lt; 陣發性半側頭痛 2–30 分鐘 &lt; 叢發性頭痛 15–180 分鐘</strong>。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 102 章，該章 PDF p.34（書頁 1774）：SUNCT 與 SUNA</p>"
 },
 {
 "id": "b115A95",
@@ -2110,8 +2110,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 95 題",
-"lb": "Fremanezumab 可每季打",
-"xh": "<p>Fremanezumab 有每月 225 mg 或每三個月 675 mg 兩種用法，故 D 錯。Atogepant 可預防發作型與慢性偏頭痛；rimegepant 同時核准急性與預防（隔日服用）；galcanezumab 預防兩型皆可；2024 IHS 立場聲明已主張 CGRP 標靶藥物可作為第一線預防選擇。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/40121062/\" target=\"_blank\" rel=\"noopener noreferrer\">CGRP 標靶治療回顧</a></p>"
+"lb": "Fremanezumab 可以每季打",
+"xh": "<p>Fremanezumab 可以<strong>每月 225 mg</strong> 或<strong>每三個月 675 mg</strong>，所以 D 說只能每月打是錯的，兩種給法都有試驗支持，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/31686900/\" target=\"_blank\" rel=\"noopener noreferrer\">fremanezumab 回顧</a>。Atogepant 可預防發作型與慢性（A）。Rimegepant 急性與預防都可用（B）。Galcanezumab 兩型都可預防（C）。CGRP 標靶藥物已被主張可作第一線（E），見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/40121062/\" target=\"_blank\" rel=\"noopener noreferrer\">Lancet 2025</a> 與 <a href=\"https://pubmed.ncbi.nlm.nih.gov/41722594/\" target=\"_blank\" rel=\"noopener noreferrer\">Lancet Neurology 2026</a> 回顧。</p><p><strong>補充</strong>　四種單株抗體中，erenumab 對的是<strong>受體</strong>，其他三種對的是 <strong>CGRP 本身</strong>；eptinezumab 是每三個月靜脈注射。</p>"
 },
 {
 "id": "b115A96",
@@ -2133,7 +2133,7 @@
 "t": "A",
 "src": "115 年神專 A 第 96 題",
 "lb": "都對 indomethacin 有效",
-"xh": "<p>右顳部一連串數秒刺痛、每天數次、無自律神經症狀，是原發性刺痛型頭痛，第一線 NSAID 是 indomethacin。對 indomethacin 有反應的頭痛還包括睡眠頭痛（也可用咖啡因、鋰鹽）、原發性咳嗽頭痛、持續性半側頭痛（診斷條件之一）與 Valsalva 誘發的頭痛，所以選 E。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/34105154/\" target=\"_blank\" rel=\"noopener noreferrer\">Indomethacin 反應性頭痛</a></p>"
+"xh": "<p>右側顳部一陣陣<strong>幾秒的刺痛</strong>、沒有自律神經症狀，是原發性刺痛型頭痛，用 <strong>indomethacin</strong>。這個藥對睡眠頭痛（A）、原發性咳嗽頭痛（B）、持續性半側頭痛（C）與用力時誘發的頭痛（D）也都有效，所以選 E，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/34105154/\" target=\"_blank\" rel=\"noopener noreferrer\">indomethacin 有效頭痛的回顧</a>。</p><p><strong>補充</strong>　其中只有<strong>陣發性與持續性半側頭痛</strong>把「對 indomethacin 完全有效」寫進診斷條件。長期使用要護胃，並注意腎功能。</p>"
 },
 {
 "id": "b115A97",
@@ -2154,8 +2154,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 97 題",
-"lb": "CSF–靜脈瘻管",
-"xh": "<p>自發性顱內低壓、腦部 MRI 有典型變化（硬腦膜瀰漫顯影、靜脈擴張），但脊椎 MRI 沒有縱向硬膜外積液（SLEC），最可能是 CSF–靜脈瘻管（type 3），腦脊髓液直接流入硬膜外靜脈，不會在硬膜外累積。椎間盤骨刺造成的腹側破口（type 1）與外側破口（type 2）通常有硬膜外積液；鼻漏與術後假性腦膜膨出不是自發性低顱壓的典型來源。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/37147116/\" target=\"_blank\" rel=\"noopener noreferrer\">SIH 共識指引</a></p>"
+"lb": "沒有積液想到靜脈瘻管",
+"xh": "<p>站起來就頭痛，腦部 MRI 有硬腦膜顯影與靜脈擴張，是自發性低顱壓。脊椎 MRI <strong>沒有硬膜外積液</strong>時，最可能是<strong>腦脊髓液–靜脈瘻管</strong>，選 E，因為液體直接流進靜脈，不會積在外面。骨刺造成的腹側破口（A）與外側破口（B）通常看得到積液。鼻漏（C）少造成典型低顱壓。病人沒有手術史，不是術後假性腦膜膨出（D）。<a href=\"https://pubmed.ncbi.nlm.nih.gov/37147116/\" target=\"_blank\" rel=\"noopener noreferrer\">SIH 共識指引</a></p><p><strong>補充</strong>　找瘻管要做<strong>側躺</strong>的動態脊髓攝影或 CT 脊髓攝影，仰躺容易漏掉。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 102 章，該章 PDF p.5（書頁 1749）：低顱壓的漏液類型</p>"
 },
 {
 "id": "b115A98",
@@ -2176,8 +2176,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 98 題",
-"lb": "中到重度暈眩",
-"xh": "<p>Bárány Society/IHS 前庭性偏頭痛標準：中到重度的前庭症狀，每次 5 分鐘至 72 小時，至少 5 次，且至少一半發作伴隨偏頭痛特徵（頭痛、畏光畏聲或視覺先兆擇一），C 對。它與「腦幹先兆偏頭痛」（舊稱基底型）不同；不需每次都有頭痛；carbamazepine 沒有被證實有效。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/34719447/\" target=\"_blank\" rel=\"noopener noreferrer\">前庭性偏頭痛診斷標準</a></p>"
+"lb": "中到重度的暈眩",
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/34719447/\" target=\"_blank\" rel=\"noopener noreferrer\">前庭性偏頭痛診斷標準</a> 要求前庭症狀為<strong>中到重度</strong>，選 C。每次 <strong>5 分鐘到 72 小時</strong>，不是少於 5 分鐘（B）。它不等於基底型偏頭痛，那是現在的「腦幹先兆偏頭痛」（A）。不必每次都伴隨頭痛，至少一半發作有偏頭痛特徵即可，畏光畏聲或視覺先兆也算（D）。Carbamazepine 沒有被證實有效，它是用於前庭陣發症（E）。</p><p><strong>補充</strong>　診斷要至少 <strong>5 次</strong>發作，並且現在或過去有偏頭痛病史。</p>"
 },
 {
 "id": "b115A99",
@@ -2198,8 +2198,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 99 題",
-"lb": "扭轉成分仍可能周邊",
-"xh": "<p>周邊前庭病變的自發性眼振多為水平合併扭轉（mixed horizontal-torsional），所以「有扭轉成分就不像周邊」是錯的，B 錯；純扭轉或純垂直才提示中樞。破壞性病變時慢相朝病灶、快相遠離病灶；往快相方向看時振幅增加（Alexander 定律）；視覺固視明顯抑制；搖頭或乳突震動可誘發。</p><p class=\"srcline\"><strong>教科書核對</strong>　DeJong 7th PDF p.346（扭轉成分提示周邊性）</p>"
+"lb": "扭轉成分反而支持周邊",
+"xh": "<p>周邊前庭病變的自發眼振多為<strong>水平混合扭轉</strong>，所以 B 說有扭轉就不像周邊是錯的。要懷疑中樞的是<strong>純垂直或純扭轉</strong>。破壞性病灶慢相朝病灶、快相遠離（A）。往快相方向看會變大（C）。注視目標會明顯壓下來（D）。搖頭或乳突震動可以誘發（E）。</p><p><strong>補充</strong>　周邊眼振的三個特點：<strong>方向固定、注視會抑制、往快相看變大</strong>。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 5 章，該章 PDF p.7：周邊眼振的方向；Merritt 14th 第 5 章，該章 PDF p.8：水平混合扭轉；DeJong 7th 全書 PDF p.346：扭轉成分提示周邊性</p>"
 },
 {
 "id": "b115A100",
@@ -2220,8 +2220,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 100 題",
-"lb": "後半規管、上跳扭轉",
-"xh": "<p>BPPV 以後半規管最常見（約八到九成），Dix-Hallpike 時在數秒潛伏期後出現向上跳動、合併向下方耳扭轉的眼振，持續不到一分鐘、反覆會疲乏。水平半規管型以 supine roll test 誘發方向改變的水平眼振；前半規管型少見，為下跳合併扭轉；純下跳眼振需排除中樞病灶。</p>"
+"lb": "後半規管、上跳加扭轉",
+"xh": "<p>BPPV 最常見是<strong>後半規管</strong>，Dix-Hallpike 時出現<strong>往上跳並向下方耳朵扭轉</strong>的眼振，選 B。水平半規管用平躺轉頭測試，是會變方向的水平眼振（A），不是純扭轉（E）。前半規管少見，是下跳加扭轉（C）。後半規管不會出現純下跳眼振，純下跳要先排除中樞病灶（D）。</p><p><strong>補充</strong>　後半規管用 <strong>Epley</strong> 復位，水平半規管用 barbecue 翻滾或 Gufoni。不建議常規吃止暈藥或做影像，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/28248609/\" target=\"_blank\" rel=\"noopener noreferrer\">BPPV 臨床指引</a>。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 5 章，該章 PDF p.11：最常見的半規管</p>"
 },
 {
 "id": "b115A101",
@@ -2243,7 +2243,7 @@
 "t": "A",
 "src": "115 年神專 A 第 101 題",
 "lb": "DAT 攝取下降",
-"xh": "<p>第四版 DLB 共識的指示性（indicative）生物標記有三項：SPECT/PET 紋狀體多巴胺轉運體攝取下降、MIBG 心肌閃爍攝影攝取低、PSG 證實無肌張力缺失的 REM 睡眠。內側顳葉相對保留、枕葉低灌流或低代謝（含扣帶迴島徵象）、EEG 後頭部慢波與週期性波動，都屬支持性（supportive）生物標記。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/28592453/\" target=\"_blank\" rel=\"noopener noreferrer\">第四版 DLB 共識</a></p>"
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/28592453/\" target=\"_blank\" rel=\"noopener noreferrer\">第四版 DLB 共識</a> 的<strong>指示性</strong>標記只有三個：<strong>DAT 攝取下降、MIBG 心肌攝取下降、睡眠檢查證實 REM 期肌張力沒有消失</strong>，所以選 B。枕葉低灌流或低代謝（A）、內側顳葉相對保留（C）、EEG 後側慢波與波動（D）、扣帶迴島徵象（E）都只是<strong>支持性</strong>標記。</p><p><strong>補充</strong>　用法：一個核心症狀加一個指示性標記，就是 probable DLB。支持性標記不能這樣用。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 95 章，該章 PDF p.23（書頁 1474）：指示性與支持性標記表</p>"
 },
 {
 "id": "b115A102",
@@ -2264,8 +2264,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 102 題",
-"lb": "RT-QuIC 高特異",
-"xh": "<p>腦脊髓液 RT-QuIC 對朊病毒病的特異度接近 100%，敏感度約九成，陽性搭配快速進行的失智、肌躍與 DWI 皮質緞帶加上尾核殼核高訊號，即可診斷可能（probable）散發型 CJD，C 對。週期性尖波敏感度只有約六成，沒有也不能排除；14-3-3 偽陰性不少；生前診斷不需腦切片；DWI 皮質緞帶是診斷標準的一部分。</p><p class=\"srcline\"><strong>教科書核對</strong>　Adams & Victor 12th PDF p.778（RT-QuIC 取代 14-3-3）</p>",
+"lb": "RT-QuIC 特異性高",
+"xh": "<p>RT-QuIC 對普利昂病<strong>特異性很高</strong>，陽性加上快速失智、肌躍與 DWI 皮質緞帶，就支持散發型 CJD，選 C。EEG 沒有週期性尖波不能排除（A）。14-3-3 陰性也不能排除（B）。生前診斷不需要腦切片（D）。DWI 皮質緞帶本身就是診斷線索，不是沒有意義（E）。</p><p><strong>補充</strong>　B&amp;D 的數字：RT-QuIC 敏感度約 <strong>90%</strong>，EEG 只約 <strong>60%</strong>，所以 EEG 陰性很常見。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 94 章，該章 PDF p.10（書頁 1439）：各項檢查的敏感度；Adams &amp; Victor 12th 全書 PDF p.778：RT-QuIC 取代 14-3-3</p>",
 "tp": [
 "eeg",
 "ataxia"
@@ -2290,8 +2290,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 103 題",
-"lb": "失智合併譫妄",
-"xh": "<p>原本輕度阿茲海默症，肺炎住院後急性出現注意力波動、思考紊亂、夜間加重的視幻覺，是失智合併譫妄（delirium superimposed on dementia）；與原本失智最可靠的區分點，是急性發生且起伏的注意力不集中。不能因幻覺就改診斷為 DLB；抗精神病藥在非 DLB 病人並非絕對禁忌，但要低劑量短期；benzodiazepine 會加重譫妄（酒精戒斷除外）；譫妄會加速後續認知退化。</p>"
+"lb": "失智加上譫妄",
+"xh": "<p>原本輕度失智，肺炎住院後<strong>突然</strong>出現會波動的注意力不集中，是<strong>失智合併譫妄</strong>，選 B。視幻覺與波動在譫妄也很常見，不能因此改成 DLB（A）。抗精神病藥不是絕對禁忌，嚴重神經毒性反應主要在 DLB（C）。Benzodiazepine 會讓譫妄更嚴重，只有酒精或鎮靜藥戒斷時才用（D）。譫妄會<strong>加速</strong>之後的認知退化（E）。</p><p><strong>補充</strong>　處理重點：找原因（感染、藥物、尿滯留、便祕、疼痛），補眼鏡與助聽器，晚上好好睡覺，少用約束。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 11 章，該章 PDF p.7：譫妄的核心特徵；Merritt 14th 第 11 章，該章 PDF p.3：會誘發譫妄的藥物</p>"
 },
 {
 "id": "b115A104",
@@ -2312,8 +2312,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 104 題",
-"lb": "ARIA-E 多在後腦",
-"xh": "<p>ARIA-E（類血管性水腫）常見於枕葉、頂葉等後腦區域，有症狀時可出現頭痛、意識混亂、視覺障礙、視空間缺損或失用，B 對。使用抗類澱粉抗體期間不宜靜脈血栓溶解，但大血管阻塞時取栓並非禁忌；新的微出血 5–9 處屬中度 ARIA-H，應暫停用藥；有症狀的 ARIA-E 應暫停用藥，嚴重時可用高劑量類固醇；donanemab 的 ARIA 發生率較 lecanemab 高。</p>"
+"lb": "ARIA-E 好發後腦",
+"xh": "<p>ARIA-E 常在<strong>枕葉、頂葉</strong>等後側，症狀可以是視覺障礙、視空間困難或失用，選 B。依 <a href=\"https://www.stroke.org.tw/files/guideline/2025_2.V7%282%29-83-98.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">台灣腦中風學會與失智症學會 2025 共識</a>，急性大血管阻塞時<strong>仍可以取栓</strong>（A）；若已有 ARIA 或不能排除，則不建議靜脈溶栓。新出現 5–9 處微出血屬中度 ARIA-H，要<strong>暫停</strong>用藥（C）。有症狀的 ARIA-E 要停藥，嚴重時<strong>可以用類固醇</strong>（D）。ARIA 發生率 <strong>donanemab 較高</strong>，不是 lecanemab（E），可對照 <a href=\"https://pubmed.ncbi.nlm.nih.gov/36449413/\" target=\"_blank\" rel=\"noopener noreferrer\">lecanemab</a> 與 <a href=\"https://pubmed.ncbi.nlm.nih.gov/37459141/\" target=\"_blank\" rel=\"noopener noreferrer\">donanemab</a> 試驗。</p><p><strong>補充</strong>　開始前看 MRI：微出血<strong>超過 4 處</strong>或有皮質表面鐵沉積就不適合用藥。<strong>APOE ε4 同型合子</strong>的 ARIA 風險最高，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/37357276/\" target=\"_blank\" rel=\"noopener noreferrer\">lecanemab 使用建議</a>。</p>"
 },
 {
 "id": "b115A105",
@@ -2335,7 +2335,7 @@
 "t": "A",
 "src": "115 年神專 A 第 105 題",
 "lb": "bvFTD",
-"xh": "<p>Revised Self-Monitoring Scale 由照顧者評估病人對社交線索的敏感度與調整自身行為的能力，bvFTD 病人分數明顯下降，可與阿茲海默症等其他失智區分。三年漸進的行為改變也符合 bvFTD；svPPA 也會有社會認知問題，但以語意喪失為主。</p>"
+"xh": "<p>RSMS 是由家屬評估「會不會看人臉色、調整自己行為」的量表。三年漸進的<strong>行為改變</strong>加上社會認知明顯受損，最符合<strong>行為型額顳葉失智</strong>，選 C，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/33433868/\" target=\"_blank\" rel=\"noopener noreferrer\">額顳葉退化的社會認知測量</a>。<a href=\"https://pubmed.ncbi.nlm.nih.gov/32371446/\" target=\"_blank\" rel=\"noopener noreferrer\">追蹤研究</a> 顯示分數隨 bvFTD 嚴重度下降。阿茲海默症先壞的是記憶，社會禮儀常保留（A）。PSP 以跌倒與下視困難為主（B）。svPPA 以詞義喪失（D）、nfvPPA 以說話費力（E）為主。</p><p><strong>補充</strong>　bvFTD 六大線索：<strong>去抑制、冷漠、失去同理心、重複行為、愛吃甜食、執行功能差</strong>但記憶相對保留。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 52 章，該章 PDF p.6：bvFTD 的特徵</p>"
 },
 {
 "id": "b115A106",
@@ -2356,8 +2356,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 106 題",
-"lb": "ICD 主要來自多巴胺促效劑",
-"xh": "<p>巴金森病的衝動控制障礙（病態賭博、強迫購物、性慾亢進、暴食）最常與<strong>多巴胺促效劑</strong>相關，levodopa 單用風險低得多，且病人常缺乏病識感，故 B 最不正確。憂鬱是常見非動作症狀；DLB 早期出現視幻覺且對典型抗精神病藥極度敏感；Huntington 病的精神與認知症狀可早於動作症狀；Tourette 的強迫症狀常持續到成年。</p>"
+"lb": "ICD 多來自多巴胺促效劑",
+"xh": "<p>衝動控制障礙最常和<strong>多巴胺促效劑</strong>有關，不是 levodopa 單獨使用，而且病人<strong>常常不覺得有問題</strong>，所以 B 最不正確。<a href=\"https://pubmed.ncbi.nlm.nih.gov/20457959/\" target=\"_blank\" rel=\"noopener noreferrer\">三千多人的研究</a> 中，使用促效劑者 17.1% 有衝動控制障礙，沒用者 6.9%。憂鬱是巴金森病常見的非動作症狀（A）。DLB 早期就有視幻覺，對典型抗精神病藥很敏感（C）。Huntington 病的精神症狀可以比舞蹈早（D）。妥瑞症的強迫症狀常留到成年（E）。</p><p><strong>補充</strong>　開促效劑前先問賭博史，並請<strong>家屬</strong>一起注意花錢、上網、性與飲食的變化。</p>"
 },
 {
 "id": "b115A107",
@@ -2378,8 +2378,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 107 題",
-"lb": "Core 1 先於 Core 2",
-"xh": "<p>2024 Alzheimer's Association 修訂標準把生物標記分成 Core 1（Aβ42/40、amyloid PET、p-tau217/181/231 等，反映類澱粉病理，最早異常）與 Core 2（MTBR-tau243、tau PET 等，反映 tau 病理，較晚異常、與分期與症狀較相關），A 對。Aβ42/40 通常最早異常，p-tau217 稍後；MTBR-tau243 晚於 p-tau217；類澱粉標記在臨床症狀出現前就趨於平台期，tau 標記則持續變化；CSF t-tau 反映神經退化，並不一定晚於 tau PET。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/38934362/\" target=\"_blank\" rel=\"noopener noreferrer\">2024 AD 診斷分期標準</a></p>"
+"lb": "Core 1 早於 Core 2",
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/38934362/\" target=\"_blank\" rel=\"noopener noreferrer\">2024 年 AD 診斷標準</a> 把標記分成 <strong>Core 1</strong>（Aβ 與 p-tau217、181、231，早期異常）與 <strong>Core 2</strong>（tau PET、MTBR-tau243，較晚異常），選 A。Aβ42/40 通常<strong>早於或接近</strong> p-tau217，不是之後（B）。MTBR-tau243 反映的是已形成的 tau 纏結，比 p-tau217 <strong>晚</strong>（C）。先到平台期的是<strong>類澱粉</strong>標記，tau 會繼續增加（D）。CSF 總 tau 不會比 tau PET 更晚異常（E）。</p><p><strong>補充</strong>　一句話：<strong>Core 1 用來診斷，Core 2 用來分期與預估症狀</strong>。</p>"
 },
 {
 "id": "b115A108",
@@ -2400,8 +2400,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 108 題",
-"lb": "可能 DLB（兩個核心）",
-"xh": "<p>認知波動（注意力與清醒度）與巴金森症狀都是 DLB 的核心臨床特徵，具備兩項以上即可診斷 probable DLB，B 對。巴金森症狀在認知障礙之後才出現（或在一年內同時出現），屬 DLB 而非 PDD（一年規則）；只有一項核心特徵、沒有指示性生物標記才是 possible；扣帶迴島徵象屬支持性標記，指示性標記是 DAT、MIBG 與 RSWA。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.679（扣帶迴島徵象）</p>"
+"lb": "兩個核心症狀就夠",
+"xh": "<p>認知<strong>波動</strong>與<strong>巴金森症狀</strong>是 DLB 的兩個核心症狀，有<strong>兩個以上</strong>就是 probable DLB，不需要生物標記，選 B。認知先出現或一年內同時出現，叫 DLB，不是巴金森病失智（A）。只有一個核心症狀又沒有指示性標記，才是 possible（C）。扣帶迴島徵象是<strong>支持性</strong>標記，不是指示性（D）。DLB 常合併類澱粉沉積，分布和 AD 相似（E）。</p><p><strong>補充</strong>　四個核心症狀：<strong>認知波動、反覆視幻覺、REM 睡眠行為障礙、巴金森症狀</strong>。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 95 章，該章 PDF p.23（書頁 1474）：probable DLB 的條件</p>"
 },
 {
 "id": "b115A109",
@@ -2423,7 +2423,7 @@
 "t": "A",
 "src": "115 年神專 A 第 109 題",
 "lb": "重複長度不能預測表型",
-"xh": "<p>C9orf72 GGGGCC 重複擴增的長度與臨床表型（FTD、FTD-MND 或 ALS）之間沒有可靠的對應關係，同一家族內也可能表現不同，故 C 錯。它是體染色體顯性、家族性 FTD 與 ALS 最常見的原因；外顯率與年齡相關；約三成為 FTD-MND，bvFTD 是最常見的 FTD 表現；FDG-PET 可見雙側額葉低代謝。</p>"
+"xh": "<p>C9orf72 的 GGGGCC 重複<strong>長度不能預測</strong>會變成 FTD、ALS 或兩者合併，所以 C 錯。它是顯性遺傳，也可見於少數散發病例（A）。外顯率隨年齡上升，快六十歲時約一半（B）。多數以 FTD 或 ALS 表現，約三成兩者都有，FTD 中以行為型最多（D）。FDG-PET 可見雙側額葉代謝下降（E）。</p><p><strong>補充</strong>　看到 FTD 合併<strong>肌束顫動</strong>，或家族中有人 ALS、有人失智，就要驗 C9orf72。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 95 章，該章 PDF p.35（書頁 1486）：C9orf72 的重複長度與表型</p>"
 },
 {
 "id": "b115A110",
@@ -2445,7 +2445,7 @@
 "t": "A",
 "src": "115 年神專 A 第 110 題",
 "lb": "LATE 合併早期 AD",
-"xh": "<p>高齡（90 歲）、非常緩慢的單純記憶退化、海馬萎縮與遺忘程度不成比例地嚴重，但類澱粉只是輕中度（Centiloid 45）、tau 只在內側顳葉，用早期 AD 病理不足以解釋，最符合邊緣系統為主的年齡相關 TDP-43 腦病變（LATE）合併 AD 病理，B 對。PART 沒有明顯類澱粉；記憶障礙為主不是 lvPPA；LATE 會讓遺忘更嚴重、病程更長；這裡的海馬硬化屬年齡相關，不需檢測 GRN 或 C9orf72。</p>"
+"xh": "<p>90 歲、五年來<strong>很慢的單純記憶退化</strong>，海馬萎縮特別厲害，但類澱粉只有輕中度、tau 只在內側顳葉，用早期 AD 解釋不夠，最像 <strong>LATE 合併早期 AD 病理</strong>，選 B，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/31039256/\" target=\"_blank\" rel=\"noopener noreferrer\">LATE 共識報告</a>。<a href=\"https://pubmed.ncbi.nlm.nih.gov/25348064/\" target=\"_blank\" rel=\"noopener noreferrer\">PART</a> 的定義是沒有類澱粉，本例 Centiloid 45 不符合（A）。lvPPA 以找詞與複述困難為主，不是記憶（C）。TDP-43 會讓記憶更差，不是沒有影響（D）。LATE 的海馬硬化與 FTLD-TDP 不同，不必查 GRN 或 C9orf72（E）。</p><p><strong>補充</strong>　臨床意義：這類病人用抗類澱粉治療，能改善的部分可能有限。</p>"
 },
 {
 "id": "b115A111",
@@ -2466,8 +2466,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 111 題",
-"lb": "LGI1",
-"xh": "<p>Anti-LGI1 腦炎侵犯內側顳葉與海馬，即使癲癇與意識問題對免疫治療反應良好，仍有相當比例病人殘留情節記憶與注意力的缺損，且常有海馬萎縮。NMDAR 腦炎多數長期恢復良好；mGluR5（Ophelia 症候群，合併霍奇金淋巴瘤）預後也較好。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.1392（LGI1：近八成恢復，但常殘留記憶與認知缺損）</p>"
+"lb": "LGI1 常留下記憶問題",
+"xh": "<p>Anti-LGI1 腦炎集中在<strong>海馬與內側顳葉</strong>，發作控制後仍常留下<strong>記憶與注意力</strong>缺損，選 B。NMDAR 腦炎雖然嚴重，但多數可長期恢復（A）。mGluR5 腦炎常合併霍奇金淋巴瘤，預後多半好（C）。Dopamine receptor 2 抗體多見於兒童基底核腦炎（D）。CASPR2 以 Morvan 症候群與周邊神經過度興奮為主（E）。</p><p><strong>補充</strong>　B&amp;D 表中 LGI1 腦炎約八成恢復，但<strong>常有殘留的記憶或認知缺損</strong>，而且可能復發。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 82 章，該章 PDF p.2（書頁 1264）：LGI1 腦炎的預後</p>"
 },
 {
 "id": "b115A112",
@@ -2488,8 +2488,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 112 題",
-"lb": "立即免疫治療並找畸胎瘤",
-"xh": "<p>符合 probable anti-NMDAR 腦炎臨床標準時，不必等抗體結果，應立即開始第一線免疫治療（高劑量類固醇、IVIG 或血漿置換），同時以骨盆 MRI 或超音波找卵巢畸胎瘤，切除腫瘤可改善預後。等待確認會延誤治療；單獨抗病毒治療只在懷疑 HSV 時與免疫治療並行；膽鹼酶抑制劑與三個月後追蹤影像都不是急性期處置。</p>"
+"lb": "先治療、同時找畸胎瘤",
+"xh": "<p>臨床已符合 probable anti-NMDAR 腦炎，就<strong>不要等抗體</strong>，立刻開始類固醇、IVIG 或血漿置換，同時做骨盆影像找<strong>卵巢畸胎瘤</strong>，選 B。等結果才治療會耽誤（A）。三個月後再做 MRI 太晚，而且 MRI 常常正常（C）。膽鹼酶抑制劑是失智症用藥（D）。HSV 還沒排除時可以先給 acyclovir，但不能只給抗病毒藥、把免疫治療往後延（E）。</p><p><strong>補充</strong>　第一線無效時加 rituximab 或 cyclophosphamide。<strong>切除畸胎瘤</strong>是治療的一部分。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 82 章，該章 PDF p.1（書頁 1263）：不要因等抗體而延誤治療</p>"
 },
 {
 "id": "b115A113",
@@ -2511,7 +2511,7 @@
 "t": "A",
 "src": "115 年神專 A 第 113 題",
 "lb": "左側內側視丘",
-"xh": "<p>突發的意識混亂、自發言語減少、注意力不集中、反覆問問題、近期記憶與心智彈性變差，但沒有肢體無力、感覺缺損、失語或視野缺損，是視丘旁正中（paramedian）梗塞的典型策略性梗塞表現，影響背內側核與乳頭視丘徑，左側時語言與記憶較明顯。中央前回會偏癱；枕葉會視野缺損；小腦與外側延髓會有失調或延腦症狀。</p>"
+"xh": "<p>突然的<strong>注意力差、話變少、一直問同樣問題、記不住新事情</strong>，卻沒有無力、感覺或視野異常，是策略性的<strong>內側視丘</strong>梗塞，選 B。它影響背內側核與連到記憶迴路的乳頭視丘徑。右側中央前回會造成左側無力（A）。右側枕葉會造成左側視野缺損（C）。小腦會造成失調（D）。右外側延腦會有眩暈、吞嚥困難與感覺異常（E）。</p><p><strong>補充</strong>　視丘梗塞很容易被當成譫妄或精神問題。雙側內側視丘同時梗塞時，要想到 <a href=\"https://pubmed.ncbi.nlm.nih.gov/20299438/\" target=\"_blank\" rel=\"noopener noreferrer\">Percheron 動脈</a>，表現以嗜睡與垂直眼動異常為主。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 65 章，該章 PDF p.13：旁正中視丘梗塞：意識變差、記憶喪失</p>"
 },
 {
 "id": "b115A114",
@@ -2532,8 +2532,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 114 題",
-"lb": "時間關係非必要",
-"xh": "<p>2011 AHA/ASA 標準中，probable 血管性失智要有影像上的腦血管病證據，再加上兩者之一：血管事件與認知障礙有明確時間關係，<strong>或</strong>認知障礙的嚴重度與型態和瀰漫性皮質下腦血管病相符。所以時間關係不是必要條件，B 錯。左側 PCA 區域或視丘的策略性梗塞可造成失憶；白質病變與執行功能及情節記憶受損相關；憂鬱與假性延髓情緒可用 SSRI；AD 與血管病理合併很常見。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.1635（2011 AHA/ASA probable VaD 條件）</p>"
+"lb": "時間關係不是必要條件",
+"xh": "<p>2011 年 AHA/ASA 的 probable 血管性失智，需要有認知障礙與影像證據，再加上「<strong>明確的時間關係</strong>」<strong>或</strong>「嚴重度與型態符合瀰漫性皮質下血管病」其中之一。所以時間關係<strong>不是必要</strong>，B 錯。左側 PCA 或視丘的策略性梗塞可造成失憶（A）。白質病變影響執行功能與情節記憶（C）。憂鬱與假性延腦情緒可用 SSRI（D）。AD 合併血管病理很常見（E）。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 95 章，該章 PDF p.38（書頁 1489）：2011 AHA/ASA 標準</p>"
 },
 {
 "id": "b115A115",
@@ -2554,8 +2554,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 115 題",
-"lb": "ε2 保護 AD、增加 CAA 出血",
-"xh": "<p>APOE ε2 降低阿茲海默症風險，但與 CAA 相關的腦葉出血（血管壁破裂）有關，E 對。ε4 是 AD 最強的遺傳危險因子，具劑量效應，也增加 CAA 風險，與 AD 病理無關也成立；ε4 使發病年齡提早，但是否加速後續病程並無定論；CAA 在 AD 病人中很常見（八成以上）；ε3 是最常見、風險中性的對偶基因，ε4 同型合子風險才是約 8–12 倍。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/38223345/\" target=\"_blank\" rel=\"noopener noreferrer\">APOE 基因檢測</a></p>"
+"lb": "ε2 少 AD、多 CAA 出血",
+"xh": "<p>APOE <strong>ε2</strong> 降低阿茲海默症風險，卻增加 <strong>CAA 相關的腦葉出血</strong>，選 E。<a href=\"https://pubmed.ncbi.nlm.nih.gov/21061402/\" target=\"_blank\" rel=\"noopener noreferrer\">基因關聯研究</a> 顯示 ε2 與 ε4 都和腦葉出血有關。所以 A 說 ε4 與 CAA 無關是錯的。ε4 會讓發病提早，但是否加速後來的惡化尚未確立（B）。CAA 在長者與 AD 都很常見，B&amp;D 引用的研究中 85% 的受試者有 CAA，不是 10–20%（C）。風險 8–12 倍的是 <strong>ε4</strong> 同型合子，ε3 是中性的（D）。<a href=\"https://pubmed.ncbi.nlm.nih.gov/38223345/\" target=\"_blank\" rel=\"noopener noreferrer\">APOE 基因檢測回顧</a></p><p><strong>補充</strong>　記法：<strong>ε4 多沉積，ε2 血管壁易破</strong>。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 95 章，該章 PDF p.17（書頁 1468）：APOE 的風險；B&amp;D 8th 第 95 章，該章 PDF p.40（書頁 1491）：CAA 的盛行率</p>"
 },
 {
 "id": "b115A116",
@@ -2577,7 +2577,7 @@
 "t": "A",
 "src": "115 年神專 A 第 116 題",
 "lb": "比值高、Aβ42 低",
-"xh": "<p>AD 的典型腦脊髓液型態是 Aβ42 下降、p-tau181 上升，p-tau181/Aβ42 比值升高；比值比單一數值更能與 amyloid PET 一致。早期 MCI 時 p-tau 可能仍在正常範圍，但 Aβ42 已下降，比值仍會升高，因此 C 最符合 amyloid 陽性。A 的 Aβ42 正常不支持類澱粉病理；B、D、E 的方向都與 AD 相反。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/38934362/\" target=\"_blank\" rel=\"noopener noreferrer\">2024 AD 診斷分期標準</a></p>"
+"xh": "<p>AD 的腦脊髓液是 <strong>Aβ42 下降</strong>、<strong>p-tau181/Aβ42 比值上升</strong>。早期 p-tau181 可以還在正常範圍，比值仍會因 Aβ42 下降而升高，所以選 C。A 的 Aβ42 正常，不支持類澱粉沉積。B 的比值下降、總 tau 下降，方向相反。D 的 Aβ42 上升、p-tau 下降，也相反。E 的 Aβ42 上升、總 tau 下降，比值不可能變高，內容自相矛盾。</p><p><strong>補充</strong>　<strong>比值</strong>比單一數值更能對上 amyloid PET，因為可以抵消每個人腦脊髓液產量的差異。<a href=\"https://pubmed.ncbi.nlm.nih.gov/38934362/\" target=\"_blank\" rel=\"noopener noreferrer\">2024 年 AD 診斷標準</a></p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 95 章，該章 PDF p.13（書頁 1464）：Aβ42 與 tau 的組合</p>"
 },
 {
 "id": "b115A117",
@@ -2599,7 +2599,7 @@
 "t": "A",
 "src": "115 年神專 A 第 117 題",
 "lb": "GAD65",
-"xh": "<p>細胞內抗原抗體（GAD65、onconeural 抗體）相關的腦炎，抗體本身多無直接致病性，真正造成傷害的是 CD8 細胞毒性 T 細胞，病理可見 granzyme B 陽性 T 細胞貼附神經元，常演變成慢性抗藥性癲癇。LGI1、CASPR2、NMDAR、AMPAR 都是細胞表面抗原，以抗體介導為主。</p>"
+"xh": "<p>CD8 T 細胞帶著 <strong>granzyme B</strong> 攻擊神經元，是<strong>細胞內抗原</strong>抗體腦炎的特徵。選項中只有 <strong>GAD65</strong> 在細胞內，選 D，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/22539258/\" target=\"_blank\" rel=\"noopener noreferrer\">自體免疫腦炎病理研究</a>。LGI1（A）、CASPR2（B）、NMDAR（C）與 AMPAR（E）都是<strong>細胞表面</strong>抗原，主要由抗體造成功能改變，T 細胞破壞少。</p><p><strong>補充</strong>　同一篇研究中，GAD 病例的 T 細胞發炎其實比 Hu、Ma2 等輕。臨床上 GAD65 癲癇常是慢性、難治，且免疫治療反應不穩定。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 81 章，該章 PDF p.1（書頁 1255）：細胞內抗原與 T 細胞</p>"
 },
 {
 "id": "b115A118",
@@ -2620,8 +2620,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 118 題",
-"lb": "早發性癲癇",
-"xh": "<p>中風後晚發性癲癇（> 7 天）的危險因子包括皮質受累、出血性中風、中風嚴重度高、大面積病灶，以及中風後早發性癲癇（SeLECT 評分的重要項目），C 對。深部皮質下病灶風險較低；65 歲以上不是危險因子，SeLECT 中年輕（< 65 歲）反而加分；性別沒有一致影響。</p>"
+"lb": "早發性癲癇是危險因子",
+"xh": "<p>台灣癲癇診療指引列出中風後癲癇的危險因子：<strong>早發性癲癇、皮質侵犯、中風嚴重、小於 65 歲、男性、酒癮</strong>，選 C。所以超過 65 歲（A）與女性（D）方向都相反，深部皮質下病灶（B）風險較低。既然 C 正確，E 就不對。</p><p><strong>補充</strong>　<a href=\"https://pubmed.ncbi.nlm.nih.gov/29413315/\" target=\"_blank\" rel=\"noopener noreferrer\">SeLECT 評分</a> 用五項預測：<strong>嚴重度、大動脈病因、早發性癲癇、皮質侵犯、MCA 區域</strong>。出血性中風用 CAVE。</p><p class=\"srcline\"><strong>教科書核對</strong>　台灣癲癇診療指引第七版 PDF p.73：中風後癲癇的危險因子</p>"
 },
 {
 "id": "b115A119",
@@ -2642,8 +2642,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 119 題",
-"lb": "LEV > OXC > TPM > PB > VPA",
-"xh": "<p>考慮未來懷孕時，以重大先天畸形風險與兒童神經發展為主要依據：levetiracetam 與 lamotrigine 風險最低，oxcarbazepine 次之，topiramate 有唇顎裂與胎兒生長遲滯風險，phenobarbital 畸形率較高，valproate 畸形與神經發展障礙風險最高，應盡量避免。因此 A 的順序最合理。</p>"
+"lb": "LEV 最先、VPA 最後",
+"xh": "<p>看<strong>重大畸形率</strong>：台灣指引引用的數字是 levetiracetam 2.8%、oxcarbazepine 3.0%、topiramate 3.9%、phenobarbital 6.5%、<strong>valproate 10.3%</strong>，順序正是 A，數字來自 <a href=\"https://pubmed.ncbi.nlm.nih.gov/29680205/\" target=\"_blank\" rel=\"noopener noreferrer\">EURAP 研究</a>。B 把 valproate 放第一位，最不恰當。C 把 topiramate 放第一位，又把 valproate 排在 oxcarbazepine 前面。D 把 valproate 排在 topiramate 與 phenobarbital 前面。E 從 phenobarbital、valproate 開始，順序幾乎顛倒。</p><p><strong>補充</strong>　Lamotrigine（2.9%）也是好選擇，但<strong>懷孕後濃度會大幅下降</strong>，要監測加量。Valproate 的風險與劑量有關，還會影響孩子的智力與自閉症風險。備孕要補葉酸。</p><p class=\"srcline\"><strong>教科書核對</strong>　台灣癲癇診療指引第七版 PDF p.61：各藥的重大畸形率</p>"
 },
 {
 "id": "b115A120",
@@ -2664,8 +2664,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 120 題",
-"lb": "負性肌躍歸全面性",
-"xh": "<p>ILAE 2025 修訂把癲癇性負性肌躍（epileptic negative myoclonus）列在全面性發作的類型之中，不是局部發作，故 B 不正確。四大類維持局部、全面、不明與無法分類；意識（由覺察與反應性共同定義）取代 2017 年的 awareness 成為分類依據；局部發作以有無可觀察表現及症狀先後描述；癲癇性痙攣仍保留。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/40264351/\" target=\"_blank\" rel=\"noopener noreferrer\">ILAE 2025 發作分類</a></p>"
+"lb": "負性肌躍屬全面性",
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/40264351/\" target=\"_blank\" rel=\"noopener noreferrer\">ILAE 2025 年分類</a> 把 <strong>epileptic negative myoclonus</strong> 列為<strong>全面性</strong>發作的類型，不是局部，所以 B 不正確。四大類是局部、全面、不明與無法分類（A）。癲癇性痙攣保留為全面性的發作類型；若起源是局部，就只當描述詞（C）。分類改用 <strong>consciousness</strong>，由覺察與反應性共同判斷（D）。描述方式改成有無可觀察表現，並依症狀出現的先後記錄（E）。</p><p><strong>補充</strong>　舊寫法換新寫法：focal impaired <strong>awareness</strong> 改成 focal impaired <strong>consciousness</strong> seizure。</p>"
 },
 {
 "id": "b115A121",
@@ -2686,8 +2686,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 121 題",
-"lb": "JME 放電較不規則",
-"xh": "<p>特發性全面性癲癇中，不規則、片段化的放電較常見於 JME（4–6 Hz 多棘慢波），CAE 多為規則的 3 Hz 棘慢波，所以 D 說反了。IGE 包括 CAE、JAE、JME 與單純全面強直陣攣發作；發作型態包括失神、肌躍、強直陣攣與肌躍–強直–陣攣；EEG 為 2.5–5.5 Hz 全面性棘慢波；整體發作控制預後良好。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th PDF p.937（JME 為 ≥3 Hz、常達 6 Hz 的棘慢波與多棘慢波）</p>"
+"lb": "散亂放電是 JME 較多",
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/19243419/\" target=\"_blank\" rel=\"noopener noreferrer\">70 名兒童的失神 EEG 研究</a> 顯示，放電<strong>散亂</strong>的機會是 JME 多於 JAE、JAE 多於 CAE，所以 D 說 CAE 比 JME 多，剛好相反。IGE 包括 CAE、JAE、JME 與單純全面強直陣攣發作（A）。發作類型有失神、肌躍、強直陣攣與肌躍–強直–陣攣（B）。EEG 是 2.5–5.5 Hz 的全面性棘慢波（C），見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/35503716/\" target=\"_blank\" rel=\"noopener noreferrer\">ILAE 2022 年 IGE 定義</a>。多數控制良好（E）。</p><p><strong>補充</strong>　CAE 是整齊的 <strong>3 Hz</strong>；JME 是較快的 <strong>4–6 Hz 多棘慢波</strong>，而且常見早上起床後手抖掉東西。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 60 章，該章 PDF p.21：JME 的 EEG</p>"
 },
 {
 "id": "b115A122",
@@ -2708,8 +2708,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 122 題",
-"lb": "全部正確",
-"xh": "<p>依 ILAE 指引，抗藥性癲癇術前神經心理評估應包含標準化的認知測驗與行為、心理社會評估；結果作為術後比較的基準；有助於定側與定位（如左顳記憶的語文記憶缺損）；並提供手術認知風險的實證預測。A–D 都正確，所以選 E。</p>"
+"lb": "四句都對",
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/31262718/\" target=\"_blank\" rel=\"noopener noreferrer\">ILAE 的癲癇手術神經心理評估指引</a> 指出，評估要包含標準化認知測驗，也要包含行為與心理社會功能（A）；作為手術後比較的<strong>基準</strong>（B）；協助判斷<strong>左右側與位置</strong>（C）；用實證預測<strong>手術的認知風險</strong>（D）。四句都正確，題目問何者錯誤，所以選 E。</p><p><strong>補充</strong>　例子：左側（語言優勢側）顳葉手術前，若<strong>語文記憶仍很好</strong>，術後退步的風險反而最大。</p>"
 },
 {
 "id": "b115A123",
@@ -2730,8 +2730,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 123 題",
-"lb": "成人與兒童都可用",
-"xh": "<p>迷走神經刺激（VNS）可用於成人與兒童的抗藥性癲癇，C 對。刺激<strong>左側</strong>迷走神經，以減少對心臟竇房結的影響；約一半病人發作減少 50% 以上，但完全無發作只有少數；最常見副作用是聲音沙啞、咳嗽、喉部不適，VNS 也被核准用於憂鬱症；臨床多用間歇刺激（如 30 秒開、5 分鐘關）。</p>"
+"lb": "成人與兒童都能用",
+"xh": "<p>VNS 可用於<strong>成人與兒童</strong>的難治型癲癇，選 C。刺激的是<strong>左側</strong>迷走神經，避開對心臟竇房結影響較大的右側（A）。約一半病人的發作<strong>減少一半以上</strong>，完全不發作的很少（B）。常見副作用是聲音沙啞、咳嗽、喉嚨不舒服；憂鬱反而可能改善，VNS 也用於治療憂鬱（D）。平常用<strong>間歇</strong>刺激，沒有證據顯示持續刺激比較好（E）。</p><p><strong>補充</strong>　VNS 的效果會<strong>隨時間慢慢增加</strong>。病人可以在覺得快發作時用磁鐵多刺激一次。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 100 章，該章 PDF p.46（書頁 1659）：VNS 的使用與效果</p>"
 },
 {
 "id": "b115A124",
@@ -2752,8 +2752,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 124 題",
-"lb": "CBZ 與骨質疏鬆",
-"xh": "<p>Carbamazepine 等酵素誘導劑加速維他命 D 代謝，長期使用會降低骨密度；它也會造成頭暈、平衡失調與低血鈉，對反覆跌倒、骨質疏鬆的長者最需重新考慮，A 對（原卷解析）。Topiramate 反而會減重，主要顧慮是認知副作用與腎結石；腎結石應避免的是 topiramate 與 zonisamide，不是 lamotrigine；低血鈉主要與 carbamazepine、oxcarbazepine、eslicarbazepine 相關，levetiracetam 的顧慮是情緒與行為副作用。</p>"
+"lb": "Carbamazepine 傷骨又低血鈉",
+"xh": "<p>Carbamazepine 會加速維他命 D 代謝，長期使用使<strong>骨密度下降</strong>，又會頭暈與低血鈉，對<strong>常跌倒、骨質疏鬆</strong>的長者最需要重新考慮，選 A。Topiramate 會讓體重下降，過重的人適合（B）。腎結石要避開的是 topiramate 與 zonisamide，lamotrigine 沒有這個問題（C）。Pregabalin 對憂鬱病人不是主要顧慮（D）。低血鈉要避開 carbamazepine 與 oxcarbazepine，levetiracetam 可以用（E）。</p><p><strong>補充</strong>　憂鬱或易怒的病人，最要小心的是 <strong>levetiracetam、perampanel、topiramate 與 phenobarbital</strong>。</p><p class=\"srcline\"><strong>教科書核對</strong>　台灣癲癇診療指引第七版 PDF p.70：長者與骨質；台灣癲癇診療指引第七版 PDF p.56：低血鈉</p>"
 },
 {
 "id": "b115A125",
@@ -2774,8 +2774,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 125 題",
-"lb": "卵巢類固醇變化",
-"xh": "<p>月經性癲癇（catamenial epilepsy）在月經前後與排卵期加重，是因為雌激素會提高神經興奮性，黃體素及其代謝物 allopregnanolone 透過 GABA-A 受體具抑制作用；月經前黃體素驟降、排卵期雌激素高峰，都會增加發作傾向，D 對。B 說反了；這種變化不只在藥物濃度不足時才發生，與腎臟清除或腦血流也無關。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th PDF p.2033（月經前後與排卵期雌激素高、黃體素低）</p>"
+"lb": "雌激素與黃體素的變化",
+"xh": "<p>發作集中在<strong>月經前後與排卵期</strong>，叫月經性癲癇，因為<strong>雌激素促進發作、黃體素抑制發作</strong>，濃度變化會改變神經興奮性，選 D，所以 B 說黃體素增加興奮性是反的。排卵期並不會讓所有藥物從腎臟加速排出（A）。藥物濃度足夠時也會發生（C）。和腦血流下降無關（E）。</p><p><strong>補充</strong>　黃體素的代謝物 <strong>allopregnanolone</strong> 會加強 GABA-A 受體作用。可在月經前後短期加 clobazam 或 acetazolamide。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 100 章，該章 PDF p.23（書頁 1636）：雌激素與黃體素的作用；Merritt 14th 第 61 章，該章 PDF p.34：月經性癲癇的時間型態</p>"
 },
 {
 "id": "b115A126",
@@ -2796,8 +2796,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 126 題",
-"lb": "發燒不必在 RSE 開始時",
-"xh": "<p>FIRES 的定義是 NORSE 的一個亞型，在難治性癲癇重積開始前 2 週到 24 小時之間有發燒感染，RSE 開始時不一定仍在發燒，故 A 錯（原卷解析）。FIRES 在兒童比成人常見；不需要找到感染病原；年幼兒童應評估遺傳與代謝病因。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/35997591/\" target=\"_blank\" rel=\"noopener noreferrer\">NORSE/FIRES 共識</a></p>"
+"lb": "RSE 時不一定在發燒",
+"xh": "<p>FIRES 的定義是難治型癲癇重積開始<strong>前 2 週到 24 小時之間</strong>有發燒感染，重積<strong>開始時可以已經退燒</strong>，所以 A 說必須發燒是錯的，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/29399791/\" target=\"_blank\" rel=\"noopener noreferrer\">NORSE/FIRES 共識定義</a>。它是 NORSE 的一個亞型（C），兒童比成人多（B）。年幼兒童要查遺傳與代謝原因（D）。不需要找到病原（E）。處置見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/35997591/\" target=\"_blank\" rel=\"noopener noreferrer\">2022 年國際共識</a>。</p><p><strong>補充</strong>　治療重點：早期免疫治療，難治時考慮<strong>生酮飲食、anakinra 或 tocilizumab</strong>。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 61 章，該章 PDF p.2：FIRES 的定義</p>"
 },
 {
 "id": "b115A127",
@@ -2818,8 +2818,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 127 題",
-"lb": "入院 CT 不能預測預後",
-"xh": "<p>心跳停止後剛入院的腦部 CT 主要用來找停止的原因（如蜘蛛膜下腔出血）與排除其他病灶，早期 CT 對預後的敏感度很低，灰白質分化消失等表現多在 24–72 小時後才明顯，故 E 錯。一週內 MRI 出現瀰漫皮質與深部灰質擴散受限提示預後差；早期連續 EEG 可觀察背景連續性恢復；癲癇或重積本身不一定代表預後差；不建議常規積極壓制所有週期性或節律性 EEG 圖形。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/36949360/\" target=\"_blank\" rel=\"noopener noreferrer\">心跳停止後預後指引</a></p>"
+"lb": "剛入院的 CT 不能判預後",
+"xh": "<p>剛到醫院的 CT 主要用來<strong>找原因</strong>（例如蜘蛛膜下腔出血），不能可靠預測神經預後，所以 E 錯。<a href=\"https://pubmed.ncbi.nlm.nih.gov/36949360/\" target=\"_blank\" rel=\"noopener noreferrer\">2023 年 Neurocritical Care 指引</a> 認為影像要在 <strong>48 小時之後</strong>才有中等可靠度。約一週內 MRI 廣泛皮質與深部灰質擴散受限，提示預後差（A）。早期連續 EEG 可觀察背景活動恢復（B）。單有發作或癲癇重積，不能直接判定預後差（C）。不建議對所有節律性或週期性圖形都積極壓制（D）。</p><p><strong>補充</strong>　預後評估至少等 <strong>72 小時</strong>，並排除鎮靜藥影響，用多項檢查一起判斷。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 38 章，該章 PDF p.1：預後評估要延後並合併多項檢查</p>"
 },
 {
 "id": "b115A128",
@@ -2840,8 +2840,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 128 題",
-"lb": "立即足量 benzodiazepine",
-"xh": "<p>全身強直陣攣發作超過 5 分鐘（t1）就是癲癇重積，應立即給足量 benzodiazepine（如 lorazepam 0.1 mg/kg IV、midazolam 10 mg IM），30 分鐘（t2）後神經傷害風險上升，不能等；levetiracetam 是第二線；呼吸抑制主要來自持續發作本身，不應因缺氧而不給 benzodiazepine，應同時處理呼吸道；抽搐停止但意識未恢復，要以 EEG 排除非抽搐性重積。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/26336950/\" target=\"_blank\" rel=\"noopener noreferrer\">ILAE 癲癇重積定義</a></p>"
+"lb": "馬上給足量 benzodiazepine",
+"xh": "<p>全身抽搐<strong>超過 5 分鐘</strong>就是癲癇重積，要立刻給<strong>足量的 benzodiazepine</strong>，選 C。不能等到 30 分鐘，那是開始造成神經傷害的時間（A），見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/26336950/\" target=\"_blank\" rel=\"noopener noreferrer\">ILAE 2015 年定義</a>。Levetiracetam 是第二線（B）。呼吸變差多半是抽搐本身造成的，缺氧時更要趕快停止發作，同時顧呼吸道（D）。抽搐停了但沒醒，要做 EEG 排除非抽搐性重積（E）。</p><p><strong>補充</strong>　沒有靜脈管路時，<strong>肌肉注射 midazolam</strong> 同樣有效且更快，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/22335736/\" target=\"_blank\" rel=\"noopener noreferrer\">RAMPART 試驗</a>。最常見的錯誤是<strong>劑量給不夠</strong>。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 7 章，該章 PDF p.3：癲癇重積的時間定義</p>"
 },
 {
 "id": "b115A129",
@@ -2862,8 +2862,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 129 題",
-"lb": "VNS 可用於 LGS",
-"xh": "<p>LGS 屬全面性與多灶性的抗藥性癲癇，正是迷走神經刺激的適應症之一，胼胝體切開術也常用來減少跌倒發作，故 D 錯。LGS 在兒童期發病、有多種發作型態（強直發作為特徵）；EEG 為全面性慢棘慢波（< 2.5 Hz）與睡眠中的陣發性快波；cannabidiol、rufinamide、clobazam、fenfluramine 都可使用；常合併智能與行為問題。</p>",
+"lb": "LGS 可以用 VNS",
+"xh": "<p>VNS 正是用於<strong>無法切除的難治型癲癇</strong>，LGS 是常見適應對象，所以 D 說不考慮是錯的。LGS 多在兒童期開始，有多種發作（A）。EEG 有全面性慢棘慢波與陣發性快波（B）。Cannabidiol 與 rufinamide 可以使用（C）。常合併認知與行為問題（E）。</p><p><strong>補充</strong>　記法：EEG 是<strong>慢於 2.5 Hz</strong> 的棘慢波加上<strong>睡眠中的快波</strong>，招牌發作是<strong>睡眠中的強直發作</strong>與跌倒發作。跌倒發作也可做胼胝體切開。</p><p class=\"srcline\"><strong>教科書核對</strong>　台灣癲癇診療指引第七版 PDF p.111：迷走神經刺激可考慮用於 LGS 兒童</p>",
 "tp": [
 "lgs"
 ]
@@ -2887,8 +2887,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 130 題",
-"lb": "不必用盡所有藥物",
-"xh": "<p>抗藥性癲癇的定義是兩種適當選擇、足量使用的抗癲癇藥失敗，此時就應轉介評估手術，不需要用盡所有藥物、也不需等好幾年，延誤手術會增加認知、心理社會與 SUDEP 風險，故 D 錯。A、B、C、E 都是正確的手術評估與治療原則。</p>"
+"lb": "兩種藥失敗就該評估",
+"xh": "<p><strong>兩種適當的藥、足夠劑量</strong>仍無效，就是藥物難治型癲癇，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/19889013/\" target=\"_blank\" rel=\"noopener noreferrer\">ILAE 定義</a>，這時就要轉去評估手術，不必試完所有藥、也不必等好幾年，所以 D 錯。能找到致癇區且可安全處理時，應考慮手術（A）。術前評估包括錄影腦波、MRI、神經心理與功能影像（B）。內側顳葉癲癇合併海馬硬化，手術有相當機會長期無發作（C）。不適合切除時，可用 VNS 或 DBS（E）。</p><p><strong>補充</strong>　第三種藥之後能完全控制的機會很低，<strong>拖延才是最大的風險</strong>。</p><p class=\"srcline\"><strong>教科書核對</strong>　台灣癲癇診療指引第七版 PDF p.111：藥物難治的定義與手術時機</p>"
 },
 {
 "id": "b115A131",
@@ -2909,8 +2909,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 131 題",
-"lb": "焦慮宜選 gabapentin",
-"xh": "<p>Levetiracetam 常造成易怒、焦慮、憂鬱等精神副作用，焦慮病人反而要避免或小心使用；gabapentin、pregabalin 與 benzodiazepine 類較適合焦慮疾患，故 D 最不適當。誘發性發作不一定需要長期用藥；起始以單一藥物為原則；兩次非誘發性發作即符合癲癇定義，應開始用藥；熱痙攣病史被列為首次非誘發發作後的復發危險因子之一（原卷依台灣指引）。</p>"
+"lb": "焦慮病人避開 levetiracetam",
+"xh": "<p>Levetiracetam 容易造成<strong>易怒、焦慮</strong>，焦慮病人要小心；gabapentin 或 pregabalin 才比較合適，所以 D 把兩個放在一起最不適當。有誘因的第一次發作不一定要吃藥（A）。開始時用單一藥物（B）。兩次無誘因發作就應開始治療（C）。熱痙攣病史在台灣指引中列為復發的相關因子（E）。</p><p><strong>補充</strong>　依共病選藥：<strong>焦慮</strong>選 pregabalin、gabapentin；<strong>憂鬱或情緒不穩</strong>選 lamotrigine；<strong>偏頭痛</strong>選 topiramate 或 valproate。</p><p class=\"srcline\"><strong>教科書核對</strong>　台灣癲癇診療指引第七版 PDF p.54：情緒副作用；台灣癲癇診療指引第七版 PDF p.40：誘發性發作；台灣癲癇診療指引第七版 PDF p.41：復發的因子；台灣癲癇診療指引第七版 PDF p.42：起始原則</p>"
 },
 {
 "id": "b115A132",
@@ -2931,8 +2931,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 132 題",
-"lb": "全部不恰當",
-"xh": "<p>A：中風後早發性發作屬急性症狀性，不一定需要長期用藥。B：COVID-19 抗病毒藥 nirmatrelvir/ritonavir 與酵素誘導型抗癲癇藥有明顯交互作用，但疫苗沒有。C：透析後是否補充劑量取決於藥物是否可被透析（levetiracetam、gabapentin 需要，valproate、phenytoin 等高蛋白結合者不必）。D：topiramate 認知副作用多，不是長者的安全選擇。所以 E 對。</p>"
+"lb": "四句都不恰當",
+"xh": "<p>中風後<strong>早發性</strong>發作不一定要長期吃藥（A）。COVID-19 抗病毒藥 <a href=\"https://pubmed.ncbi.nlm.nih.gov/35895276/\" target=\"_blank\" rel=\"noopener noreferrer\">nirmatrelvir/ritonavir</a> 與酵素誘導型藥物有明顯交互作用，<strong>疫苗則沒有</strong>這個問題（B）。洗腎後要不要補藥<strong>看藥物</strong>：levetiracetam、gabapentin、topiramate 要補，carbamazepine、phenytoin、valproate 受影響小（C）。Topiramate 的<strong>認知副作用</strong>明顯，不是長者的安全選擇（D）。四句都不適當，選 E。</p><p><strong>補充</strong>　會被洗掉的藥有三個特點：<strong>分子小、水溶性高、少和蛋白結合</strong>。</p><p class=\"srcline\"><strong>教科書核對</strong>　台灣癲癇診療指引第七版 PDF p.72：早發性發作的用藥；台灣癲癇診療指引第七版 PDF p.80：透析後補充劑量；台灣癲癇診療指引第七版 PDF p.49：腎功能與用藥</p>"
 },
 {
 "id": "b115A133",
@@ -2953,8 +2953,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 133 題",
-"lb": "發作時 SPECT 是低灌流",
-"xh": "<p>青少年男性反覆數週的嗜睡、暴食、易怒與失真感，間歇期完全正常，是 Kleine-Levin 症候群。發作期的功能影像典型為視丘、下視丘與額顳葉<strong>低灌流</strong>，間歇期仍可部分持續，故 E 錯。男性較多；隨年齡發作次數減少、程度減輕，多在 10 年內緩解；hypocretin 多正常；發作期 EEG 常見背景變慢與短陣 5–7 Hz 高振幅波。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th PDF p.3835（Kleine-Levin 症候群的 EEG 與病程；SPECT 低灌流見 ICSD-3）</p>"
+"lb": "發作期是低灌流",
+"xh": "<p>青少年男性，一次兩週左右的<strong>嗜睡、暴食、易怒、像在作夢</strong>，中間完全正常，是 Kleine-Levin 症候群。<a href=\"https://pubmed.ncbi.nlm.nih.gov/16218078/\" target=\"_blank\" rel=\"noopener noreferrer\">發作期 SPECT 研究</a> 看到的是視丘<strong>灌流減少</strong>，E 寫成增加，所以錯。男性較多（A）。年紀大後次數與程度都會減少（B）。hypocretin 多在正常範圍（C）。發作時 EEG 變慢，並有短串 5–7 Hz 高振幅波（D）。</p><p><strong>補充</strong>　和猝睡症的分別：猝睡症<strong>每天</strong>想睡且 hypocretin 低；Kleine-Levin 是<strong>一段一段</strong>發作。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 118 章，該章 PDF p.22：Kleine-Levin 的 EEG</p>"
 },
 {
 "id": "b115A134",
@@ -2975,8 +2975,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 134 題",
-"lb": "多巴胺促效劑不再首選",
-"xh": "<p>AASM 2024 不寧腿症候群指引把 gabapentinoid（gabapentin、gabapentin enacarbil、pregabalin）列為強烈建議的首選；多巴胺促效劑（pramipexole、ropinirole、rotigotine）因長期惡化（augmentation）風險，改為一般不建議作為標準長期治療，故 B 錯。Levodopa 惡化風險最高；ferritin ≤ 75 ng/mL 或 TSAT < 20% 應補鐵（口服或靜脈）；clonazepam 證據不足、不建議。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/39324694/\" target=\"_blank\" rel=\"noopener noreferrer\">AASM 不寧腿指引</a></p>"
+"lb": "多巴胺促效劑不再是標準",
+"xh": "<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/39324694/\" target=\"_blank\" rel=\"noopener noreferrer\">2025 年 AASM 指引</a> 因為長期用會有<strong>越用越嚴重（augmentation）</strong>的問題，不再建議把多巴胺促效劑當標準的長期治療，所以 B 錯。首選是 gabapentin、pregabalin 等藥（A）。Levodopa 的惡化風險很高（C）。Ferritin ≤ 75 ng/mL 或 transferrin saturation &lt; 20% 時補鐵（D）。Clonazepam 不建議（E）。</p><p><strong>補充</strong>　Augmentation 的樣子：症狀<strong>提早到下午、範圍擴到手臂、藥效變短</strong>。這時不能再加量，要換藥。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 78 章，該章 PDF p.2：多巴胺藥物的惡化現象</p>"
 },
 {
 "id": "b115A135",
@@ -2998,7 +2998,7 @@
 "t": "A",
 "src": "115 年神專 A 第 135 題",
 "lb": "Anti-IgLON5",
-"xh": "<p>睡眠開始時出現無法分辨的 NREM 睡眠（缺少頂波、紡錘波與 K 複合波），並同時出現 NREM 異睡症與 REM 睡眠行為障礙、發聲與肢體抽動，是 anti-IgLON5 病的特徵性 PSG 表現，常合併延腦症狀、步態不穩與喘鳴，病理為 tau 沉積。CASPR2 多為 Morvan 症候群的失眠；LGI1 是 FBDS 與低血鈉；DPPX 以腹瀉與中樞過度興奮為主；NMDAR 是年輕人精神症狀與異動。</p>"
+"xh": "<p>入睡時就出現<strong>無法分辨的 NREM 睡眠</strong>，加上 NREM 異睡症與 REM 睡眠行為障礙、發聲與抽動，是 anti-<strong>IgLON5</strong> 病的特徵，選 B。CASPR2 是 Morvan 症候群，常整晚不能睡（A）。LGI1 有顏面手臂抽動與低血鈉（C）。DPPX 先有腹瀉與體重下降（D）。NMDA 受體腦炎以年輕人的精神症狀與異動為主（E）。</p><p><strong>補充</strong>　還要注意<strong>吸氣性喘鳴、吞嚥困難與步態不穩</strong>，有夜間猝死風險。病理是腦幹與下視丘的 tau 沉積。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 82 章，該章 PDF p.5（書頁 1267）：IgLON5 病的睡眠與延腦表現</p>"
 },
 {
 "id": "b115A136",
@@ -3019,8 +3019,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 136 題",
-"lb": "PPT／LDT 膽鹼性神經元",
-"xh": "<p>REM 睡眠由腦幹 pedunculopontine 與 laterodorsal tegmentum 的膽鹼性 REM-on 神經元驅動，配合下背外側核（sublaterodorsal nucleus）的 glutamatergic 神經元。中縫核血清素、藍斑核正腎上腺素與結節乳頭核組織胺神經元在 REM 期幾乎停止放電，屬 REM-off；下視丘 orexin 維持清醒，缺乏時造成猝睡症。</p><p class=\"srcline\"><strong>教科書核對</strong>　Adams & Victor 12th PDF p.416（PPT/LDT 與 REM-on/off 切換）</p>"
+"lb": "PPT 與 LDT",
+"xh": "<p>REM 睡眠由腦幹 <strong>PPT 與 LDT 的膽鹼性神經元</strong>推動，選 C。背側縫核血清素（A）、藍斑核正腎上腺素（B）與結節乳頭核組織胺（D）在 REM 時幾乎<strong>停止放電</strong>。下視丘外側 orexin 維持清醒，缺少時造成猝睡症（E）。</p><p><strong>補充</strong>　臨床應用：<strong>增加血清素或正腎上腺素的抗憂鬱藥</strong>會壓制 REM 睡眠，但也可能誘發 REM 睡眠行為障礙。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 101 章，該章 PDF p.12：REM 開關的神經元；Adams &amp; Victor 12th 全書 PDF p.416：PPT/LDT 與 REM 的切換</p>"
 },
 {
 "id": "b115A137",
@@ -3042,7 +3042,7 @@
 "t": "A",
 "src": "115 年神專 A 第 137 題",
 "lb": "路易體失智症",
-"xh": "<p>原發性 REM 睡眠行為障礙是 α-synuclein 病的前驅期，十年以上有七到九成會發展成巴金森病、路易體失智症或多系統萎縮。選項中只有 DLB 屬 synucleinopathy；AD、FTD、PSP（tau）與 Huntington 病很少以 RBD 為前驅。</p>"
+"xh": "<p>單純的 REM 睡眠行為障礙常是 <strong>α-synuclein</strong> 疾病的前兆，包括巴金森病、<strong>路易體失智</strong>與多系統萎縮，選項中只有 D 屬於這一類。阿茲海默症是類澱粉與 tau（A），額顳葉失智是 tau 或 TDP-43（B），PSP 是 tau（C），Huntington 是 polyglutamine（E），都很少以 RBD 開頭。</p><p><strong>補充</strong>　<a href=\"https://pubmed.ncbi.nlm.nih.gov/30789229/\" target=\"_blank\" rel=\"noopener noreferrer\">大型多中心研究</a> 中，追蹤 12 年約 <strong>73.5%</strong> 會轉變成神經退化疾病，所以診斷 RBD 時要規劃長期追蹤。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 118 章，該章 PDF p.34：RBD 與 synuclein 疾病</p>"
 },
 {
 "id": "b115A138",
@@ -3064,7 +3064,7 @@
 "t": "A",
 "src": "115 年神專 A 第 138 題",
 "lb": "視丘網狀核",
-"xh": "<p>睡眠紡錘波（11–16 Hz）由 GABA 性的視丘網狀核與視丘皮質中繼神經元之間反覆的抑制–反彈興奮產生，再經視丘皮質投射到皮質，所以頭皮中央區最明顯。海馬產生 sharp-wave ripple；基底前腦、中縫核與視交叉上核分別調控清醒、REM 與晝夜節律。</p>",
+"xh": "<p>睡眠紡錘波來自 <strong>GABA 性的視丘網狀核（TRN）</strong> 與視丘皮質神經元之間一抑一興的節律，選 B，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/31231186/\" target=\"_blank\" rel=\"noopener noreferrer\">TRN 與睡眠節律回顧</a>。海馬產生 sharp-wave ripple（A）。基底前腦與清醒、注意力有關（C）。正中縫核是血清素（D）。視交叉上核是生理時鐘（E）。</p><p><strong>補充</strong>　紡錘波約 <strong>12–14 Hz</strong>，在頭頂中央最明顯，是 N2 的標誌。<a href=\"https://pubmed.ncbi.nlm.nih.gov/21131368/\" target=\"_blank\" rel=\"noopener noreferrer\">TRN 功能異常</a> 被認為與思覺失調症紡錘波減少有關。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 35 章，該章 PDF p.2（書頁 431）：N2 睡眠的紡錘波</p>",
 "tp": [
 "eeg"
 ]
@@ -3088,8 +3088,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 139 題",
-"lb": "外側束不支配 FDI",
-"xh": "<p>第一背側骨間肌由尺神經支配，神經根為 C8–T1，經下幹與內側束。臂神經叢外側束（C5–C7）只供應肌皮神經與正中神經的外側部分，不含 FDI 纖維，所以外側束病灶最不可能讓 FDI 異常。C8/T1 神經根病變、多發性神經病變（遠端肌肉）、神經性胸廓出口症候群（下幹）與尺神經病變都會影響 FDI。</p>"
+"lb": "外側束不管 FDI",
+"xh": "<p>第一背側骨間肌（FDI）由<strong>尺神經</strong>支配，路徑是 <strong>C8–T1、下幹、內側束</strong>。外側束來自 C5–C7，走的是肌皮神經與正中神經的外側部分，不經過 FDI，所以選 C。C8/T1 神經根病變（A）、多發性神經病變（B，先影響遠端）、神經性胸廓出口症候群（D，傷下幹）與尺神經病變（E）都會讓 FDI 異常。</p><p><strong>補充</strong>　記法：手內在肌幾乎全是 <strong>C8–T1、下幹、內側束</strong>。APB 走正中神經，FDI 走尺神經，<strong>兩者都壞</strong>就往下幹或神經根想。</p><p class=\"srcline\"><strong>教科書核對</strong>　EMG 4th 第 33 章，該章 PDF p.2：臂神經叢各束的組成</p>"
 },
 {
 "id": "b115A140",
@@ -3110,8 +3110,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 140 題",
-"lb": "Pompe 是肌病變型 MUAP",
-"xh": "<p>Pompe 病（晚發型）是肌病變，近端肌與脊旁肌的 MUAP 典型為小振幅、短時程、多相，並可見肌強直放電、纖維顫動與複雜重複放電，尤其脊旁肌；大振幅、長時程、多相是慢性神經性變化，故 D 錯。ALS 是活化差與徵召減少；顏面肌躍可見於橋腦病灶、GBS 與貝爾麻痺後期；IBM 常見明顯去神經電位。</p>",
+"lb": "Pompe 是肌病變型電位",
+"xh": "<p>Pompe 病是<strong>肌病變</strong>，近端肌的運動單位電位應該是<strong>小、短、多相</strong>，D 寫的大、長、多相是慢性神經性變化，所以錯。ALS 活化差、徵召減少（A）。臉部 myokymia 可見於橋腦病灶、GBS 與貝爾麻痺後期（B）。包涵體肌炎常有明顯纖維顫動與正銳波（C）。D 是錯的，所以「以上皆非」的 E 不成立。</p><p><strong>補充</strong>　Pompe 的 EMG 線索：<strong>脊旁肌</strong>有大量自發電位，還可見<strong>沒有臨床肌強直</strong>的肌強直放電。</p><p class=\"srcline\"><strong>教科書核對</strong>　EMG 4th 第 38 章，該章 PDF p.5：脊旁肌的異常；B&amp;D 8th 第 36 章，該章 PDF p.16：臉部 myokymia 的原因</p>",
 "tp": [
 "metamyo"
 ]
@@ -3135,8 +3135,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 141 題",
-"lb": "P100 延遲持續",
-"xh": "<p>視神經炎後即使視力大致恢復，VEP 的 P100 潛期延長常長期持續，因為再髓鞘化的軸突傳導仍較慢；振幅則隨水腫消退、傳導阻滯解除而部分恢復。MRI 視神經 T2 高訊號而不顯影，也代表急性發炎已過。再髓鞘化無法讓潛期完全正常；軸突不會因再生使振幅「顯著升高」；皮質可塑性不會縮短潛期。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&D 8th PDF p.463（視神經炎後 P100 潛期常持續延長）</p>"
+"lb": "P100 仍然延遲",
+"xh": "<p>視神經炎恢復後，視力可以接近正常，但 <strong>P100 潛時通常仍延長</strong>，選 B，因為新長回的髓鞘較薄，傳導還是慢。所以 A 說潛時與振幅都正常、D 說波形恢復正常，都不符合。中樞軸突不會再生讓振幅大增（C）。皮質可塑性也不會讓潛時變短（E）。</p><p><strong>補充</strong>　臨床用途：病人說「以前有一隻眼睛模糊過」，<strong>單側 P100 延遲</strong>可以證明曾有視神經脫髓鞘。</p><p class=\"srcline\"><strong>教科書核對</strong>　B&amp;D 8th 第 35 章，該章 PDF p.20：視神經炎後的 P100</p>"
 },
 {
 "id": "b115A142",
@@ -3157,8 +3157,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 142 題",
-"lb": "兩條神經確定傳導阻滯",
-"xh": "<p>2021 EAN/PNS 標準中，強烈支持脫髓鞘的條件包括：兩條神經的運動傳導阻滯（近端/遠端 CMAP 振幅下降 ≥ 30%，遠端 CMAP ≥ 20% LLN），或一條神經傳導阻滯加上另一神經另一項脫髓鞘參數，D 對。速度只要兩條神經低於 LLN 30% 以上，不需全部神經；遠端潛期需超過 ULN 50% 以上；感覺傳導正常不是脫髓鞘條件；F 波延遲需 ≥ 20%（CMAP 低時 ≥ 50%）且兩條神經即可。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/34327760/\" target=\"_blank\" rel=\"noopener noreferrer\">EAN/PNS CIDP 指引</a></p>",
+"lb": "兩處確定的傳導阻滯",
+"xh": "<p>2021 年標準中，<strong>兩條神經有運動傳導阻滯</strong>就是強烈支持脫髓鞘的條件，選 D，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/34327760/\" target=\"_blank\" rel=\"noopener noreferrer\">EAN/PNS 指引</a>。傳導速度只要兩條神經比下限慢 30% 以上，不必每條都慢（A）。遠端潛時要超過上限 <strong>50%</strong>，不是 20%（B）。感覺傳導正常不是條件，典型 CIDP 還需要感覺傳導異常（C）。F 波延遲看兩條神經，不必四肢都有（E）。</p><p><strong>補充</strong>　指引寫的是「<strong>兩條神經</strong>」，或一條神經有阻滯、再加另一條神經有其他脫髓鞘參數。選項寫 two nerve segments，用字較鬆，理解為兩條神經即可。</p><p class=\"srcline\"><strong>教科書核對</strong>　EAN/PNS 2021 CIDP 指引 PDF p.6：傳導阻滯的定義</p>",
 "tp": [
 "gbs"
 ]
@@ -3182,8 +3182,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 143 題",
-"lb": "新生運動單位",
-"xh": "<p>神經損傷後早期再支配（軸突再生或側枝萌芽）時，新長出的軸突髓鞘薄、終板傳導不穩，會出現低振幅、長時程、高度多相、形狀每次不同的「新生運動單位」（nascent units），是最早能看到的恢復徵象。大振幅、長時程、穩定的 MUAP 是慢性再支配完成；靜止時的二連或三連放電見於低血鈣或過度興奮；纖維顫動在收縮時不會「充滿畫面」；短時程、低振幅、早期徵召是肌病變。</p>"
+"lb": "低振幅、多相又不穩定",
+"xh": "<p class=\"caution\"><strong>判讀提醒　時程長短，教科書說法不同</strong></p><p>B 寫「長時程」，但 Preston 與 Shapiro 寫嚴重去神經後的早期再支配電位（nascent unit）是<strong>短</strong>時程、小振幅、多相，和肌病變很像，差別在<strong>徵召明顯減少</strong>。E 寫「很早就徵召」，屬肌病變，所以 B 仍是最佳答案。</p><p>剛開始再支配時，新長的軸突又細又少髓鞘，連到的肌纖維少、傳導不同步，所以電位<strong>低振幅、多相、形狀一直變</strong>，選 B。大、長、穩定是<strong>慢性</strong>再支配完成後（A）。休息時的二連、三連放電見於低血鈣等過度興奮（C）。纖維顫動是去神經的自發電位，代表受傷，不代表恢復（D）。小、短又<strong>很早徵召</strong>是肌病變（E）。</p><p><strong>補充</strong>　臨床上看到 nascent unit，代表軸突已經長回這條肌肉，是恢復的早期徵象。</p><p class=\"srcline\"><strong>教科書核對</strong>　EMG 4th 第 15 章，該章 PDF p.13：早期再支配電位與肌病變的分別；EMG 4th 第 15 章，該章 PDF p.11：各種電位變化對照表</p>"
 },
 {
 "id": "b115A144",
@@ -3204,8 +3204,8 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 144 題",
-"lb": "Wallenberg 可正常",
-"xh": "<p>外側延髓症候群損傷脊髓視丘徑（痛溫覺），但內側蹄系與後柱–內側蹄系路徑位於內側，SSEP 走的正是這條大纖維路徑，所以可以完全正常，B 對。N13 是頸髓後角的近場電位；脛神經 SSEP 的中樞傳導時間是腰髓（N22）到頭皮（P37）；皮質脊髓束退化不影響感覺路徑的 P30；揮發性麻醉劑會降低皮質 SSEP 振幅、延長潛期，但亞催眠劑量不會完全消除。</p>"
+"lb": "Wallenberg 的 SSEP 可正常",
+"xh": "<p>SSEP 走的是<strong>後柱與 medial lemniscus</strong>，Wallenberg 傷的是外側延腦的脊髓視丘徑，所以 SSEP 可以<strong>完全正常</strong>，選 B。N13 來自<strong>頸髓</strong>，不是皮質（A）。下肢的中樞傳導時間是從<strong>腰髓到頭皮</strong>，Erb 點是上肢用的（C）。皮質脊髓徑是運動路徑，退化不影響 P30（D）。低劑量揮發性麻醉劑會讓 N20 變小變慢，但不會完全消失（E）。</p><p><strong>補充</strong>　反過來，<strong>內側延腦</strong>梗塞傷到 medial lemniscus，SSEP 就會異常。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 26 章，該章 PDF p.18：各波的來源；B&amp;D 8th 第 35 章，該章 PDF p.24：SSEP 的傳導路徑</p>"
 },
 {
 "id": "b115A145",
@@ -3226,7 +3226,7 @@
 "y": 115,
 "t": "A",
 "src": "115 年神專 A 第 145 題",
-"lb": "功能性震顫",
-"xh": "<p>對側手做 1、3、5 Hz 敲擊時，震顫頻率跟著變成敲擊頻率，且兩手之間在敲擊頻率出現顯著相干性（coherence），就是震顫被帶動（entrainment），加上突然發生、頻率多變，強烈支持功能性震顫。器質性震顫（本態性、巴金森、Holmes、直立性）的頻率相對固定，不會被對側自主節律帶走。 <a href=\"https://pubmed.ncbi.nlm.nih.gov/31986867/\" target=\"_blank\" rel=\"noopener noreferrer\">動作障礙電生理評估</a></p>"
+"lb": "震顫頻率被帶走",
+"xh": "<p>另一手打 3 Hz 拍子時，震顫也<strong>變成 3 Hz</strong>，兩手之間又有顯著相干性，就是 <strong>entrainment</strong>，強烈支持功能性震顫，選 A，見 <a href=\"https://pubmed.ncbi.nlm.nih.gov/31986867/\" target=\"_blank\" rel=\"noopener noreferrer\">動作障礙電生理評估</a>。本態性（B）、巴金森（C）、Holmes（D）與直立性震顫（E）的頻率都比較固定，不會被另一手的節奏帶著走。突然發生、多變，也支持功能性。</p><p><strong>補充</strong>　選三種頻率來測，是因為功能性震顫會<strong>跟著每一種頻率改變</strong>，或在做動作時停下來。診斷要靠這類正面徵象，不是排除法。</p><p class=\"srcline\"><strong>教科書核對</strong>　Merritt 14th 第 13 章，該章 PDF p.16：功能性震顫的檢查</p>"
 }
 ]
