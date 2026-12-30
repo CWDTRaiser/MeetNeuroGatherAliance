@@ -243,6 +243,11 @@ nav [data-page=dun]:before{content:"";width:1.36em;height:1.36em;background:curr
 .good:nth-child(2){--painting:url('/ink/shift.png')}
 .good:nth-child(3){--painting:url('/ink/heart.png')}
 .good:nth-child(4){--painting:url('/ink/qi.png')}
+.good:nth-child(5){--painting:url('/ink/dew.png')}
+.good:nth-child(6){--painting:url('/ink/ember.png')}
+.good:nth-child(7){--painting:url('/ink/merit.png')}
+.good:nth-child(8){--painting:url('/ink/compass.png')}
+.good:nth-child(9){--painting:url('/ink/stormgem.png')}
 .good:before{width:86px;height:86px;align-self:center;margin-bottom:5px}
 .good .row{margin-top:auto;padding-top:10px}
 .good{background:linear-gradient(145deg,var(--paper),transparent)}

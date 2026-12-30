@@ -72,4 +72,46 @@ const A=Core.apply;
   for(let i=0;i<Core.JOB.vouchers+5;i++){ s.jobs=undefined; Core.jobs(s).plant.plots[0]={name:'a',icon:1,need:20,got:20}; assert.ok(A.harvest(s,{slot:0,key:'v-'+String(i).padStart(6,'0'),at:i})); if(i<3) assert.ok(A.redeem(s,{key:'v-'+String(i).padStart(6,'0'),at:i+1})); }
   assert.ok(s.vouchers.length<=Core.JOB.vouchers+2); assert.ok(s.vouchers.filter(v=>!v.used).length===Core.JOB.vouchers+2);
 }
-console.log('Jobs: plots, harvest/redeem, furnace rate and seeded pour, talismans, relics, ward, voucher cap, invalid ops passed');
+
+// 美術單 008 五件道具
+{ const s=Core.fresh(), b=Core.bag(s);
+  for(const k of ['dew','ember','merit','compass','stormgem']) assert.ok(Core.items[k].price>0 && !Core.items[k].craft, k+' 在坊市');
+  assert.deepEqual([...Core.drops].sort(),['eye','heart','qi','shift'],'掉落不變');
+  // 甘霖露：指定靈植 +5、每株一次、不給職業經驗、成熟或沒有道具時不扣
+  A.plant(s,{slot:0,name:'團子',icon:1,need:20}); b.dew=3;
+  assert.equal(A.use(s,{item:'dew'}),false,'不能直接用');
+  assert.ok(A.water(s,{slot:0})); assert.equal(s.jobs.plant.plots[0].got,5); assert.equal(b.dew,2); assert.equal(s.jobs.plant.xp,0);
+  assert.equal(A.water(s,{slot:0}),false,'每株一次'); assert.equal(b.dew,2);
+  assert.equal(A.water(s,{slot:1}),false,'空地'); A.plant(s,{slot:1,name:'麵',icon:5,need:20}); s.jobs.plant.plots[1].got=18;
+  assert.ok(A.water(s,{slot:1})); assert.equal(s.jobs.plant.plots[1].got,20,'最多到成熟');
+  b.dew=0; A.uproot(s,{slot:0}); A.plant(s,{slot:0,name:'x',icon:1,need:20}); assert.equal(A.water(s,{slot:0}),false,'沒有道具');
+  // 赤焰丹：每爐一次 +8%，上限 100
+  b.ember=2; assert.equal(A.stoke(s),false,'沒有丹爐不扣'); assert.equal(b.ember,2);
+  A.brew(s,{rec:'qi',key:'pot-e00001'}); right(s,'dan',3); wrong(s,'dan',1); const r0=Core.danRate(s);
+  assert.ok(A.stoke(s)); assert.equal(Core.danRate(s),Math.min(100,r0+8)); assert.equal(A.stoke(s),false,'每爐一次'); assert.equal(b.ember,1);
+  A.quench(s); A.brew(s,{rec:'ember',key:'pot-e00002'}); assert.equal(s.jobs.dan.pot.need,35);
+  // 同門帖：要在宗門、不能疊加、下次宗門任務 +15、換宗不適用
+  b.merit=2; assert.equal(A.use(s,{item:'merit'}),false,'未入宗門'); assert.equal(b.merit,2);
+  s.sect={id:'qinglan',joined:'2026-12-30',contrib:0,rank:0,post:''};
+  assert.ok(A.use(s,{item:'merit'})); assert.equal(A.use(s,{item:'merit'}),false,'不能疊加'); assert.equal(b.merit,1);
+  // 符籙畫同門帖、鑄器鑄探幽盤與引雷晶
+  right(s,'fu',40); assert.ok(A.draw(s,{item:'merit'})); assert.equal(b.merit,2);
+  right(s,'forge',120); assert.ok(A.cast(s,{item:'compass'})); assert.ok(A.cast(s,{item:'stormgem'})); assert.equal(A.cast(s,{item:'jade'}),false); assert.equal(s.jobs.forge.pts,0);
+  assert.ok(A.use(s,{item:'compass'})); assert.ok(A.use(s,{item:'stormgem'}));
+  // 引雷晶：答對 +40，答錯沒有
+  const t=Core.fresh(); const q=bank[5], q2=bank[6];
+  const d1=Core.answer(Core.fresh(),q,q.a,t0,{}).delta, d2=Core.answer(t,q,q.a,t0,{storm:true}).delta; assert.equal(d2,d1+40);
+  const w=Core.answer(t,q2,(q2.a+1)%q2.o.length,t0,{storm:true}).delta; assert.ok(w<=0);
+}
+
+// 同門帖在領宗門任務時生效
+{ const s=Core.fresh(); s.sect={id:'qinglan',joined:'2026-12-30',contrib:0,rank:0,post:''}; Core.bag(s).merit=1;
+  const date=Core.day(t0); right(s,'',12);
+  const t=Core.sectTasks(s,date).find(x=>x.id==='k1'), base=Core.contribOf(s,t);
+  assert.ok(A.use(s,{item:'merit'}));
+  assert.ok(A.claim(s,{kind:'sect',id:'k1',date})); assert.equal(s.sect.contrib,base+15); assert.equal(s.merit,undefined);
+  const s2=Core.fresh(); s2.sect={id:'qinglan',joined:'2026-12-30',contrib:0,rank:0,post:''}; Core.bag(s2).merit=1; right(s2,'',12);
+  A.use(s2,{item:'merit'}); s2.sect={id:'xuanji',joined:'2026-12-30',contrib:0,rank:0,post:''};
+  assert.ok(A.claim(s2,{kind:'sect',id:'k1',date})); assert.equal(s2.sect.contrib,Core.contribOf(s2,t),'換宗不適用');
+}
+console.log('Items 008 and Jobs: plots, harvest/redeem, furnace rate and seeded pour, talismans, relics, ward, voucher cap, invalid ops passed');

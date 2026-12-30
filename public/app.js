@@ -245,14 +245,14 @@ function outcome(a) {
   return out.length ? `<p class="notice">${out.join("；")}</p>` : "";
 }
 function tools() {
-  const b = Core.bag(s), list = [["eye", "天眼符"], ["shift", "縮地符"], ["heart", "護心丹"], ["qi", "聚靈丹"]].filter(([k]) => b[k] > 0 && !(k === "eye" && session.cut));
+  const b = Core.bag(s), m = session.meta || {}, list = [["eye", "天眼符"], ["shift", "縮地符"], ["heart", "護心丹"], ["qi", "聚靈丹"], ["compass", "探幽盤"], ["stormgem", "引雷晶"]].filter(([k]) => b[k] > 0 && !(k === "eye" && session.cut) && (k !== "compass" || session.mode === "dun" && !m.compass && m.hp > 0 && m.hp < Core.DUN.hp) && (k !== "stormgem" || session.mode === "trib" && !m.storm));
   const buff = Core.buffs(s);
-  const on = [buff.heart ? "🛡 護心丹生效中：下一次答錯會被抵銷" : "", buff.qi ? "聚靈丹剩 " + buff.qi + " 次" : ""].filter(Boolean).join("　");
+  const on = [buff.heart ? "🛡 護心丹生效中：下一次答錯會被抵銷" : "", buff.qi ? "聚靈丹剩 " + buff.qi + " 次" : "", m.stormOn ? "⚡ 引雷晶：這題答對多 " + Core.BOOST.storm + " 靈氣" : ""].filter(Boolean).join("　");
   return list.length || on ? `<div class="row tools-row">${list.map(([k, n]) => btn(n + " ×" + b[k], "use:" + k)).join("")}${on ? `<span class="muted">${on}</span>` : ""}</div>` : "";
 }
 function shop() {
   const b = Core.bag(s), buff = Core.buffs(s);
-  return panel(`<h3>坊市 · 靈石 ${(s.wallet || 0).toLocaleString()}</h3><p class="muted">首次答對一題得 ${C.stones.first} 靈石，之後每次答對得 ${C.stones.again}；渡劫、秘境通關另有獎勵。</p><div class="goods">${Object.entries(Core.items).filter(([, it]) => !it.craft).map(([k, it]) => `<div class="good"><b>${it.name}</b><span class="muted">${it.text}</span><span>持有 ${b[k] || 0}</span><div class="row">${btn(it.price + " 靈石購買", "buy:" + k, "")}${(k === "heart" || k === "qi") && b[k] > 0 ? btn("服用", "use:" + k) : ""}</div></div>`).join("")}</div>${buff.heart || buff.qi ? `<p class="notice">${buff.heart ? "護心丹生效中。" : ""}${buff.qi ? "聚靈丹剩 " + buff.qi + " 次。" : ""}</p>` : ""}`);
+  return panel(`<h3>坊市 · 靈石 ${(s.wallet || 0).toLocaleString()}</h3><p class="muted">首次答對一題得 ${C.stones.first} 靈石，之後每次答對得 ${C.stones.again}；渡劫、秘境通關另有獎勵。</p><div class="goods">${Object.entries(Core.items).filter(([, it]) => !it.craft).map(([k, it]) => `<div class="good"><b>${it.name}</b><span class="muted">${it.text}</span><span>持有 ${b[k] || 0}</span><div class="row">${btn(it.price + " 靈石購買", "buy:" + k, "")}${(k === "heart" || k === "qi") && b[k] > 0 ? btn("服用", "use:" + k) : ""}${k === "merit" && b[k] > 0 && s.sect?.id && s.merit !== s.sect.id ? btn("使用", "use:merit") : ""}${(k === "dew" || k === "ember") && b[k] > 0 ? btn("去職業頁用", "go:job") : ""}</div></div>`).join("")}</div>${buff.heart || buff.qi || s.merit && s.merit === s.sect?.id ? `<p class="notice">${buff.heart ? "護心丹生效中。" : ""}${buff.qi ? "聚靈丹剩 " + buff.qi + " 次。" : ""}${s.merit && s.merit === s.sect?.id ? "同門帖生效中：下次宗門任務 +" + Core.BOOST.merit + " 貢獻。" : ""}</p>` : ""}`);
 }
 // ── 職業：靈植、煉丹、符籙、鑄器（圖由 GPT 畫，檔案還沒到時先顯示表情符號） ──
 const CUSTOM = [["團子", "🍡"], ["大福", "🍥"], ["糕點", "🍰"], ["茶飲", "🧋"], ["麵", "🍜"], ["飯糰", "🍙"], ["圓餅", "🍕"], ["遊戲", "🎮"], ["書", "📖"], ["電影", "🎬"], ["旅行", "🧳"], ["禮物", "🎁"]];
@@ -298,14 +298,14 @@ function plantHall(j) {
     if (i >= open) return `<div class="plot locked">${pic("/ink/plant/empty.png", "🟫", "pst")}<b>荒地</b><span class="muted">靈植師 Lv.2 開墾</span></div>`;
     if (!p) return `<div class="plot jobform">${pic("/ink/plant/empty.png", "🟫", "pst")}<b>空地</b><input id="pn${i}" maxlength="12" placeholder="作物（例：千年草莓大福）">${iconPick("pi" + i)}${needPick("pg" + i)}${btn("種下", "jplant:" + i, "primary")}</div>`;
     const done = p.got >= p.need, st = done ? 4 : 1 + Math.min(2, Math.floor(p.got / p.need * 3));
-    return `<div class="plot ${done ? "ripe" : ""}">${pic("/ink/plant/stage" + st + ".png", ["", "🌱", "🌿", "🪴", "✨"][st], "pst")}<b>${cpic(p.icon)} ${E(p.name)}</b><span>${done ? "可以採收了" : `澆灌 ${p.got} / ${p.need}`}</span>${bar(p.got / p.need * 100)}<div class="row">${done ? btn("採收", "jharvest:" + i, "primary") : ""}${btn(arm === "u" + i ? "確定剷除？" : "剷除", "juproot:" + i)}</div></div>`;
+    return `<div class="plot ${done ? "ripe" : ""}">${pic("/ink/plant/stage" + st + ".png", ["", "🌱", "🌿", "🪴", "✨"][st], "pst")}<b>${cpic(p.icon)} ${E(p.name)}</b><span>${done ? "可以採收了" : `澆灌 ${p.got} / ${p.need}`}</span>${bar(p.got / p.need * 100)}<div class="row">${done ? btn("採收", "jharvest:" + i, "primary") : ""}${!done && !p.dew && Core.bag(s).dew > 0 ? btn("甘霖露 +" + Core.BOOST.dew, "jwater:" + i) : ""}${btn(arm === "u" + i ? "確定剷除？" : "剷除", "juproot:" + i)}</div>${p.dew ? '<small class="muted">已用過甘霖露</small>' : ""}</div>`;
   }).join("")}</div><p class="muted">作物自己取名，收成得到兌換券，現實中犒賞自己。答對一題，所有生長中的靈植各澆灌一次。</p>`;
 }
 function danHall(j, lv) {
   const p = j.pot, last = j.last ? `<p class="notice">上一爐 ${E(j.last.name)}：${j.last.ok ? "成丹！" : "炸爐了，得 " + Core.JOB.fail + " 靈石安慰"}（成丹率 ${j.last.rate}%）</p>` : "";
   if (p) {
     const name = p.rec === "custom" ? p.name : Core.items[p.rec].name;
-    return `${last}<div class="pot">${pic("/ink/dan/furnace.png", "🔥", "pst")}<div><b>正在煉：${E(name)}</b><span>火候 ${p.ok} / ${p.need}・這爐答對 ${p.ok}、答錯 ${p.bad}</span>${bar(p.ok / p.need * 100)}<span>成丹率 <strong>${Core.danRate(s)}%</strong>：這爐的答對率${lv > 1 ? "＋煉丹師加成 " + 5 * (lv - 1) + "%" : ""}</span></div></div><div class="row">${p.ok >= p.need ? btn("開爐", "jpour", "primary") : ""}${btn(arm === "q" ? "確定棄爐？" : "棄爐", "jquench")}</div>`;
+    return `${last}<div class="pot">${pic("/ink/dan/furnace.png", "🔥", "pst")}<div><b>正在煉：${E(name)}</b><span>火候 ${p.ok} / ${p.need}・這爐答對 ${p.ok}、答錯 ${p.bad}</span>${bar(p.ok / p.need * 100)}<span>成丹率 <strong>${Core.danRate(s)}%</strong>：這爐的答對率${lv > 1 ? "＋煉丹師加成 " + 5 * (lv - 1) + "%" : ""}</span></div></div><div class="row">${p.ok >= p.need ? btn("開爐", "jpour", "primary") : ""}${!p.ember && Core.bag(s).ember > 0 ? btn("投赤焰丹 +" + Core.BOOST.ember + "%", "jstoke") : ""}${btn(arm === "q" ? "確定棄爐？" : "棄爐", "jquench")}</div>${p.ember ? '<p class="muted">已投入赤焰丹：成丹率 +' + Core.BOOST.ember + "%</p>" : ""}`;
   }
   return `${last}<p>選一張丹方起爐。火候滿了開爐，成丹率看這一爐答對的比例。</p><div class="jcards">${Object.entries(Core.JOB.pills).map(([k, n]) => `<div class="jcard">${pic("/ink/" + k + ".png", "💊", "ci")}<b>${Core.items[k].name}</b><span class="muted">火候 ${n} 題・遊戲道具</span>${btn("起爐", "jbrew:" + k)}</div>`).join("")}<div class="jcard jobform wide">${pic("/ink/dan/pill-done.png", "💊", "ci")}<b>自訂丹</b><span class="muted">現實獎勵，成丹得兌換券</span><input id="dn" maxlength="12" placeholder="丹名（例：披薩丹）">${iconPick("di")}${needPick("dg")}${btn("起爐", "jbrew:custom")}</div></div>`;
 }
@@ -314,7 +314,7 @@ function fuHall(j) {
   return `<p>符力 <strong>${j.pts}</strong>　畫好的符直接放進行囊。</p><div class="jcards">${Object.entries(Core.JOB.fu).map(([k, c]) => `<div class="jcard">${pic(k === "ward" ? "/ink/fu/ward.png" : "/ink/" + k + ".png", "📜", "ci")}<b>${Core.items[k].name}</b><span class="muted">${E(Core.items[k].text)}</span><span>持有 ${b[k] || 0}</span>${btn(c + " 符力畫符", "jdraw:" + k, j.pts >= c ? "primary" : "")}</div>`).join("")}</div>`;
 }
 function forgeHall(j) {
-  return `<p>鍛造 <strong>${j.pts}</strong>　法器可以收藏，也能在坊市換靈石。</p><div class="jcards">${Object.entries(Core.JOB.relics).map(([k, r]) => `<div class="jcard">${pic("/ink/qi/" + k + ".png", RELICPIC[k], "ci")}<b>${r.name}</b><span class="muted">鍛造 ${r.cost}・賣 ${Core.relicPrice(s, k)} 靈石</span><span>持有 ${j.relics[k] || 0}</span><div class="row">${btn("鑄造", "jsmith:" + k, j.pts >= r.cost ? "primary" : "")}${j.relics[k] ? btn("賣出", "jsell:" + k) : ""}</div></div>`).join("")}</div>`;
+  return `<p>鍛造 <strong>${j.pts}</strong>　法器可以收藏，也能在坊市換靈石。</p><div class="jcards">${Object.entries(Core.JOB.relics).map(([k, r]) => `<div class="jcard">${pic("/ink/qi/" + k + ".png", RELICPIC[k], "ci")}<b>${r.name}</b><span class="muted">鍛造 ${r.cost}・賣 ${Core.relicPrice(s, k)} 靈石</span><span>持有 ${j.relics[k] || 0}</span><div class="row">${btn("鑄造", "jsmith:" + k, j.pts >= r.cost ? "primary" : "")}${j.relics[k] ? btn("賣出", "jsell:" + k) : ""}</div></div>`).join("")}</div><div class="label">鑄道具（放進行囊）</div><div class="jcards">${Object.entries(Core.JOB.cast).map(([k, c]) => `<div class="jcard">${pic("/ink/" + k + ".png", "🧭", "ci")}<b>${Core.items[k].name}</b><span class="muted">${E(Core.items[k].text)}</span><span>持有 ${Core.bag(s)[k] || 0}</span>${btn(c + " 鍛造", "jcast:" + k, j.pts >= c ? "primary" : "")}</div>`).join("")}</div>`;
 }
 function vouchersPanel() {
   const v = s.vouchers || [], open = v.filter((x) => !x.used), used = v.length - open.length;
@@ -357,6 +357,7 @@ function end() {
   return panel(`<h2>${E(ending.title)}</h2>${ending.lines.map((l) => `<p>${E(l)}</p>`).join("")}${btn("返回山門", "go:home", "primary full")}`);
 }
 function optFor() {
+  if (session.mode === "trib" && session.meta.stormOn) { session.meta.stormOn = 0; return { storm: true }; }
   if (session.mode === "trib") return { safe: true };
   if (session.mode === "ret") return { retreat: true, fast: Date.now() - (session.shown || 0) < C.ret.fast };
   if (session.mode === "inv") return { inv: session.meta.id };
@@ -484,7 +485,12 @@ function nextStep() {
   return false;
 }
 function useItem(k) {
-  if (!Core.apply.use(s, { item: k })) return;
+  const m = session?.meta || {};
+  if (k === "compass" && !(session?.mode === "dun" && !m.compass && m.hp > 0 && m.hp < Core.DUN.hp)) return toast("探幽盤只能在秘境中、護體未滿時用，每場一次");
+  if (k === "stormgem" && !(session?.mode === "trib" && !m.storm)) return toast("引雷晶只能在渡劫中用，每場一次");
+  if (!Core.apply.use(s, { item: k })) return toast(k === "merit" ? (s.sect?.id ? "同門帖已生效，不能疊加" : "要先拜入宗門") : "現在不能用");
+  if (k === "compass") { m.compass = 1; m.hp = Math.min(Core.DUN.hp, m.hp + 1); }
+  if (k === "stormgem") { m.storm = 1; m.stormOn = 1; }
   if (k === "eye" && session?.items[session.i]) {
     const q = session.items[session.i], wrong = q.o.map((_, i) => i).filter((i) => i !== q.a);
     session.cut = wrong.sort(() => Math.random() - 0.5).slice(0, Math.min(2, wrong.length - 1));
@@ -1458,6 +1464,13 @@ document.addEventListener("click", (e) => {
       if (!op.name) return toast("先替丹藥取個名字");
     }
     jobDo("brew", op, "起爐");
+  } else if (a === "jwater") {
+    jobDo("water", { slot: +v }, "甘霖灑落，澆灌 +" + Core.BOOST.dew);
+  } else if (a === "jstoke") {
+    jobDo("stoke", {}, "赤焰入爐，成丹率 +" + Core.BOOST.ember + "%");
+  } else if (a === "jcast") {
+    if (Core.jobs(s).forge.pts < (Core.JOB.cast[v] || Infinity)) return toast("鍛造不足");
+    jobDo("cast", { item: v }, "鑄成" + Core.items[v].name);
   } else if (a === "jquench") {
     if (armed("q")) jobDo("quench", {}, "這爐丹棄了");
   } else if (a === "jpour") {

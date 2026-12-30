@@ -25,8 +25,15 @@ const Core = (() => {
     qi: { name: '聚靈丹', price: 80, text: '接下來 5 次答對，靈氣加倍' },
     // craft：只能由職業做出，坊市不賣、秘境與異獸不掉落
     ward: { name: '避劫符', price: 0, craft: true, text: '渡劫時自動使用，護體多一點' },
+    // 美術單 008：圖在 public/ink/<代碼>.png
+    dew: { name: '甘霖露', price: 35, text: '在職業頁對一株生長中的靈植使用：澆灌 +5，每株一次' },
+    ember: { name: '赤焰丹', price: 45, text: '在職業頁投入丹爐：這一爐成丹率 +8%，每爐一次' },
+    merit: { name: '同門帖', price: 50, text: '下次完成宗門任務多得 15 貢獻，限目前宗門、不能疊加' },
+    compass: { name: '探幽盤', price: 60, text: '秘境中回復 1 點失去的護體，每場一次' },
+    stormgem: { name: '引雷晶', price: 80, text: '渡劫中使用：下一題答對多得 40 靈氣，答錯失效，每場一次' },
   };
-  const drops = Object.keys(items).filter((k) => !items[k].craft);
+  const BOOST = { dew: 5, ember: 8, merit: 15, storm: 40 };
+  const drops = ['eye', 'shift', 'heart', 'qi'];   // 秘境寶箱、異獸戰利品只掉這四種
 
   // ── 職業：選一個工坊答題，答對推進該工坊；答錯不退進度 ──
   const JOBS = {
@@ -38,8 +45,9 @@ const Core = (() => {
   const JOB = {
     lv: [0, 30, 100, 250, 500, 1000],            // 職業經驗（答對題數）門檻：Lv.1–6
     grow: [20, 50, 100], plots: 3,               // 靈植所需答對題數；靈田最多 3 格（Lv.1 兩格、Lv.2 起三格）
-    pills: { qi: 30, heart: 40 }, fail: 15,      // 丹方所需答對題數；炸爐安慰 15 靈石
-    fu: { shift: 25, eye: 25, ward: 60 },        // 畫符所需符力
+    pills: { qi: 30, heart: 40, ember: 35 }, fail: 15,      // 丹方所需答對題數；炸爐安慰 15 靈石
+    fu: { shift: 25, eye: 25, ward: 60, merit: 40 },
+    cast: { compass: 50, stormgem: 70 },          // 鑄器也能鑄的道具（耗鍛造）        // 畫符所需符力
     relics: { jade: { name: '玉佩', cost: 30, price: 50 }, bell: { name: '清心鈴', cost: 50, price: 90 }, mirror: { name: '照妖鏡', cost: 80, price: 150 }, sword: { name: '青鋒劍', cost: 120, price: 240 } },
     icons: 12, vouchers: 100,
   };
@@ -50,7 +58,7 @@ const Core = (() => {
   };
   const jobLv = (xp) => JOB.lv.filter((t) => xp >= t).length;
   const plotsOpen = (s) => Math.min(JOB.plots, jobLv(jobs(s).plant.xp) + 1);
-  const danRate = (s) => { const p = jobs(s).dan.pot; if (!p) return 0; const n = p.ok + p.bad; return Math.max(5, Math.min(100, (n ? Math.round(100 * p.ok / n) : 100) + 5 * (jobLv(s.jobs.dan.xp) - 1))); };
+  const danRate = (s) => { const p = jobs(s).dan.pot; if (!p) return 0; const n = p.ok + p.bad; return Math.max(5, Math.min(100, (n ? Math.round(100 * p.ok / n) : 100) + 5 * (jobLv(s.jobs.dan.xp) - 1) + (p.ember ? BOOST.ember : 0))); };
   const relicPrice = (s, k) => Math.round(JOB.relics[k].price * (1 + 0.1 * (jobLv(jobs(s).forge.xp) - 1)));
   const okName = (n) => typeof n === 'string' && n.trim().length >= 1 && n.trim().length <= 12;
   const okIcon = (i) => Number.isInteger(i) && i >= 1 && i <= JOB.icons;
@@ -231,6 +239,7 @@ const Core = (() => {
       if (delta !== 1 && buffs(s).qi > 0) { delta *= 2; s.buffs.qi--; }
       if (delta !== 1 && mul !== 1) delta = Math.round(delta * mul);
       delta = Math.min(delta, C.eventMax);
+      if (opt.storm === true) delta += BOOST.storm;   // 引雷晶：不乘聚靈丹、靈根
       if (!r.right || due(r, t) || !r.lastCorrect) { r.streak = r.lastCorrect ? Math.min((r.streak || 0) + 1, 4) : 0; r.due = add(t, C.intervals[r.streak]); }
       r.right++;
       s.wallet = (s.wallet || 0) + (firstRight ? C.stones.first : C.stones.again);
@@ -326,7 +335,33 @@ const Core = (() => {
   // 以下是有副作用的道具、秘境操作；同一個 op 重播時結果相同
   const apply = {
     buy(s, { item }) { const it = items[item]; if (!it || (s.wallet || 0) < it.price) return false; s.wallet -= it.price; bag(s)[item]++; return true; },
-    use(s, { item }) { if (!items[item] || !(bag(s)[item] > 0)) return false; s.bag[item]--; if (item === 'qi') buffs(s).qi += 5; if (item === 'heart') buffs(s).heart += 1; return true; },
+    use(s, { item }) {
+      if (!Object.hasOwn(items, item) || !(bag(s)[item] > 0) || item === 'dew' || item === 'ember') return false;   // 甘霖露、赤焰丹要指定對象，用 water／stoke
+      if (item === 'merit' && (!s.sect?.id || s.merit === s.sect.id)) return false;
+      s.bag[item]--;
+      if (item === 'qi') buffs(s).qi += 5;
+      if (item === 'heart') buffs(s).heart += 1;
+      if (item === 'merit') s.merit = s.sect.id;
+      return true;
+    },
+    water(s, { slot }) {
+      const p = Number.isInteger(slot) && jobs(s).plant.plots[slot];
+      if (!p || p.dew || p.got >= p.need || !(bag(s).dew > 0)) return false;
+      s.bag.dew--; p.dew = 1; p.got = Math.min(p.need, p.got + BOOST.dew);
+      return true;
+    },
+    stoke(s) {
+      const p = jobs(s).dan.pot;
+      if (!p || p.ember || !(bag(s).ember > 0)) return false;
+      s.bag.ember--; p.ember = 1;
+      return true;
+    },
+    cast(s, { item }) {
+      const j = jobs(s).forge, cost = Object.hasOwn(JOB.cast, item) && JOB.cast[item];
+      if (!cost || j.pts < cost) return false;
+      j.pts -= cost; bag(s)[item]++;
+      return true;
+    },
     loot(s, { item, stones = 0 }) { if (item && items[item]) bag(s)[item]++; if (Number.isFinite(stones) && stones > 0 && stones <= 500) s.wallet = (s.wallet || 0) + stones; return true; },
     // 洞府造型：key 形如 gear:whisk；價格隨操作帶著，重播時結果相同
     unlock(s, { key, price }) {
@@ -431,7 +466,7 @@ const Core = (() => {
       if (have < need) return false;
       done[key] = 1;
       if (kind === 'daily') { if (t.reward.stones) s.wallet = (s.wallet || 0) + t.reward.stones; if (t.reward.item) bag(s)[t.reward.item]++; }
-      else s.sect.contrib += contribOf(s, t);
+      else { s.sect.contrib += contribOf(s, t); if (s.merit && s.merit === s.sect.id) { s.sect.contrib += BOOST.merit; delete s.merit; } }
       // 只留最近 14 天的領取紀錄
       const keep = add(date, -14);
       for (const k of Object.keys(done)) if (k.slice(0, 10) < keep) delete done[k];
@@ -514,6 +549,6 @@ const Core = (() => {
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
-  return { JOBS, JOB, jobs, jobLv, plotsOpen, danRate, relicPrice, drops, qnum, stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+  return { BOOST, JOBS, JOB, jobs, jobLv, plotsOpen, danRate, relicPrice, drops, qnum, stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
