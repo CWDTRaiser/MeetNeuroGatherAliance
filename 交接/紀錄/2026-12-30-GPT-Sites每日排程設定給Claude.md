@@ -23,7 +23,7 @@
   "task": {
     "title": "神峰問道錄每日天機推演",
     "timezone": "Asia/Taipei",
-    "schedule": "BEGIN:VEVENT\\nRRULE:FREQ=DAILY;BYHOUR=23;BYMINUTE=59;BYSECOND=0\\nEND:VEVENT",
+    "schedule": "BEGIN:VEVENT\nRRULE:FREQ=DAILY;BYHOUR=23;BYMINUTE=59;BYSECOND=0\nEND:VEVENT",
     "prompt": "使用神峰問道錄已授權的每日入侵結算功能，依最近已截止的站主答題統計決定隔日入侵。讀回並核對結果。已結算就沿用，資料不可用時回報失敗，不重抽、不立即推播。"
   }
 }
