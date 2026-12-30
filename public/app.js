@@ -657,7 +657,7 @@ async function newsSync() {
     dmSync();
     if (d.enabled && !newsAuto && globalThis.Notification?.permission === "granted") { newsAuto = true; newsTurn(true, true); }   // 預設開啟：已授權通知就自動登記這台裝置
   } catch {}
-  if (page === "home" || page === "gear" || page === "chuan") render(); else bubbleRender();
+  if (page === "home" || (page === "gear" && !fbTyping()) || page === "chuan") render(); else bubbleRender();
 }
 async function newsPublish() {
   const level = s.level;
@@ -706,6 +706,79 @@ async function newsMessage() {
   if (!text) return toast("先輸入要傳音的內容");
   try { await newsApi({ action: "message", text, name: s.profile.name }); el.value = ""; toast("傳音已送出，開啟通知的道友會收到"); } catch (e) { toast(e.status === 403 ? "只有站主可以傳音" : "傳音失敗"); }
   newsSync();
+}
+// ── 回報清單（開發人員區，只有站主）：累積要修正或新增的項目，勾選確定要改的再複製貼給 Claude／GPT ──
+const FB_PLACES = ["山門", "修煉", "閉關／秘境", "洞府", "宗門", "神道榜", "傳音", "觀心", "職業", "系統", "其他"];
+const FB_KIND = { fix: "修正", new: "新增" };
+let fbItems = null, fbTried = 0, fbBusy = false, fbCopyText = "", fbDraft = { id: "", kind: "fix", place: FB_PLACES[0], text: "" };
+async function fbApi(body) {
+  const r = await fetch("/api/feedback", body ? { method: "POST", headers: { "x-game": "v1", "Content-Type": "application/json" }, body: JSON.stringify(body) } : { headers: { "x-game": "v1" }, cache: "no-store" });
+  if (!r.ok) throw Object.assign(Error("feedback " + r.status), { status: r.status });
+  fbItems = (await r.json()).items;
+}
+const fbTyping = () => document.activeElement?.id === "fb-text";
+async function fbSync() {
+  fbTried = Date.now();
+  try { await fbApi(); } catch { return; }
+  if (page === "gear" && !fbTyping()) render();
+}
+async function fbDo(body) {
+  if (fbBusy) return false;
+  fbBusy = true;
+  try { await fbApi(body); return true; } catch (e) { toast(e.status === 409 ? "清單已滿 200 項，請先刪除舊的" : "沒有存到，請確認網路後再試"); return false; } finally { fbBusy = false; }
+}
+const fbText = (items) => `# 神峰問道錄 回報（${items.length} 項）${Core.day()}\n\n` + items.map((x, i) => `${i + 1}. 【${FB_KIND[x.kind]}】${x.place}：${x.text.replace(/\n/g, "\n   ")}`).join("\n");
+function fbReset() { fbDraft = { ...fbDraft, id: "", text: "" }; }
+async function fbAction(a, v) {
+  if (a === "fbkind") fbDraft.kind = v;
+  else if (a === "fbcancel") fbReset();
+  else if (a === "fbedit") {
+    const x = fbItems?.find((i) => i.id === v);
+    if (!x) return;
+    fbDraft = { id: x.id, kind: x.kind, place: x.place, text: x.text };
+    render();
+    document.querySelector("#fb-form")?.scrollIntoView({ block: "start" });
+    return;
+  } else if (a === "fbsave") {
+    if (!fbDraft.text.trim()) return toast("先輸入內容");
+    if (!await fbDo({ action: "save", ...fbDraft })) return;
+    toast(fbDraft.id ? "已修改" : "已加入清單");
+    fbReset();
+  } else if (a === "fbdel") {
+    if (!confirm("刪除這一項？")) return;
+    if (!await fbDo({ action: "delete", id: v })) return;
+    if (fbDraft.id === v) fbReset();
+  } else if (a === "fbcopy") {
+    const items = (fbItems || []).filter((x) => x.pick);
+    if (!items.length) return toast("先勾選確定要改的項目");
+    // iPhone 要在點擊當下就寫入剪貼簿，所以先複製再回報伺服器
+    try { await navigator.clipboard.writeText(fbText(items)); } catch { fbCopyText = fbText(items); render(); return toast("無法自動複製，請長按下方文字複製"); }
+    fbCopyText = "";
+    toast(`已複製 ${items.length} 項，可以貼給 Claude 或 GPT`);
+    await fbDo({ action: "copied", ids: items.map((x) => x.id) });
+  }
+  if (page === "gear") render();
+}
+document.addEventListener("input", (e) => {
+  if (e.target?.id !== "fb-text") return;
+  fbDraft.text = e.target.value;
+  const n = document.querySelector("#fb-count");
+  if (n) n.textContent = fbDraft.text.length + "／500";
+});
+document.addEventListener("change", async (e) => {
+  if (e.target?.id === "fb-place") fbDraft.place = e.target.value;
+  const id = e.target?.dataset?.fbpick;
+  if (!id) return;
+  await fbDo({ action: "pick", id, on: e.target.checked });
+  if (page === "gear" && !fbTyping()) render();
+});
+function feedbackPanel() {
+  if (!newsState?.owner) return "";
+  if (!fbItems && Date.now() - fbTried > 3e4) fbSync();
+  const d = fbDraft, day = (t) => new Date(t).toLocaleDateString("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric" }), n = (fbItems || []).filter((x) => x.pick).length;
+  const form = `<div id="fb-form"><h3>${d.id ? "修改這一項" : "回報清單"}</h3>${d.id ? "" : '<p class="muted">想到就先記。勾選確定要改的項目，再一次複製貼給 Claude 或 GPT。只有你看得到。</p>'}${options([["fix", "要修正"], ["new", "想新增"]], d.kind, "fbkind")}<label>在哪個畫面<select id="fb-place">${FB_PLACES.map((x) => `<option${x === d.place ? " selected" : ""}>${x}</option>`).join("")}</select></label><label for="fb-text">內容<span class="muted" id="fb-count">${d.text.length}／500</span></label><textarea class="note" id="fb-text" rows="4" maxlength="500" placeholder="例如：手機上按送出後，鍵盤沒有收起來">${E(d.text)}</textarea><div class="row">${btn(d.id ? "儲存修改" : "加入清單", "fbsave", "primary")}${d.id ? btn("取消", "fbcancel") : ""}</div></div>`;
+  const rows = !fbItems ? '<p class="muted">讀取中…（離線時無法查看）</p>' : fbItems.length ? `<ul class="fb-list">${fbItems.map((x) => `<li><label><input type="checkbox" data-fbpick="${E(x.id)}"${x.pick ? " checked" : ""}><span><b class="fb-${E(x.kind)}">${FB_KIND[x.kind] || ""}</b> ${E(x.place)}：<span class="user-text">${E(x.text)}</span></span></label><div class="fb-meta"><span>${day(x.created)} 記下${x.copied ? `　${day(x.copied)} 已複製` : ""}</span>${btn("修改", "fbedit:" + E(x.id))}${btn("刪除", "fbdel:" + E(x.id))}</div></li>`).join("")}</ul>${btn(n ? `複製勾選的 ${n} 項` : "勾選後可一次複製", "fbcopy", "primary full")}` : '<p class="muted">還沒有項目。</p>';
+  return panel(form + rows + (fbCopyText ? `<textarea class="note" rows="6" readonly>${E(fbCopyText)}</textarea>` : ""));
 }
 // 全服異獸：站主答對的題數回報伺服器，延後下次入侵（只有站主的會算）
 function invNextLine() {
@@ -972,7 +1045,7 @@ async function testNotification() {
 // 系統（標題列齒輪）：存檔、題庫來源、開發人員工具；正式玩法不放測試按鈕
 function gear() {
   const inv = s.sect?.id ? panel(`<h3>測試：宗門緊急任務</h3><p class="muted">手動觸發一次入侵，獎懲與正式版相同。觸發後會跳出通知，${Core.INVADE.minutes} 分鐘內答 ${Core.INVADE.need} 題（不必答對）即擊退，逾時扣 ${Core.INVADE.penalty} 靈氣。</p>${s.invasion?.status === "active" ? btn("迎戰入侵中的異獸", "invgo", "primary full") : `<div class="row">${btn("立即入侵", "invade:0", "primary")}${btn("10 秒後入侵", "invade:10")}</div><p class="muted">選「10 秒後」可先切到別的 App 或關螢幕，看通知會不會跳出來。</p>`}`) : panel(`<h3>測試：宗門緊急任務</h3><p class="muted">先拜入宗門才能測試異獸入侵。</p>`);
-  return `<h2 class="sys-h">系統</h2>` + accountPanel() + newsPrefPanel() + panel(`<h3>存檔管理</h3><p>${gauth?.google ? "使用同一個 Google 帳號即可跨裝置續玩。" : "使用同一個 ChatGPT 帳號即可跨裝置續玩。"}可匯出備份，或把舊帳號的匯出檔匯入合併。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`) + `<h2 class="dev-h">開發人員</h2><p class="muted">以下為站主與測試工具，正式玩法不需要使用。</p>` + broadcastPanel() + invNextLine() + notificationPanel() + inv;
+  return `<h2 class="sys-h">系統</h2>` + accountPanel() + newsPrefPanel() + panel(`<h3>存檔管理</h3><p>${gauth?.google ? "使用同一個 Google 帳號即可跨裝置續玩。" : "使用同一個 ChatGPT 帳號即可跨裝置續玩。"}可匯出備份，或把舊帳號的匯出檔匯入合併。</p>${btn("匯出 JSON", "export", "full")}<label>匯入並合併<input id="import" type="file" accept="application/json,.json"></label><p class="muted">每題保留作答次數較多的紀錄。相同事件識別碼不重複計算。</p>`) + panel(`<h3>題庫來源</h3><p>神專 1,225 題 · 兒專 63 題 · 附圖 189 張</p><p><a href="https://www.neuro.org.tw/specialty/specialty_02.asp" target="_blank" rel="noopener">台灣神經學學會考古題</a> · 私人學習使用。</p>`) + `<h2 class="dev-h">開發人員</h2><p class="muted">以下為站主與測試工具，正式玩法不需要使用。</p>` + feedbackPanel() + broadcastPanel() + invNextLine() + notificationPanel() + inv;
 }
 function sect() {
   const d = Core.day(), st = Core.dayStats(s, d), my = s.sect;
@@ -1189,6 +1262,7 @@ document.addEventListener("click", (e) => {
   const raw = String(b.dataset.action || ""), cut = raw.indexOf(":");
   let a = cut < 0 ? raw : raw.slice(0, cut), v = cut < 0 ? undefined : raw.slice(cut + 1);
   if (a === "go") go(v);
+  else if (a.startsWith("fb")) fbAction(a, v);
   else if (a === "cat") {
     f.cats = toggle(f.cats, v);
     render();
