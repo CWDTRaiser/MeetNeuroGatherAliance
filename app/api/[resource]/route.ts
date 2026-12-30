@@ -1,6 +1,6 @@
 import {env,waitUntil} from "cloudflare:workers";
 import {pushTest} from "../../../lib/push-test.mjs";
-import {invasionApi,tickApi,tick} from "../../../lib/invasion.mjs";
+import {invasionApi,tickApi,wakeApi} from "../../../lib/invasion.mjs";
 import {newsApi} from "../../../lib/news.mjs";
 import {boardApi} from "../../../lib/board.mjs";
 import {friendsApi} from "../../../lib/friends.mjs";
@@ -14,6 +14,7 @@ import y115 from "../../../bank/y115.json?raw";
 
 export const dynamic="force-dynamic";
 async function route(request:Request){
+ if(new URL(request.url).pathname==="/api/invasion-wake") return wakeApi(request,env);
  const chatUser=await getChatGPTUser();
  const path=new URL(request.url).pathname;
  if(path==="/api/gauth") return gauthApi(request,env,chatUser);
@@ -23,8 +24,7 @@ async function route(request:Request){
  if(path==="/api/invasion-tick") return tickApi(request,env);
  if(path==="/api/invasion") return invasionApi(request,env,user,waitUntil);
  if(path==="/api/news") return newsApi(request,env,user,waitUntil);
- // 心跳（每 60 秒）順便檢查全服異獸入侵是否到時間；沒有 Cron 時靠在線玩家觸發
- if(path==="/api/board"){ if(user&&request.method==="POST") waitUntil(tick(env).catch(()=>{})); return boardApi(request,env,user); }
+ if(path==="/api/board") return boardApi(request,env,user);
  if(path==="/api/friends") return friendsApi(request,env,user);
  if(path==="/api/dm") return dmApi(request,env,user,waitUntil);
  try{

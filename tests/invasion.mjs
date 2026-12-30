@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {DatabaseSync} from 'node:sqlite';
-import {tick, invasionApi, tickApi, settle, period, odds, MINUTES, TZ} from '../lib/invasion.mjs';
+import {wakeApi, tick, invasionApi, tickApi, settle, period, odds, MINUTES, TZ} from '../lib/invasion.mjs';
 
 const ctx = {console}; vm.createContext(ctx); vm.runInContext(fs.readFileSync('public/core.js', 'utf8') + ';globalThis.Core=Core', ctx);
 assert.equal(ctx.Core.INVADE.minutes, MINUTES);
@@ -62,7 +62,7 @@ assert.equal(g1.next, r1.at); assert.equal(g1.last.p, 55);
   assert.equal(lo.at, Date.UTC(2026, 11, 29, 1));                        // 09:00
   const hi = await settle(e2, Date.UTC(2026, 11, 29, 15, 59), (() => { const v = [0, 0.99999]; return () => v.shift(); })(), async () => 0);
   assert.equal(hi.at, Date.UTC(2026, 11, 30, 14));                       // 22:00
-  assert.equal((await e2.DB.prepare('SELECT v FROM inv_meta WHERE k=?').bind('next').first()).v, lo.at, '不覆蓋已排場次');
+  assert.equal((await e2.DB.prepare('SELECT v FROM inv_meta WHERE k=?').bind('next').first()).v, hi.at, '過期場次不阻塞新場次');
   const miss = await settle(e2, Date.UTC(2026, 11, 30, 15, 59), () => 0.5, async () => 70);   // 10%：50 不中
   assert.deepEqual([miss.p, miss.hit, miss.at], [10, 0, null]);
   await assert.rejects(settle(e2, Date.UTC(2026, 11, 31, 15, 59), () => 0, async () => { throw new Error('no save'); }));
@@ -85,11 +85,11 @@ for (const night of [Date.UTC(2026, 11, 28, 15), Date.UTC(2026, 11, 28, 23, 59)]
   assert.equal(await meta("next"), overdue);
   assert.equal(sent.length, 0);
 }
-const at = Date.UTC(2026, 11, 29, 0);  // 臺灣 08:00 可補派
+const at = Date.UTC(2026, 11, 28, 13);  // 臺灣當日 21:00 補派
 const r = await tick(env, at, post);
 assert.equal(r.sent, 1);
 assert.deepEqual(sent.sort(), ['https://fcm.googleapis.com/fcm/send/a1', 'https://fcm.googleapis.com/fcm/send/b1', 'https://fcm.googleapis.com/fcm/send/gone']);  // C 有大陣不推
-assert.equal(await meta('next'), null);                               // 派完清空，等站主下次開遊戲再排
+assert.equal(await meta('next'), null);                               // 派完清空，等下次結算
 assert.equal((await tick(env, at + 10e3, post)).skipped, true);        // 同一分鐘的鎖
 assert.equal((await tick(env, at + 61e3, post)).sent, 0);              // 不會重派
 clock = at + 60e3;
@@ -126,3 +126,24 @@ assert.equal(C.apply.invade(s, {id: ga.latest.id, at: ga.latest.at, qids: pick})
 s.invasion.status = 'won';
 assert.equal(C.apply.invade(s, {id: ga.latest.id, at: ga.latest.at, qids: pick}), false);
 console.log('Global invasion: daily settle from cloud save (odds, window, no re-roll, catch-up, read failure), night guard, any-request dispatch, shield, no backdating, idempotency passed');
+
+// 無人值守介面：公開準備不透露票值、一次有效，舊版隔日 08:03 移到 09:00。
+{
+  const e={DB:d1()}, now=Date.UTC(2026,11,30,15,59);
+  const run=(body,t=now)=>wakeApi(new Request('https://site.example/api/invasion-wake',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}),e,t);
+  const read=async()=> (await e.DB.prepare("SELECT ticket FROM inv_wake").first()).ticket;
+  e.DB.prepare('CREATE TABLE inv_meta(k TEXT PRIMARY KEY,v INTEGER)').exec();
+  e.DB.prepare("INSERT INTO inv_meta VALUES('next',?)").bind(now+484*60000).exec();
+  assert.deepEqual(await j(run({action:'prepare'})),{ready:true});
+  const key=await read();
+  assert.equal((await run({action:'check'})).status,403);
+  const kept=Date.UTC(2026,11,31,1);
+  assert.equal((await j(run({action:'check',ticket:key}))).effectiveNext,kept);
+  assert.equal((await run({action:'check',ticket:key})).status,403);
+  await run({action:'prepare'});
+  assert.equal((await run({action:'check',ticket:await read()},now+180000)).status,403);
+  assert.equal((await settle(e,now,()=>0.1,async()=>0)).effectiveNext,kept);
+  assert.equal((await settle(e,now)).effectiveNext,kept);
+  await run({action:'prepare'},now+181000);
+  assert.equal((await j(run({action:'dispatch',at:kept,ticket:await read()},now+181000))).stale,true);
+}

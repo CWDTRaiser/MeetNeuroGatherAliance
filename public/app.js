@@ -711,8 +711,8 @@ async function newsMessage() {
 function invNextLine() {
   if (!newsState?.owner) return "";
   const t = invPref?.next, last = invPref?.last, o = invPref?.odds || { top: 80, per: 1, floor: 10 }, n = Core.dayStats(s, Core.day()).ok, p = Math.max(o.floor, o.top - o.per * n);
-  const when = (x) => new Date(x).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
-  return panel(`<h3>全服異獸入侵（站主）</h3><p>今天已答對 <strong>${n}</strong> 題 → 今晚 23:59 結算，明天入侵機率 <strong>${p}%</strong>（這台裝置的數字；結算以雲端存檔為準）</p><p>${t ? `已排定：${when(t)}` : "目前沒有排定的入侵。"}</p>${last ? `<p class="muted">上次結算 ${E(last.date)}：答對 ${last.n} 題、機率 ${last.p}%，${last.hit ? "抽中，排在 " + when(last.at) : "沒抽中"}。</p>` : ""}<p class="muted">只有你看得到。機率 = ${o.top}% − 每答對一題 ${o.per}%，最低 ${o.floor}%；抽中在隔天 09:00–22:00 隨機一分鐘。</p>`);
+  const when = (x) => new Date(x).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  return panel(`<h3>全服異獸入侵（站主）</h3><p>今天已答對 <strong>${n}</strong> 題 → 今晚 23:59 結算，明天入侵機率 <strong>${p}%</strong>（這台裝置的數字；結算以雲端存檔為準）</p><p>${t ? `已排定：${when(t)}` : "目前沒有排定的入侵。"}</p>${last ? `<p class="muted">上次結算 ${E(last.date)}：答對 ${last.n} 題、機率 ${last.p}%，${last.hit ? "抽中，抽選時間 " + when(last.at) : "沒抽中"}。</p>` : ""}<p class="muted">只有你看得到。機率 = ${o.top}% − 每答對一題 ${o.per}%，最低 ${o.floor}%；抽中在隔天 09:00–22:00 隨機一分鐘。</p>`);
 }
 function broadcastPanel() {
   if (!newsState?.owner) return "";
@@ -1001,7 +1001,7 @@ async function invSync(background = false) {
   const prior = s.invasion?.id;
   try {
     const d = await invApi();
-    invPref = { enabled: d.enabled, devices: d.devices, shield: d.shield_until || 0, next: d.next || 0 };
+    invPref = { enabled: d.enabled, devices: d.devices, shield: d.shield_until || 0, next: d.next || 0, last: d.last, odds: d.odds };
     if (s.shield?.until > invPref.shield && s.shield.until > Date.now()) invShieldPush();
     const x = d.latest, now = Date.now();
     const guarded = x && s.shield && x.at >= s.shield.from && x.at <= s.shield.until;   // 大陣期間派出的入侵不算
@@ -1044,7 +1044,7 @@ function invPanel() {
     ? `<p>已開啟 · ${p.devices} 台裝置會收到通知</p><div class="row">${btn("也讓這台裝置收到", "invon")}${btn("關閉異獸入侵", "invoff")}</div>`
     : `<p class="muted">尚未開啟。</p>${btn("開啟異獸入侵", "invon", "primary full")}`;
   const sh = s.shield && s.shield.until > Date.now() ? s.shield : null, canShield = (s.wallet || 0) >= Core.SHIELD.price && (sh ? sh.until : Date.now()) + Core.SHIELD.days * 864e5 - Date.now() <= Core.SHIELD.max * 864e5;
-  const shield = `<div class="label">宗門大陣</div><p>${sh ? `大陣護山中，至 ${new Date(sh.until).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}，期間異獸不會來襲。` : "大陣未啟。"}</p>${btn(`以 ${Core.SHIELD.price} 靈石充值大陣（+${Core.SHIELD.days} 天）`, "shield", canShield ? "primary full" : "full")}<p class="muted">靈石 ${(s.wallet || 0).toLocaleString()}，最多預存 ${Core.SHIELD.max} 天。</p>`;
+  const shield = `<div class="label">宗門大陣</div><p>${sh ? `大陣護山中，至 ${new Date(sh.until).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}，期間異獸不會來襲。` : "大陣未啟。"}</p>${btn(`以 ${Core.SHIELD.price} 靈石充值大陣（+${Core.SHIELD.days} 天）`, "shield", canShield ? "primary full" : "full")}<p class="muted">靈石 ${(s.wallet || 0).toLocaleString()}，最多預存 ${Core.SHIELD.max} 天。</p>`;
   return panel(`<h3>異獸入侵</h3><p class="muted">異獸是<b>全服一起</b>來襲：每晚 23:59 依站主當天答對題數推演，答得越多，隔天越不會來（最低 10%）；若來，會在隔天 09:00–22:00 之間。時間到時，開啟的道友會同時收到推播。${Core.INVADE.minutes} 分鐘內答完 ${Core.INVADE.need} 題即擊退；每答對一題得三分之一賞賜，全對共 ${Core.INVADE.qi} 靈氣、${Core.INVADE.stones} 靈石與 ${Core.INVADE.items} 件道具。沒來得及就損失 ${Core.INVADE.penalty} 靈氣（不會跌出目前境界）。關閉後不再派發。</p><p id="inv-state" role="status"></p>${body}${shield}`);
 }
 const invLeft = () => s.invasion?.status === "active" ? s.invasion.deadline - Date.now() : 0;
