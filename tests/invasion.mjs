@@ -54,12 +54,19 @@ assert.ok(await meta('next') <= (await meta('anchor')) + CAP + 3600e3);
 for (const [u, ep] of [['a', 'https://fcm.googleapis.com/fcm/send/a1'], ['b', 'https://fcm.googleapis.com/fcm/send/b1'], ['b', 'https://fcm.googleapis.com/fcm/send/gone'], ['c', 'https://web.push.apple.com/c1']]) assert.equal((await call(u, 'POST', {action: 'on', endpoint: ep})).status, 200);
 await call('c', 'POST', {action: 'shield', until: clock + 30 * 864e5});
 assert.equal((await call('c', 'POST', {action: 'shield', until: clock + 30 * 864e5})).status, 400);   // 超過 9 天
-await call('c', 'POST', {action: 'shield', until: clock + 3 * 864e5});
+await call('c', 'POST', {action: 'shield', until: clock + 4 * 864e5});
 // 還沒到：不派
 const sent = [], post = async (url) => { sent.push(url.href); return {status: url.href.endsWith('gone') ? 410 : 201}; };
 assert.equal((await tick(env, clock + 60e3, post)).sent, 0);
-// 時間到（假設沒人在線，晚了 5 小時才有人觸發）：照樣派發，時限從觸發時算
-const at = (await meta('next')) + 5 * 3600e3;
+// 時間到（假設沒人在線，排程恢復時已逾期）：照樣派發，時限從觸發時算
+const overdue = await meta("next");
+for (const night of [clock + 62 * 3600e3, clock + 71 * 3600e3 - 1]) {
+  assert.ok(night > overdue);
+  assert.equal((await tick(env, night, post)).quiet, true);
+  assert.equal(await meta("next"), overdue);
+  assert.equal(sent.length, 0);
+}
+const at = clock + 71 * 3600e3;  // 臺灣 08:00 可補派
 const r = await tick(env, at, post);
 assert.equal(r.sent, 1);
 assert.deepEqual(sent.sort(), ['https://fcm.googleapis.com/fcm/send/a1', 'https://fcm.googleapis.com/fcm/send/b1', 'https://fcm.googleapis.com/fcm/send/gone']);  // C 有大陣不推
