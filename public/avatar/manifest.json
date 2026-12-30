@@ -35,6 +35,30 @@
       "name": "金縷仙衣",
       "level": 5,
       "price": 0
+    },
+    {
+      "id": "peach",
+      "name": "桃花渡",
+      "level": 0,
+      "price": 120
+    },
+    {
+      "id": "grove",
+      "name": "竹影聽風",
+      "level": 2,
+      "price": 0
+    },
+    {
+      "id": "frost",
+      "name": "霜河夜雪",
+      "level": 0,
+      "price": 220
+    },
+    {
+      "id": "maple",
+      "name": "丹楓照野",
+      "level": 4,
+      "price": 0
     }
   ],
   "hair": [
@@ -53,6 +77,24 @@
     {
       "id": "crown",
       "name": "玉冠",
+      "level": 3,
+      "price": 0
+    },
+    {
+      "id": "twins",
+      "name": "桃夭雙髻",
+      "level": 0,
+      "price": 90
+    },
+    {
+      "id": "tiara",
+      "name": "翠羽金冠",
+      "level": 0,
+      "price": 150
+    },
+    {
+      "id": "luna",
+      "name": "月華流蘇",
       "level": 3,
       "price": 0
     }
@@ -75,6 +117,30 @@
       "name": "葫蘆",
       "level": 0,
       "price": 100
+    },
+    {
+      "id": "fan",
+      "name": "青篁扇",
+      "level": 0,
+      "price": 110
+    },
+    {
+      "id": "lamp",
+      "name": "照夜燈",
+      "level": 0,
+      "price": 130
+    },
+    {
+      "id": "flute",
+      "name": "流泉笛",
+      "level": 2,
+      "price": 0
+    },
+    {
+      "id": "orbit",
+      "name": "星月輪",
+      "level": 0,
+      "price": 210
     }
   ],
   "pet": [
@@ -100,6 +166,24 @@
       "id": "luan",
       "name": "青鸞",
       "level": 5,
+      "price": 0
+    },
+    {
+      "id": "rabbit",
+      "name": "望月兔",
+      "level": 0,
+      "price": 140
+    },
+    {
+      "id": "panda",
+      "name": "抱竹熊貓",
+      "level": 0,
+      "price": 180
+    },
+    {
+      "id": "tiger",
+      "name": "金鈴虎",
+      "level": 4,
       "price": 0
     }
   ],

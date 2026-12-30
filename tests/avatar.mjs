@@ -33,7 +33,20 @@ state.profile={look:'朱衣',pet:'墨鶴'};
 assert.equal(context.outfit().robe,'red');
 assert.equal(context.outfit().pet,'crane');
 console.log(count,'avatar layers checked');
-assert.equal(count,34);
+const required = ['body.png'];
+for (const key of ['robe','hair','gear','pet']) {
+  for (const {id} of manifest[key]) required.push(key+'_'+id+'.png');
+}
+for (const {dir} of manifest.sets) {
+  assert.deepEqual(fs.readdirSync('public/'+dir).filter(x=>x.endsWith('.png')).sort(), required.slice().sort());
+}
+assert.equal(count, required.length * manifest.sets.length);
+for (const id of ['dew','ember','merit','compass','stormgem']) {
+  const png = read('ink/'+id+'.png');
+  assert.equal(png.readUInt32BE(16),256);
+  assert.equal(png.readUInt32BE(20),256);
+  assert.equal(png[25],6);
+}
 state.profile={gender:'m',style:'classic',look:'白衣',pet:'墨鶴'};
 assert.equal(context.avatarSet().id,'cute-m');
 assert.match(context.avatar(),/cute-m\/robe_white.png/);
