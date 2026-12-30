@@ -5,6 +5,7 @@ import {newsApi} from "../../../lib/news.mjs";
 import {boardApi} from "../../../lib/board.mjs";
 import {friendsApi} from "../../../lib/friends.mjs";
 import {dmApi} from "../../../lib/dm.mjs";
+import {feedbackApi} from "../../../lib/feedback.mjs";
 import {gauthApi,sessionUser} from "../../../lib/google-auth.mjs";
 import {getChatGPTUser} from "../../chatgpt-auth";
 import {serve} from "../../../lib/vault.mjs";
@@ -25,6 +26,7 @@ async function route(request:Request){
  if(path==="/api/invasion") return invasionApi(request,env,user,waitUntil);
  if(path==="/api/news") return newsApi(request,env,user,waitUntil);
  if(path==="/api/board") return boardApi(request,env,user);
+ if(path==="/api/feedback") return feedbackApi(request,env,user);
  if(path==="/api/friends") return friendsApi(request,env,user);
  if(path==="/api/dm") return dmApi(request,env,user,waitUntil);
  try{

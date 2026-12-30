@@ -485,3 +485,10 @@ img.ph{object-fit:contain;mix-blend-mode:multiply}
   clip-path:inset(0 0 72%); scale:1 1.022; transform-origin:50% 0;
 }
 .card-fig img[src$="/hair_loose.png"] { transform-origin:center; scale:none; translate:0 1px }
+
+/* 回報清單（開發人員區，只有站主） */
+#fb-form{scroll-margin-top:12px}#fb-form select{display:block;width:100%;margin-top:6px}#fb-count{float:right}
+.fb-list{list-style:none;margin:18px 0 12px;padding:0}.fb-list li{border-top:1px solid var(--line);padding:10px 0 4px}
+.fb-list label{display:flex;gap:10px;align-items:flex-start;margin:0}.fb-list input{width:22px;height:22px;min-height:0;flex:none;margin:2px 0 0;accent-color:var(--accent)}
+.fb-list label>span{min-width:0;overflow-wrap:anywhere}.fb-list .user-text{white-space:pre-wrap}.fb-list b{color:var(--accent)}.fb-list .fb-new{color:var(--green)}
+.fb-meta{display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;padding-left:32px;color:var(--muted);font-size:.88rem}.fb-meta span{margin-right:auto}.fb-meta button{border:0;background:none;color:var(--accent);padding:0 10px}
