@@ -474,3 +474,14 @@ img.ph{object-fit:contain;mix-blend-mode:multiply}
 .voucher>div{flex:1;display:flex;flex-direction:column}
 .voucher .ci{width:36px;height:36px;font-size:1.7rem}
 @media(max-width:620px){.job-tabs{gap:5px}.jh{width:40px;height:40px;font-size:1.6rem}.plots,.jcards{grid-template-columns:1fr 1fr}.jcard.wide,.plot.jobform{grid-column:1/-1}}
+
+/* 披髮的後髮置於臉和衣領之後。原圖只取髮頂，與頭部重疊，防止縮圖時露出底色。 */
+:is(.figure,.card-fig):has(img[src$="/hair_loose.png"])::before {
+  content:""; position:absolute; inset:0 0 auto; aspect-ratio:3/4;
+  background:url(/avatar/loose-back.svg) center/contain no-repeat;
+}
+.card-fig:has(img[src$="/hair_loose.png"])::before { transform:scale(1.9) translateY(18%) }
+:is(.figure,.card-fig) img[src$="/hair_loose.png"] {
+  clip-path:inset(0 0 72%); scale:1 1.022; transform-origin:50% 0;
+}
+.card-fig img[src$="/hair_loose.png"] { transform-origin:center; scale:none; translate:0 1px }

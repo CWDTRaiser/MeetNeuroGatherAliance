@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 768 1024" width="768" height="1024">
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2=".35">
+      <stop stop-color="#180f1b"/><stop offset=".3" stop-color="#433339"/><stop offset=".47" stop-color="#251a24"/><stop offset=".8" stop-color="#3c2930"/><stop offset="1" stop-color="#170f1a"/>
+    </linearGradient>
+    <g id="side">
+      <path fill="url(#ink)" d="M273 265 C229 330 243 372 205 446 Q178 506 210 606 Q194 527 215 499 C198 550 251 590 217 656 C258 602 234 555 242 521 Q253 580 279 595 C227 478 319 397 328 300Z"/>
+      <path fill="#231924" d="M247 325 C231 459 142 457 194 578 C159 467 244 454 260 344 M274 327 C287 431 200 492 270 625 Q230 516 276 450 Q249 513 297 552 C256 474 327 411 313 337Z"/>
+      <path fill="#594143" d="M226 451 Q183 534 233 601 C193 519 240 449 245 408 M251 447 C216 560 301 580 230 651 C284 576 200 554 251 447"/>
+      <g fill="none" stroke-linecap="round">
+        <path stroke="#1e1720" stroke-width="2" d="M248 339 C218 474 134 432 185 565 M283 338 C321 432 216 498 284 609 M196 472 Q182 534 226 632"/>
+        <path stroke="#896864" stroke-width="2.5" d="M204 472 Q224 437 230 415 M211 490 Q213 471 229 444 M258 445 L268 415 M219 556 Q239 596 225 621"/>
+        <path stroke="#e8c1a5" opacity=".45" stroke-width="3" d="M205 484 L210 470 M211 480 L215 469 M255 451 L258 440"/>
+      </g>
+    </g>
+  </defs>
+  <use xlink:href="#side"/>
+  <use xlink:href="#side" transform="translate(768 0) scale(-1 1)"/>
+</svg>
