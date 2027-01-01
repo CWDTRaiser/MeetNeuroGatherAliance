@@ -29,7 +29,7 @@ const Core = (() => {
     dew: { name: '甘霖露', price: 35, text: '在職業頁對一株生長中的靈植使用：澆灌 +5，每株一次' },
     ember: { name: '赤焰丹', price: 45, text: '在職業頁投入丹爐：這一爐成丹率 +8%，每爐一次' },
     merit: { name: '同門帖', price: 50, text: '下次完成宗門任務多得 15 貢獻，限目前宗門、不能疊加' },
-    compass: { name: '探幽盤', price: 60, text: '秘境中回復 1 點失去的護體，每場一次' },
+    compass: { name: '探幽盤', price: 60, text: '秘境遇到不會的題目，作答前可退回分歧，改走另一道門，每場一次' },
     stormgem: { name: '引雷晶', price: 80, text: '渡劫中使用：下一題答對多得 40 靈氣，答錯失效，每場一次' },
   };
   const BOOST = { dew: 5, ember: 8, merit: 15, storm: 40 };
@@ -86,6 +86,12 @@ const Core = (() => {
     ['void', '太虛幻境', [], 3],
   ].map(([id, name, cs, lv, y]) => ({ id, name, cats: cs, level: lv, y }));
   const DUN = { floors: 8, hp: 4, boss: 3 };
+  // 探幽盤：還沒作答、不在回看、這層還有別的門、這場沒用過，才能退回分歧；回傳要封住的門，不能用時回傳 -1
+  function dunFork(run) {
+    const m = run?.mode === 'dun' && run.meta, q = m && run.items[run.i];
+    if (!q || run.result || run.back !== undefined || m.compass || !(m.hp > 0) || !(m.doors?.length > 1)) return -1;
+    return m.doors.indexOf(m.cur);
+  }
 
   // ── 宗門、每日簽到、每日任務 ──
   // 進度一律由當天的作答事件算出，領取時只記「哪天、哪個任務」，重播結果相同
@@ -566,6 +572,6 @@ const Core = (() => {
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
-  return { xpCap, xpRoom, rightCount, rankNeeds, sectTitle, BOOST, JOBS, JOB, jobs, jobLv, plotsOpen, danRate, relicPrice, drops, qnum, stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+  return { dunFork, xpCap, xpRoom, rightCount, rankNeeds, sectTitle, BOOST, JOBS, JOB, jobs, jobLv, plotsOpen, danRate, relicPrice, drops, qnum, stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

@@ -520,3 +520,4 @@ img.ph{object-fit:contain;mix-blend-mode:multiply}
 .fav-act{justify-content:flex-start;margin:12px 0 0}
 .needs{list-style:none;margin:0 0 10px;padding:0;color:var(--accent)}
 .needs .ok{color:var(--green)}
+.cave-tabs{margin-bottom:14px}.door:disabled{opacity:.45;filter:grayscale(1);cursor:default}

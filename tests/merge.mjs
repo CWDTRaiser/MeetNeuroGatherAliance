@@ -248,3 +248,10 @@ console.log('Merge rules passed: retreat, tribulation safety, items, difficulty 
  s.level=3; Core.apply.post(s,{post:'deacon'}); assert.equal(Core.sectTitle(s),'玄機閣執事');
 }
 console.log('XP cap, sect titles and promotion rules passed');
+// 探幽盤：只能在秘境作答前、有別的門時退回，每場一次
+{
+ const run=(x={},m={})=>({mode:'dun',items:[by(2)[0]],i:0,result:null,meta:{hp:4,doors:['chest','fierce','beast'],cur:'fierce',...m},...x});
+ assert.equal(Core.dunFork(run()),1);
+ for(const r of [run({result:{}}),run({back:0}),run({mode:'trib'}),run({i:1}),run({},{compass:1}),run({},{hp:0}),run({},{doors:['boss'],cur:'boss'}),null])assert.equal(Core.dunFork(r),-1);
+ console.log('Compass fork rules passed');
+}
