@@ -7,7 +7,7 @@ const Core = (() => {
     xp: [10, 15, 25], wrong: 5, root: 1.2, intervals: [1, 3, 7, 14, 30],
     levels: [0, 80, 300, 800, 1800, 3600, 7000, 12000, 18500],
     names: ['煉體', '煉氣', '築基', '金丹', '元嬰', '化神', '渡劫', '大乘', '飛升'],
-    titles: ['鍛體弟子', '外門弟子', '內門弟子', '金丹真人', '元嬰老怪', '化神大佬', '渡劫尊者', '大乘祖師', '逍遙仙人'],
+    over: 1.2,   // 每個境界最多存到圓滿門檻的 1.2 倍，突破後才會再增加
     // 各境界出題比例 [易, 中, 難]（%）
     mix: [[80, 20, 0], [65, 30, 5], [50, 40, 10], [35, 50, 15], [25, 50, 25], [15, 50, 35], [10, 45, 45], [10, 40, 50], [10, 40, 50]],
     // 閉關：每連續作答 every 題升一重，每重靈氣 +add，最多 max 重；離開 keep 毫秒內回來可續；fast 毫秒內答錯不計
@@ -98,11 +98,12 @@ const Core = (() => {
   const sectInfo = (s) => s.sect?.id === 'custom' ? s.sect.custom : SECTS[s.sect?.id];
   const validCustom = (c) => !!c && typeof c.name === 'string' && c.name.trim().length >= 2 && c.name.length <= 12 && typeof c.motto === 'string' && c.motto.length <= 24
     && Array.isArray(c.cats) && c.cats.length >= 2 && c.cats.length <= 5 && new Set(c.cats).size === c.cats.length && c.cats.every((k) => k in cats);
+  // 晉升弟子位階：貢獻（晉升時扣除）之外，內門看境界，核心、真傳看答對過幾題不同的題目
   const RANKS = [
     { name: '外門弟子', cost: 0, stipend: 10, tasks: 2 },
-    { name: '內門弟子', cost: 200, stipend: 20, tasks: 3 },
-    { name: '核心弟子', cost: 600, stipend: 35, tasks: 3 },
-    { name: '真傳弟子', cost: 1500, stipend: 50, tasks: 4 },
+    { name: '內門弟子', cost: 200, level: 2, stipend: 20, tasks: 3 },
+    { name: '核心弟子', cost: 600, right: 50, stipend: 35, tasks: 3 },
+    { name: '真傳弟子', cost: 1500, right: 100, stipend: 50, tasks: 4 },
   ];
   // 職位：需要境界與弟子位階；任務貢獻加成
   const POSTS = {
@@ -220,6 +221,20 @@ const Core = (() => {
   const total = r => (r?.right || 0) + (r?.wrong || 0);
   // boon：緊急任務等非答題來源的靈氣增減（不會跌破目前境界的門檻）
   const xp = s => Math.max(C.levels[s.level], Object.values(s.events).reduce((a, e) => a + e.delta, 0) + (s.boon || 0));
+  // 靈氣上限：只擋新得的靈氣，已經超出的不收回；飛升不設限
+  const xpCap = n => C.levels[n + 1] === undefined ? Infinity : Math.floor(C.levels[n + 1] * C.over);
+  const xpRoom = s => Math.max(0, xpCap(s.level) - xp(s));
+  // 答對過的不同題目數：同一題重複答對只算一次
+  const rightCount = s => Object.values(s.records).filter(r => r.right > 0).length;
+  // 晉升條件：[說明, 是否達到]
+  const rankNeeds = (s, rank) => {
+    const r = RANKS[rank], out = [[`貢獻 ${s.sect?.contrib || 0} / ${r.cost}`, (s.sect?.contrib || 0) >= r.cost]];
+    if (r.level) out.push([`${C.names[r.level]}境`, s.level >= r.level]);
+    if (r.right) { const n = rightCount(s); out.push([`答對 ${n} / ${r.right} 題`, n >= r.right]); }
+    return out;
+  };
+  // 名字旁的身分：宗門＋職位或弟子位階；沒有宗門是散修
+  const sectTitle = s => { const i = sectInfo(s); return i ? i.name + (POSTS[s.sect.post]?.name || RANKS[s.sect.rank || 0].name) : '散修'; };
   const bag = s => { const b = s.bag ||= {}; for (const k in items) b[k] ??= 0; return b; };
   const buffs = s => (s.buffs ||= { qi: 0, heart: 0 });
   const retreatLevel = n => Math.min(C.ret.max, Math.floor(n / C.ret.every));
@@ -231,15 +246,17 @@ const Core = (() => {
   function answer(s, q, choice, now = new Date(), opt = {}) {
     let r = s.records[q.id] || { right: 0, wrong: 0, first: null, streak: 0 };
     let correct = choice === q.a, t = day(now), base = C.xp[q.d - 1] || 15, delta, firstRight = !r.right;
-    let mul = opt.mul || 1, rl = 0, shield = false;
+    let mul = opt.mul || 1, rl = 0, shield = false, capped = false;
+    const room = xpRoom(s);
     if (opt.retreat) { rl = retreatLevel(retreatCount(s, +now)); mul *= 1 + rl * C.ret.add; }
     if (correct) {
       delta = !r.right ? base : r.lastCorrect && due(r, t) ? Math.floor(base / 2) : 1;
       if (delta !== 1 && q.c === s.profile.root) delta = Math.round(delta * C.root);
-      if (delta !== 1 && buffs(s).qi > 0) { delta *= 2; s.buffs.qi--; }
+      if (delta !== 1 && room > 0 && buffs(s).qi > 0) { delta *= 2; s.buffs.qi--; }
       if (delta !== 1 && mul !== 1) delta = Math.round(delta * mul);
       delta = Math.min(delta, C.eventMax);
       if (opt.storm === true) delta += BOOST.storm;   // 引雷晶：不乘聚靈丹、靈根
+      if (delta > room) { delta = room; capped = true; }
       if (!r.right || due(r, t) || !r.lastCorrect) { r.streak = r.lastCorrect ? Math.min((r.streak || 0) + 1, 4) : 0; r.due = add(t, C.intervals[r.streak]); }
       r.right++;
       s.wallet = (s.wallet || 0) + (firstRight ? C.stones.first : C.stones.again);
@@ -266,7 +283,7 @@ const Core = (() => {
     r.lastCorrect = correct; r.last = now.toISOString(); s.records[q.id] = r;
     let id = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
     s.events[id] = { qid: q.id, date: t, delta, correct };
-    return { correct, delta, rl, shield };
+    return { correct, delta, rl, shield, capped };
   }
 
   // 題號：題目 ID 結尾的數字（b115A5 → 5）
@@ -391,7 +408,7 @@ const Core = (() => {
       if (!v || v.id !== id || v.status !== 'active' || (v.hit?.length || 0) < INVADE.need) return false;
       // 答對一題得三分之一：全對才拿滿 150 靈氣、150 靈石、3 件道具；全錯也算擊退但沒有獎勵
       const r = seeded(id), keys = drops, k = Math.min(INVADE.need, v.ok?.length || 0);
-      v.status = 'won'; v.loot = []; v.reward = invReward(k);
+      v.status = 'won'; v.loot = []; v.reward = invReward(k); v.reward.qi = Math.min(v.reward.qi, xpRoom(s));
       s.boon = (s.boon || 0) + v.reward.qi; s.wallet = (s.wallet || 0) + v.reward.stones;
       for (let i = 0; i < v.reward.items; i++) { const k = keys[Math.floor(r() * keys.length)]; bag(s)[k]++; v.loot.push(k); }
       return true;
@@ -474,7 +491,7 @@ const Core = (() => {
     },
     promote(s, { rank }) {
       const r = RANKS[rank];
-      if (!s.sect?.id || !r || rank !== (s.sect.rank || 0) + 1 || s.sect.contrib < r.cost) return false;
+      if (!s.sect?.id || !r || rank !== (s.sect.rank || 0) + 1 || rankNeeds(s, rank).some(([, ok]) => !ok)) return false;
       s.sect.contrib -= r.cost; s.sect.rank = rank; return true;
     },
     post(s, { post }) {
@@ -549,6 +566,6 @@ const Core = (() => {
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
-  return { BOOST, JOBS, JOB, jobs, jobLv, plotsOpen, danRate, relicPrice, drops, qnum, stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+  return { xpCap, xpRoom, rightCount, rankNeeds, sectTitle, BOOST, JOBS, JOB, jobs, jobLv, plotsOpen, danRate, relicPrice, drops, qnum, stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

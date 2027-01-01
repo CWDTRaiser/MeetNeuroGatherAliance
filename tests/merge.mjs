@@ -16,7 +16,7 @@ assert.equal(old.wallet,Core.C.stones.first);
 
 // 閉關：每 5 題 +10%，最多 +50%；超過 15 分鐘中斷；3 秒內答錯不計
 {
- const s=Core.fresh(), qs=by(2);
+ const s=Core.fresh(), qs=by(2); s.level=8;   // 飛升無靈氣上限，只測倍率
  for(let i=0;i<10;i++)Core.answer(s,qs[i],qs[i].a,at(i),{retreat:true});
  assert.equal(s.retreat.n,10);
  assert.equal(Core.answer(s,qs[10],qs[10].a,at(10),{retreat:true}).delta,Math.round(15*1.2));
@@ -42,7 +42,7 @@ assert.equal(old.wallet,Core.C.stones.first);
 }
 // 聚靈丹：5 次答對加倍；靈石不足不能買
 {
- const s=Core.fresh();
+ const s=Core.fresh(); s.level=8;   // 飛升無靈氣上限，只測倍率
  assert.equal(Core.apply.buy(s,{item:'qi'}),false);
  s.wallet=80; assert.ok(Core.apply.buy(s,{item:'qi'})); assert.equal(s.wallet,0);
  Core.apply.use(s,{item:'qi'});
@@ -140,7 +140,8 @@ assert.equal(old.wallet,Core.C.stones.first);
  assert.equal(Core.apply.claim(s,{kind:'sect',id:'k1',date:d}),true);
  assert.equal(s.sect.contrib,30);
  assert.equal(Core.apply.promote(s,{rank:1}),false);
- s.sect.contrib=250; assert.equal(Core.apply.promote(s,{rank:1}),true); assert.equal(s.sect.contrib,50);
+ s.sect.contrib=250; s.level=1; assert.equal(Core.apply.promote(s,{rank:1}),false); // 貢獻夠、境界不足
+ s.level=2; assert.equal(Core.apply.promote(s,{rank:1}),true); assert.equal(s.sect.contrib,50);
  assert.equal(Core.apply.post(s,{post:'deacon'}),false);     // 境界不足
  s.level=3; assert.equal(Core.apply.post(s,{post:'deacon'}),true);
  assert.equal(Core.sectTasks(s,d).length,4);
@@ -170,7 +171,7 @@ assert.equal(old.wallet,Core.C.stones.first);
 // 異獸入侵：時限內答 3 題（對錯皆可）擊退、逾時扣靈氣但不跌境界、重播一致
 {
  Core.useBank(new Map(bank.map(q=>[q.id,q])));
- const s=Core.fresh(), at=Date.UTC(2026,11,27,4), qs=bank.slice(0,3), id='inv-test1';
+ const s=Core.fresh(), at=Date.UTC(2026,11,27,4), qs=bank.slice(0,3), id='inv-test1'; s.level=1; s.boon=80;   // 煉體上限只有 96，賞賜會被截
  assert.equal(Core.apply.invade(s,{id,at,qids:qs.slice(0,2).map(q=>q.id)}),false);
  assert.equal(Core.apply.invade(s,{id,at,qids:qs.map(q=>q.id)}),true);
  assert.equal(Core.apply.invade(s,{id:'inv-test2',at,qids:qs.map(q=>q.id)}),false); // 已有入侵
@@ -217,3 +218,33 @@ assert.equal(old.wallet,Core.C.stones.first);
   const t=Core.fresh(), F={cats:[],sources:['board'],y:'',t:'',range:'all'};
   assert.equal(Core.filter(B,t,{...F,tp:['mg']}).length,1); assert.equal(Core.filter(B,t,{...F,tp:['mg','eeg']}).length,2); assert.equal(Core.filter(B,t,{...F,tp:[]}).length,3); assert.equal(Core.filter(B,t,F).length,3); }
 console.log('Merge rules passed: retreat, tribulation safety, items, difficulty mix, dungeons, replay, wardrobe, demons, manuals, sect & daily, custom sect, achievements, invasion, daily tribulation, number range, topics');
+// 靈氣上限：新得的最多到圓滿門檻 1.2 倍，已超出的不收回；飛升不限
+{
+ const now=new Date(2027,0,1,12), q=bank.find(x=>x.d===3);
+ assert.equal(Core.xpCap(1),360); assert.equal(Core.xpCap(8),Infinity);
+ for(let n=0;n<7;n++) assert.ok(Core.xpCap(n)<Core.C.levels[n+2]); // 剛突破不會又圓滿
+ const s=Core.fresh(); s.level=1; s.boon=350; s.buffs={qi:2,heart:0};
+ const r=Core.answer(s,q,q.a,now); assert.equal(r.delta,10); assert.equal(r.capped,true); assert.equal(Core.xp(s),360); assert.equal(s.buffs.qi,1);
+ const w=s.wallet, q2=bank.find(x=>x.d===3&&x.id!==q.id), r2=Core.answer(s,q2,q2.a,now,{storm:true});
+ assert.equal(r2.delta,0); assert.equal(Core.xp(s),360); assert.equal(s.buffs.qi,1); assert.ok(s.wallet>w); assert.equal(Core.rightCount(s),2);
+ assert.equal(Core.answer(s,q2,-1,now).delta,-Core.C.wrong); assert.equal(Core.xp(s),355);
+ const o=Core.fresh(); o.level=1; o.boon=900; const r3=Core.answer(o,q,q.a,now); assert.equal(r3.delta,0); assert.equal(Core.xp(o),900); // 不收回
+ const t=Core.fresh(); t.level=8; t.boon=99999; assert.ok(Core.answer(t,q,q.a,now).delta>0);
+ const v=Core.fresh(), at=+now, qs=bank.slice(0,3); v.level=1; v.boon=340; Core.useBank(new Map(bank.map(x=>[x.id,x])));
+ Core.apply.invade(v,{id:'inv-cap1',at,qids:qs.map(x=>x.id)}); for(const x of qs) Core.answer(v,x,x.a,new Date(at+6e4),{inv:'inv-cap1'});
+ const before=Core.xp(v); assert.equal(Core.apply.repel(v,{id:'inv-cap1'}),true); assert.equal(v.invasion.reward.qi,360-before); assert.equal(Core.xp(v),360);
+}
+// 宗門身分與晉升：核心 50 題、真傳 100 題，同題只算一次，貢獻也要夠
+{
+ const s=Core.fresh(), now=new Date(2027,0,1,12); assert.equal(Core.sectTitle(s),'散修');
+ Core.apply.join(s,{sect:'xuanji',date:'2027-01-01'}); assert.equal(Core.sectTitle(s),'玄機閣外門弟子');
+ s.level=2; s.sect.contrib=5000; Core.apply.promote(s,{rank:1}); assert.equal(Core.sectTitle(s),'玄機閣內門弟子');
+ for(const q of bank.slice(0,49)) Core.answer(s,q,q.a,now); Core.answer(s,bank[0],bank[0].a,now);
+ assert.equal(Core.rightCount(s),49); assert.equal(Core.apply.promote(s,{rank:2}),false);
+ Core.answer(s,bank[49],bank[49].a,now); const c=s.sect.contrib; s.sect.contrib=599; assert.equal(Core.apply.promote(s,{rank:2}),false);
+ s.sect.contrib=c; assert.equal(Core.apply.promote(s,{rank:2}),true); assert.equal(s.sect.contrib,c-600);
+ assert.equal(Core.apply.promote(s,{rank:3}),false); for(const q of bank.slice(50,100)) Core.answer(s,q,q.a,now);
+ assert.equal(Core.apply.promote(s,{rank:3}),true); assert.equal(Core.sectTitle(s),'玄機閣真傳弟子');
+ s.level=3; Core.apply.post(s,{post:'deacon'}); assert.equal(Core.sectTitle(s),'玄機閣執事');
+}
+console.log('XP cap, sect titles and promotion rules passed');
