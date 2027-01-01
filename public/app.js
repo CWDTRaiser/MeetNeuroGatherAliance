@@ -27,7 +27,7 @@ function sketch() {
 let WARDROBE = null;
 // 山門背景（public/bg.json 可增加，GPT 交新圖時只要加一筆）與神道榜頭像圖示
 let BGS = [{ id: "summit", name: "雲巔（預設）", src: "/summit.png", pos: "center 44%" }];
-const ICONS = [["i1", "聚靈"], ["i2", "靈石"], ["i3", "天眼"], ["i4", "護心"], ["i5", "傳音符"], ["i6", "山印"]];
+const ICONS = [["i1", "靈狐"], ["i2", "仙鶴"], ["i3", "古劍"], ["i4", "丹爐"], ["i5", "蓮花"], ["i6", "玉璽"]];
 const LAYERS = [["robe", "衣袍"], ["hair", "髮型"], ["gear", "法寶"], ["pet", "靈寵"]];
 const LEGACY = { "墨衣": "ink", "白衣": "white", "朱衣": "red", "墨鶴": "crane", "無": "" };
 function piece(kind, id) {

@@ -1,4 +1,10 @@
 [
-  {"id": "summit", "name": "雲巔（預設）", "src": "/summit.png", "pos": "center 44%"},
-  {"id": "invade", "name": "異獸壓境", "src": "/ink/invade.webp", "pos": "center 30%", "size": "cover", "mpos": "center 25%"}
+  {"id":"summit","name":"雲巔（預設）","src":"/summit.png","pos":"center 44%"},
+  {"id":"invade","name":"異獸壓境","src":"/ink/invade.webp","pos":"center 30%","size":"cover","mpos":"center 25%"},
+  {"id":"qinglan","name":"青嵐劍宗","src":"/ink/bg/qinglan.webp","pos":"center center","size":"cover","mpos":"70% center"},
+  {"id":"xuanji","name":"玄機閣","src":"/ink/bg/xuanji.webp","pos":"center center","size":"cover","mpos":"70% center"},
+  {"id":"baicao","name":"百草谷","src":"/ink/bg/baicao.webp","pos":"center center","size":"cover","mpos":"70% center"},
+  {"id":"thunder","name":"雷劫","src":"/ink/bg/thunder.webp","pos":"center center","size":"cover","mpos":"70% center"},
+  {"id":"battlefield","name":"古戰場","src":"/ink/bg/battlefield.webp","pos":"center center","size":"cover","mpos":"70% center"},
+  {"id":"grotto","name":"秘境深處","src":"/ink/bg/grotto.webp","pos":"center center","size":"cover","mpos":"70% center"}
 ]
