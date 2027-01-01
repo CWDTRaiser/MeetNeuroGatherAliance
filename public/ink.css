@@ -532,6 +532,7 @@ img.ph{object-fit:contain;mix-blend-mode:multiply}
 #kw{width:100%}.kw-tip{font-size:.85rem;margin:6px 0}
 .kw-hit{margin-top:10px;padding:12px 14px;background:var(--soft);border-radius:6px}.kw-hit p{margin:0 0 8px}.kw-hit details{margin-bottom:10px}.kw-hit details p{font-size:.88rem;margin-top:8px}
 .kw-save input{flex:1;min-width:0}.kw-save button{flex:none}
+.bubble-acts button{flex:1}
 .view-tabs{margin-bottom:14px}.view-tabs button{padding-inline:2px;white-space:nowrap}
 .my-topic{border-top:1px solid var(--line);padding:12px 0}.my-topic p{margin:4px 0 8px;overflow-wrap:anywhere}.my-topic>.row{justify-content:flex-start;gap:8px}.my-topic .slot-info .row{justify-content:flex-start;flex-wrap:wrap;gap:8px}
 .day-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.day-sum div{display:flex;flex-direction:column}.day-sum b{font:700 1.15rem var(--serif)}

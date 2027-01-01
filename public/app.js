@@ -938,7 +938,7 @@ function broadcastPanel() {
 // ── 傳音浮球：像聊天泡泡一樣浮在左下角，可拖曳，拖到下方中央的 ✕ 收起；有新訊息會再出現 ──
 const UI = (() => { let v = {}; try { v = JSON.parse(localStorage.getItem("sf-ui") || "{}"); } catch {} return v; })();
 const uiSave = () => { try { localStorage.setItem("sf-ui", JSON.stringify(UI)); } catch {} };
-const bubbleOn = () => UI.bubble === true;           // 預設關閉，在傳音頁叫出
+const bubbleOn = () => UI.bubble !== false;          // 預設開啟（使用者 2027-01-01 決定）
 const dotOn = () => UI.dot === true;                 // 紅點預設關閉
 let bubbleOpen = false;
 function newsUnread(ch) {
@@ -948,7 +948,7 @@ function newsUnread(ch) {
 }
 function chuan() {
   newsSeen();
-  return `<h2 class="sys-h">傳音</h2><p class="muted">神峰（世界）、宗門、好友三個頻道。</p>${btn(bubbleOn() && !UI.gone ? "收起懸浮球" : "叫出懸浮球，邊修煉邊聊", "bubblecall:" + (bubbleOn() && !UI.gone ? 0 : 1), "full")}${channelTabs()}${newsPanel()}`;
+  return `<h2 class="sys-h">傳音</h2><p class="muted">神峰（世界）、宗門、好友三個頻道。</p><div class="row bubble-acts">${btn(bubbleOn() && !UI.gone ? "縮成懸浮球" : "叫出懸浮球", "bubblecall:1")}${bubbleOn() ? btn("關閉懸浮球", "bubblecall:0") : ""}</div>${channelTabs()}${newsPanel()}`;
 }
 function newsSeen() {
   const last = Math.max(0, ...(newsState?.items || []).map((x) => x.created));
