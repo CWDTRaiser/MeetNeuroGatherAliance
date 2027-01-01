@@ -255,3 +255,18 @@ console.log('XP cap, sect titles and promotion rules passed');
  for(const r of [run({result:{}}),run({back:0}),run({mode:'trib'}),run({i:1}),run({},{compass:1}),run({},{hp:0}),run({},{doors:['boss'],cur:'boss'}),null])assert.equal(Core.dunFork(r),-1);
  console.log('Compass fork rules passed');
 }
+// 關鍵字與自訂主題
+{
+ const Q=(id,q,x={})=>({id,q,o:['a','b'],k:'board',c:'nm',d:2,...x});
+ const L=[Q('1','Anti-MuSK MG patient'),Q('2','give 60 mg daily, EMG normal'),Q('3','Myasthenia gravis crisis'),Q('4','SCA3 gait',{xh:'<strong>myasthenia</strong> 鑑別'}),Q('5','x',{lb:'重症肌無力的治療'})];
+ const hit=(kw,deep)=>L.filter(Core.kwTest(kw,deep)).map(q=>q.id).join('');
+ assert.equal(hit('MG'),'1'); assert.equal(hit('SCA'),'4'); assert.equal(hit('myasthenia'),'3'); assert.equal(hit('myasthenia',true),'34');
+ assert.equal(hit('MG、myasthenia，肌無力'),'135'); assert.equal(hit('gravis crisis'),'3'); assert.equal(hit('gravis MuSK'),''); assert.equal(hit('strong',true),''); assert.equal(hit('a+('),'');
+ assert.equal(Core.kwTest(' ， '),null);
+ const s=Core.fresh(), f={cats:[],sources:['board'],y:'',t:'',range:'all'}, topic={id:'t1',name:'肌無力',kw:'MG、myasthenia'};
+ assert.ok(Core.apply.topicAdd(s,{topic})); assert.equal(Core.apply.topicAdd(s,{topic}),false); assert.equal(Core.apply.topicAdd(s,{topic:{id:'t2',name:'',kw:'x'}}),false);
+ assert.equal(Core.filter(L,s,{...f,my:['t1']}).length,2); assert.equal(Core.filter(L,s,{...f,my:['gone']}).length,5); assert.equal(Core.filter(L,s,{...f,my:['t1'],kw:'crisis'}).length,1);
+ assert.equal(Core.merge(Core.fresh(),s).topics.length,1); assert.equal(Core.merge(s,s).topics.length,1);
+ assert.ok(Core.apply.topicDel(s,{tid:'t1'})); assert.equal(s.topics.length,0);
+ console.log('Keyword and saved topic rules passed');
+}

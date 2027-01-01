@@ -236,8 +236,8 @@ button.primary,.panel button.primary:hover:not(:disabled){background:#a22e20;col
 .way:before,.good:before,.ways-h time:before,.panel:has(.goods) h3:before,.hearts:before{content:"";background:var(--painting) center/contain no-repeat;mix-blend-mode:multiply;display:inline-block;flex:none}
 .way:before{width:36%;aspect-ratio:1;order:1}
 .way span{border:0;font-weight:500;font-size:.88rem}
-.ways-h time svg,nav [data-page=dun] svg{display:none}
-nav [data-page=dun]:before{content:"";width:1.36em;height:1.36em;background:currentColor;mask:url('/ink/portal.svg') center/contain no-repeat}
+.ways-h time svg{display:none}
+nav [data-page=peak]:before{content:"";width:1.36em;height:1.36em;background:currentColor;mask:url('/ink/portal.svg') center/contain no-repeat}
 .ways-h time:before,.panel:has(.goods) h3:before{--painting:url('/ink/stone.png');width:1.65em;height:1.65em;vertical-align:middle;margin-right:5px}
 .good:nth-child(1){--painting:url('/ink/eye.png')}
 .good:nth-child(2){--painting:url('/ink/shift.png')}
@@ -343,8 +343,8 @@ textarea.note{width:100%;box-sizing:border-box;margin:8px 0;padding:10px;border:
 .sect-pick b{font:700 1.2rem var(--serif);letter-spacing:.1em}
 .sect-head{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .sect-head div{display:flex;flex-direction:column;gap:2px}.sect-head b{font:700 1.15rem var(--serif)}
-.ways{grid-template-columns:repeat(4,1fr)}
-@media(max-width:620px){.ways{grid-template-columns:1fr 1fr}}
+.ways{grid-template-columns:1fr 1fr}.ways.peak{grid-template-columns:repeat(3,1fr)}
+@media(max-width:620px){.ways{grid-template-columns:1fr 1fr}.ways.peak{grid-template-columns:1fr}.ways.peak .way{flex-direction:row;text-align:left;align-items:center;padding:14px 18px;gap:16px}.ways.peak .way:before{width:96px}.ways.peak .way>div{flex:1}}
 
 /* 自創宗門、成就 */
 .found{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
@@ -521,3 +521,20 @@ img.ph{object-fit:contain;mix-blend-mode:multiply}
 .needs{list-style:none;margin:0 0 10px;padding:0;color:var(--accent)}
 .needs .ok{color:var(--green)}
 .cave-tabs{margin-bottom:14px}.door:disabled{opacity:.45;filter:grayscale(1);cursor:default}
+
+/* 右上角傳音、關鍵字主題、觀心分頁、名片預覽 */
+#chat{width:44px;color:var(--ink);font-size:1.05rem;position:relative}
+#chat .dot{position:absolute;top:calc(50% - 13px);right:8px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+#chat+#sys{margin-left:-14px}#chat+#sys:before{display:none}
+.tools button.active{color:var(--accent)}
+@media(max-width:620px){#chat{width:32px}#chat .dot{right:3px}.tools{gap:8px}#chat+#sys{margin-left:-6px}.tools #theme{margin-left:-6px}}
+@media(max-width:430px){#cloud[data-ok=true]{font-size:0;gap:0}#cloud[data-ok=true] svg{font-size:1rem}}
+#kw{width:100%}.kw-tip{font-size:.85rem;margin:6px 0}
+.kw-hit{margin-top:10px;padding:12px 14px;background:var(--soft);border-radius:6px}.kw-hit p{margin:0 0 8px}.kw-hit details{margin-bottom:10px}.kw-hit details p{font-size:.88rem;margin-top:8px}
+.kw-save input{flex:1;min-width:0}.kw-save button{flex:none}
+.view-tabs{margin-bottom:14px}.view-tabs button{padding-inline:2px;white-space:nowrap}
+.my-topic{border-top:1px solid var(--line);padding:12px 0}.my-topic p{margin:4px 0 8px;overflow-wrap:anywhere}.my-topic>.row{justify-content:flex-start;gap:8px}.my-topic .slot-info .row{justify-content:flex-start;flex-wrap:wrap;gap:8px}
+.day-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.day-sum div{display:flex;flex-direction:column}.day-sum b{font:700 1.15rem var(--serif)}
+.day-row{display:grid;grid-template-columns:3em 1fr 4em 3em;gap:8px;align-items:center;margin:8px 0;font-size:.92rem}.day-row span:nth-of-type(n+2){text-align:right}
+.preview{border:1px solid var(--line);border-radius:8px;padding:0 10px;margin-bottom:6px}.preview.off{opacity:.45}
+[data-theme=dark] .news-pub{background:var(--soft)}

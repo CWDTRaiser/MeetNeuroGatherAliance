@@ -13,11 +13,12 @@ const glyphs = {
  dun:'<path d="M3 21V10l9-7 9 7v11M7.5 21v-6.5a4.5 4.5 0 0 1 9 0V21M2 21h20M12 7v2"/>',
  stone:'<path d="M7 4h10l4 6-9 11L3 10Z M3 10h18M9 4l3 6 3-6M12 10v11"/>',
  book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
- gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2l1.6 2.6 3-.8.8 3 2.6 1.6-1.4 2.6 1.4 2.6-2.6 1.6-.8 3-3-.8L12 22l-1.6-2.6-3 .8-.8-3L4 15.6 5.4 13 4 10.4l2.6-1.6.8-3 3 .8Z"/>'
+ gear:'<circle cx="12" cy="12" r="3.2"/><path d="M10.23 4.92L10.49 1.91L13.51 1.91L13.77 4.92L15.76 5.74L18.07 3.80L20.20 5.93L18.26 8.24L19.08 10.23L22.09 10.49L22.09 13.51L19.08 13.77L18.26 15.76L20.20 18.07L18.07 20.20L15.76 18.26L13.77 19.08L13.51 22.09L10.49 22.09L10.23 19.08L8.24 18.26L5.93 20.20L3.80 18.07L5.74 15.76L4.92 13.77L1.91 13.51L1.91 10.49L4.92 10.23L5.74 8.24L3.80 5.93L5.93 3.80L8.24 5.74Z"/>',
+ chat:'<path d="M5 4h14a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 19 17h-7l-5 4v-4H5a2.5 2.5 0 0 1-2.5-2.5v-8A2.5 2.5 0 0 1 5 4Z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.2"/>'
 };
 const icon=(id)=>`<svg class="ico" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">${glyphs[id]}</svg>`;
 document.querySelector('#game').innerHTML=`<header><div class="top">
 <button class="brand" data-page="home">神峰問道錄<img width="28" height="28" src="/favicon.svg" alt=""></button>
-<nav id="nav">${Object.entries({home:'山門',dun:'秘境',stats:'觀心',save:'洞府'}).map(([id,name])=>`<button data-page="${id}">${icon(id)}${name}</button>`).join('')}</nav>
-<div class="tools"><button id="cloud" aria-live="polite" title="同步進度">${icon('sync')}同步中</button><button id="sys" data-page="gear" aria-label="系統" title="系統">${icon('gear')}</button><button id="theme" aria-label="切換深淺色">${icon('moon')}</button></div>
+<nav id="nav">${Object.entries({home:'山門',peak:'神峰',stats:'觀心',save:'洞府'}).map(([id,name])=>`<button data-page="${id}">${id==='peak'?'':icon(id)}${name}</button>`).join('')}</nav>
+<div class="tools"><button id="cloud" aria-live="polite" title="同步進度">${icon('sync')}同步中</button><button id="chat" data-page="chuan" aria-label="傳音" title="傳音">${icon('chat')}<i class="dot" hidden></i></button><button id="sys" data-page="gear" aria-label="系統" title="系統">${icon('gear')}</button><button id="theme" aria-label="切換深淺色">${icon('moon')}</button></div>
 </div></header><main id="app" aria-live="polite"><p class="loading">正在開啟修行錄…</p></main><dialog id="zoom"><button id="closeZoom">關閉 ×</button><div id="zoomBody"></div></dialog><div id="msg" role="status"></div>`;

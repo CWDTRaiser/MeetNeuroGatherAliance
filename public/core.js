@@ -294,11 +294,34 @@ const Core = (() => {
 
   // 題號：題目 ID 結尾的數字（b115A5 → 5）
   const qnum = q => +(/(\d+)$/.exec(q.id)?.[1] || 0);
+  // 關鍵字：空格＝都要有，逗號或頓號＝任一即可。三個字母以內的英文縮寫要整個字相符（MG 不會找到 mg 劑量或 EMG）
+  const kwText = new WeakMap();
+  const plain = x => String(x || '').replace(/<[^>]*>/g, ' ').normalize('NFKC');
+  function kwTest(kw, deep) {
+    const groups = String(kw || '').normalize('NFKC').split(/[,、;|\n]+/).map(g => g.trim().split(/\s+/).filter(Boolean)).filter(g => g.length);
+    if (!groups.length) return null;
+    const word = w => {
+      if (/^[a-z][a-z0-9]{0,2}$/i.test(w)) { const re = new RegExp('(?:^|[^A-Za-z0-9])' + w + '(?![A-Za-z])', /[a-z]/.test(w) ? 'i' : ''); return t => re.test(t.raw); }
+      const low = w.toLowerCase(); return t => t.low.includes(low);
+    };
+    const tests = groups.map(g => g.map(word));
+    return q => {
+      let c = kwText.get(q);
+      if (!c) kwText.set(q, c = {});
+      const k = deep ? 'deep' : 'base';
+      if (!c[k]) { const raw = plain([q.q, ...q.o, q.lb, ...deep ? [q.xh, q.e] : []].join(' \n ')); c[k] = { raw, low: raw.toLowerCase() }; }
+      return tests.some(g => g.every(t => t(c[k])));
+    };
+  }
+  const TOPIC = { max: 30, name: 16, kw: 80 };
+  const validTopic = t => !!t && typeof t.id === 'string' && /^[a-z0-9-]{1,40}$/.test(t.id) && typeof t.name === 'string' && !!t.name.trim() && t.name.length <= TOPIC.name && typeof t.kw === 'string' && t.kw.length <= TOPIC.kw && !!kwTest(t.kw) && (t.deep === undefined || typeof t.deep === 'boolean');
+
   function filter(bank, s, f) {
+    const mine = (s.topics || []).filter(t => f.my?.includes(t.id)).map(t => kwTest(t.kw, t.deep)).filter(Boolean), kw = kwTest(f.kw, f.deep);
     const from = f.y && f.t && +f.from || 0, to = f.y && f.t && +f.to || 0;   // 題號範圍只在選定年度與題型時有效
     return bank.filter(q => {
       let r = s.records[q.id], m = s.marks[q.id] || {};
-      return (!f.tp?.length || f.tp.some(t => q.tp?.includes(t))) && (!from || qnum(q) >= from) && (!to || qnum(q) <= to) && (f.y || f.t ? q.k === 'board' : true) && f.sources.includes(q.k) && (!f.y || q.y === +f.y) && (!f.t || q.t === f.t) && (!f.cats.length || f.cats.includes(q.c)) && (!f.d || q.d === f.d)
+      return (!f.tp?.length && !mine.length || f.tp?.some(t => q.tp?.includes(t)) || mine.some(t => t(q))) && (!kw || kw(q)) && (!from || qnum(q) >= from) && (!to || qnum(q) <= to) && (f.y || f.t ? q.k === 'board' : true) && f.sources.includes(q.k) && (!f.y || q.y === +f.y) && (!f.t || q.t === f.t) && (!f.cats.length || f.cats.includes(q.c)) && (!f.d || q.d === f.d)
         && ({ new: !total(r), due: due(r) && !!r?.lastCorrect, wrong: r?.lastCorrect === false, star: m.star, doubt: m.doubt, all: true }[f.range]);
     });
   }
@@ -348,6 +371,7 @@ const Core = (() => {
     for (let [id, r] of Object.entries(b.records)) { let old = s.records[id]; if (total(r) > total(old) || total(r) === total(old) && (r.last || '') > (old?.last || '')) s.records[id] = r; }
     for (let [id, m] of Object.entries(b.marks)) s.marks[id] = { ...s.marks[id], ...m };
     if (b.clears) { s.clears = { ...a.clears }; for (const [k, n] of Object.entries(b.clears)) s.clears[k] = Math.max(s.clears[k] || 0, n); }
+    if (b.topics?.length) s.topics = [...(a.topics || []), ...b.topics.filter(t => !(a.topics || []).some(x => x.id === t.id || x.kw === t.kw && !x.deep === !t.deep))].slice(0, TOPIC.max);
     if (b.owned) s.owned = { ...a.owned, ...b.owned };
     if (b.jobs && !a.jobs) s.jobs = b.jobs;
     if (b.vouchers && !a.vouchers) s.vouchers = b.vouchers;
@@ -357,6 +381,13 @@ const Core = (() => {
 
   // 以下是有副作用的道具、秘境操作；同一個 op 重播時結果相同
   const apply = {
+    // 自訂主題：名稱＋關鍵字
+    topicAdd(s, { topic }) {
+      if (!validTopic(topic) || (s.topics || []).length >= TOPIC.max || (s.topics || []).some(x => x.id === topic.id)) return false;
+      (s.topics ||= []).push({ id: topic.id, name: topic.name.trim(), kw: topic.kw.trim(), ...topic.deep ? { deep: true } : {} });
+      return true;
+    },
+    topicDel(s, { tid }) { const n = s.topics?.length || 0; s.topics = (s.topics || []).filter(x => x.id !== tid); return s.topics.length < n; },
     buy(s, { item }) { const it = items[item]; if (!it || (s.wallet || 0) < it.price) return false; s.wallet -= it.price; bag(s)[item]++; return true; },
     use(s, { item }) {
       if (!Object.hasOwn(items, item) || !(bag(s)[item] > 0) || item === 'dew' || item === 'ember') return false;   // 甘霖露、赤焰丹要指定對象，用 water／stoke
@@ -572,6 +603,6 @@ const Core = (() => {
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
-  return { dunFork, xpCap, xpRoom, rightCount, rankNeeds, sectTitle, BOOST, JOBS, JOB, jobs, jobLv, plotsOpen, danRate, relicPrice, drops, qnum, stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+  return { kwTest, TOPIC, validTopic, dunFork, xpCap, xpRoom, rightCount, rankNeeds, sectTitle, BOOST, JOBS, JOB, jobs, jobLv, plotsOpen, danRate, relicPrice, drops, qnum, stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

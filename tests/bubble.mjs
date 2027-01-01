@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const src=fs.readFileSync('public/app.js','utf8');
-const state={ready:true,page:'home',session:null,UI:{},newsState:{items:[{created:1}]},uiSave(){},bubbleRender(){},toast(){},newsSync:async()=>{},go:p=>state.page=p};
+const state={ready:true,page:'home',session:null,UI:{bubble:true},newsState:{items:[{created:1}]},uiSave(){},bubbleRender(){},toast(){},newsSync:async()=>{},go:p=>state.page=p};
 vm.runInNewContext(src.slice(src.indexOf('const bubbleOn'),src.indexOf('function bubbleEls'))+src.slice(src.indexOf('function bubbleDrag'),src.indexOf('function newsPanel'))+src.slice(src.indexOf('async function newsFocus'),src.indexOf('async function newsReply')), state);
+state.UI.bubble=undefined;assert.equal(state.bubbleHidden(),true);state.UI.bubble=true;   // 預設關閉，叫出後才顯示
 const events={};
 state.bubbleDrag({style:{},addEventListener:(k,f)=>events[k]=f,setPointerCapture(){}},{classList:{toggle(){},contains:()=>true,remove(){}},getBoundingClientRect:()=>({})});
 events.pointerdown({clientX:0,clientY:0});
