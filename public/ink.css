@@ -539,3 +539,10 @@ img.ph{object-fit:contain;mix-blend-mode:multiply}
 .day-row{display:grid;grid-template-columns:3em 1fr 4em 3em;gap:8px;align-items:center;margin:8px 0;font-size:.92rem}.day-row span:nth-of-type(n+2){text-align:right}
 .preview{border:1px solid var(--line);border-radius:8px;padding:0 10px;margin-bottom:6px}.preview.off{opacity:.45}
 [data-theme=dark] .news-pub{background:var(--soft)}
+
+/* 向道友求助 */
+.good:nth-child(10){--painting:url('/ink/aid.png')}
+.ask-form,.ask-got{margin:12px 0;padding:12px 14px;background:var(--soft);border-radius:6px}.ask-form .chips{margin:8px 0}.ask-form input{width:100%;margin-bottom:10px}.ask-form .row{justify-content:flex-end;gap:8px;margin:0}
+.ask-got p{margin:6px 0;overflow-wrap:anywhere}.ask-tip{margin:10px 2px}
+.ask-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.ask-row>div{flex:1;min-width:0}.ask-row p{margin:2px 0 0;font-size:.85rem;overflow-wrap:anywhere}.ask-row button{flex:none}
+.dm-msg button.primary{margin:6px 0 2px}#helptext{width:100%}

@@ -214,7 +214,7 @@ function quiz() {
   let q = session?.items[session.i];
   if (!q) return panel(`<h2>修行告一段落</h2><p>本次完成 ${Object.keys(session?.results || {}).length} 題。</p>${btn("返回山門", "go:home", "primary full")}`);
   let a = session.result, m = s.marks[q.id] || {}, cut = session.cut || [];
-  return `${modeBar()}<div class="row"><span class="seal">${E(q.src)}</span><span class="muted">${session.mode === "dun" ? "" : session.i + 1 + " / " + session.items.length}</span></div>${navRow(a)}${panel(`<p class="muted">${E(cats[q.c])} · ${["", "易", "中", "難"][q.d]}</p><div class="question">${E(q.q)}</div>${(q.f || []).map((p, i) => `<button class="fig" data-action="zoom:${i}"><img data-plate="${E(p)}" alt="考題附圖 ${i + 1}" loading="lazy">點擊放大</button>`).join("")}${q.o.map((o, i) => !a && cut.includes(i) ? "" : `<button class="option ${a && i === q.a ? "right" : a && i === a.choice ? "bad" : ""}" data-action="answer:${i}" ${a ? "disabled" : ""}>${String.fromCharCode(65 + i)}. ${E(o)}${a && i === q.a ? " ✓ 正解" : a && i === a.choice ? " ✗ 答錯" : ""}</button>`).join("")}`)}${a ? panel(`<h3>${a.correct ? "✓ 答對" : "✗ 答錯"} · 靈氣 ${a.delta >= 0 ? "+" : ""}${a.delta}</h3>${a.shield ? `<div class="heart-saved"><img src="/ink/heart.png" alt=""><div><b>護心丹生效</b><span>抵銷了這次錯誤：${session.mode === "trib" ? "不扣渡劫護體" : session.mode === "dun" ? "不扣秘境護體" : "不扣靈氣"}</span></div></div>` : ""}${outcome(a)}<p>正解：${String.fromCharCode(65 + q.a)}. ${E(q.o[q.a])}</p>${explain(q)}`) : ""}${a ? noteBox(q) : tools()}<div class="row">${btn(m.star ? "★ 已珍藏" : "☆ 珍藏", "mark:star", m.star ? "active" : "")}${btn(m.doubt ? "已存疑" : "存疑", "mark:doubt", m.doubt ? "active" : "")}</div><div class="sticky">${session.mode ? btn("暫離", "go:home") + btn(quitName(), "quit") : btn("退出", "go:filter")}${a ? btn(session.mode === "dun" && session.back !== undefined ? "下一題" : nextName(), "next", "primary") : '<span class="muted">選擇答案即提交</span>'}</div>`;
+  return `${modeBar()}<div class="row"><span class="seal">${E(q.src)}</span><span class="muted">${session.mode === "dun" ? "" : session.i + 1 + " / " + session.items.length}</span></div>${navRow(a)}${panel(`<p class="muted">${E(cats[q.c])} · ${["", "易", "中", "難"][q.d]}</p><div class="question">${E(q.q)}</div>${(q.f || []).map((p, i) => `<button class="fig" data-action="zoom:${i}"><img data-plate="${E(p)}" alt="考題附圖 ${i + 1}" loading="lazy">點擊放大</button>`).join("")}${q.o.map((o, i) => !a && cut.includes(i) ? "" : `<button class="option ${a && i === q.a ? "right" : a && i === a.choice ? "bad" : ""}" data-action="answer:${i}" ${a ? "disabled" : ""}>${String.fromCharCode(65 + i)}. ${E(o)}${a && i === q.a ? " ✓ 正解" : a && i === a.choice ? " ✗ 答錯" : ""}</button>`).join("")}`)}${a ? panel(`<h3>${a.correct ? "✓ 答對" : "✗ 答錯"} · 靈氣 ${a.delta >= 0 ? "+" : ""}${a.delta}</h3>${a.shield ? `<div class="heart-saved"><img src="/ink/heart.png" alt=""><div><b>護心丹生效</b><span>抵銷了這次錯誤：${session.mode === "trib" ? "不扣渡劫護體" : session.mode === "dun" ? "不扣秘境護體" : "不扣靈氣"}</span></div></div>` : ""}${outcome(a)}<p>正解：${String.fromCharCode(65 + q.a)}. ${E(q.o[q.a])}</p>${explain(q)}`) : ""}${a ? noteBox(q) : tools() + `<div id="askbox">${askBox(q)}</div>`}<div class="row">${btn(m.star ? "★ 已珍藏" : "☆ 珍藏", "mark:star", m.star ? "active" : "")}${btn(m.doubt ? "已存疑" : "存疑", "mark:doubt", m.doubt ? "active" : "")}</div><div class="sticky">${session.mode ? btn("暫離", "go:home") + btn(quitName(), "quit") : btn("退出", "go:filter")}${a ? btn(session.mode === "dun" && session.back !== undefined ? "下一題" : nextName(), "next", "primary") : '<span class="muted">選擇答案即提交</span>'}</div>`;
 }
 // 出處與詳解：作答後與珍藏清單共用
 function explain(q) {
@@ -338,7 +338,7 @@ function shop() {
   return panel(`<div class="page-head"><h2>坊市</h2>${btn("看我的道具", "cave:bag")}</div><h3>靈石 ${(s.wallet || 0).toLocaleString()}</h3><p class="muted">首次答對一題得 ${C.stones.first} 靈石，之後每次答對得 ${C.stones.again}；渡劫、秘境通關另有獎勵。</p><div class="goods">${Object.entries(Core.items).filter(([, it]) => !it.craft).map(([k, it]) => `<div class="good"><b>${it.name}</b><span class="muted">${it.text}</span><span>持有 ${b[k] || 0}</span><div class="row">${btn(it.price + " 靈石購買", "buy:" + k, "")}${(k === "heart" || k === "qi") && b[k] > 0 ? btn("服用", "use:" + k) : ""}${k === "merit" && b[k] > 0 && s.sect?.id && s.merit !== s.sect.id ? btn("使用", "use:merit") : ""}${(k === "dew" || k === "ember") && b[k] > 0 ? btn("去職業頁用", "go:job") : ""}</div></div>`).join("")}</div>${buff.heart || buff.qi || s.merit && s.merit === s.sect?.id ? `<p class="notice">${buff.heart ? "護心丹生效中。" : ""}${buff.qi ? "聚靈丹剩 " + buff.qi + " 次。" : ""}${s.merit && s.merit === s.sect?.id ? "同門帖生效中：下次宗門任務 +" + Core.BOOST.merit + " 貢獻。" : ""}</p>` : ""}`);
 }
 // 介子空間（洞府的道具欄）：每種道具有幾個，點一下看用途
-const BAG_HOW = { eye: "作答時使用。", shift: "作答時使用。", heart: "可在這裡服用，或作答時使用。", qi: "可在這裡服用，或作答時使用。", dew: "到職業頁，對一株生長中的靈植使用。", ember: "到職業頁，投入丹爐。", merit: "可在這裡使用，要先拜入宗門。", compass: "秘境作答前使用。退回的題目不算答錯；面對守關大妖時不能用。", stormgem: "渡劫作答時使用。", ward: "渡劫時自動使用；坊市不賣，由符籙師畫成。" };
+const BAG_HOW = { eye: "作答時使用。", shift: "作答時使用。", heart: "可在這裡服用，或作答時使用。", qi: "可在這裡服用，或作答時使用。", dew: "到職業頁，對一株生長中的靈植使用。", ember: "到職業頁，投入丹爐。", merit: "可在這裡使用，要先拜入宗門。", compass: "秘境作答前使用。退回的題目不算答錯；面對守關大妖時不能用。", stormgem: "渡劫作答時使用。", aid: "作答時按「向道友求助」使用。平常修煉求助不用符。", ward: "渡劫時自動使用；坊市不賣，由符籙師畫成。" };
 let bagPick = "";
 function bagPanel() {
   const b = Core.bag(s), it = Core.items[bagPick], n = b[bagPick] || 0;
@@ -941,6 +941,90 @@ const uiSave = () => { try { localStorage.setItem("sf-ui", JSON.stringify(UI)); 
 const bubbleOn = () => UI.bubble !== false;          // 預設開啟（使用者 2027-01-01 決定）
 const dotOn = () => UI.dot === true;                 // 紅點預設關閉
 let bubbleOpen = false;
+// ── 向道友求助：把題目傳給好友，對方選答案並留言；不影響對方的作答紀錄 ──
+let ask = { qid: "", open: false, to: [], text: "", busy: false }, help = null;
+const askLocked = () => Core.ASK_LOCK.includes(session?.mode);
+const askFree = (q) => !askLocked() || !!session.meta?.aid?.includes(q.id);   // 這題已用過求援符
+const askMine = (id) => dmState?.asks?.mine?.find((x) => x.qid === id);
+function askBox(q) {
+  const sent = askMine(q.id), n = Core.bag(s).aid, free = askFree(q), open = ask.open && ask.qid === q.id;
+  const got = sent ? `<div class="ask-got"><b>${sent.replies.length ? "道友的看法" : "已向道友求助"}</b>${sent.replies.map((r) => `<p><b class="user-text">${E(r.name)}</b>：<span class="user-text">${E(r.text)}</span></p>`).join("")}${sent.replies.length < sent.names.length ? `<p class="muted">等 ${sent.names.filter((x) => !sent.replies.some((r) => r.name === x)).map((x) => `<span class="user-text">${E(x)}</span>`).join("、") || "道友"} 回覆${!session.mode || session.mode === "job" ? "，可以先寫別題，之後從傳音的「私訊」回來" : ""}。</p>${btn("看有沒有回覆", "askcheck")}` : ""}</div>` : "";
+  if (!open) return got + (free || n ? `<div class="row tools-row">${btn((sent ? "再問其他道友" : "向道友求助") + (free ? "" : `（求援符 ×${n}）`), "askopen")}</div>` : sent ? "" : `<p class="muted ask-tip">${modeName()}中要有求援符才能向道友求助，坊市可買，符籙師也能畫。</p>`);
+  const fs = friendsState?.friends;
+  if (!fs) return got + '<div class="ask-form"><p class="muted">讀取好友中…（離線時無法求助）</p>' + btn("取消", "askopen") + "</div>";
+  if (!fs.length) return got + '<div class="ask-form"><p>還沒有好友。到洞府的「好友」用道友碼加好友，或在神道榜按「加好友」。</p>' + btn("知道了", "askopen") + "</div>";
+  return got + `<div class="ask-form"><b>要問誰？（最多 5 位）</b><div class="chips">${fs.map((x) => btn(`<span class="user-text">${E(x.name)}</span>`, "askto:" + x.code, ask.to.includes(x.code) ? "active" : "")).join("")}</div><input id="asktext" type="text" maxlength="100" placeholder="哪裡不懂？（可不填）" value="${E(ask.text)}" aria-label="哪裡不懂"><div class="row">${btn("取消", "askopen")}${btn(free ? "送出求助" : "用一張求援符送出", "asksend", "primary")}</div></div>`;
+}
+function askRefresh() {
+  const el = page === "quiz" && document.querySelector("#askbox"), q = session?.items[session.i];
+  if (!el || !q || document.activeElement?.id === "asktext") return;
+  const text = document.querySelector("#asktext");
+  if (text) ask.text = text.value;
+  el.innerHTML = askBox(q);
+}
+async function askSend() {
+  const q = session?.items[session.i], run = session;
+  if (!q || session.result || ask.busy) return;
+  ask.text = document.querySelector("#asktext")?.value.trim() || "";
+  if (!ask.to.length) return toast("先選要問的道友");
+  const free = askFree(q);
+  if (!free && !(Core.bag(s).aid > 0)) return toast("沒有求援符");
+  ask.busy = true;
+  let d;
+  try { d = await dmFetch("", { action: "ask", codes: ask.to, qid: q.id, text: ask.text }); }
+  catch (e) { return toast(e.data?.error === "slow" ? "傳太快了，稍等一下" : e.data?.error === "notfriend" ? "對方已不是好友" : "送不出去，求援符沒有消耗"); }
+  finally { ask.busy = false; }
+  // 伺服器收下、而且真的有傳出去才消耗
+  if (d.sent?.length && !free && session === run && Core.apply.use(s, { item: "aid" })) {
+    (run.meta.aid ||= []).push(q.id);
+    save("use", { item: "aid" });
+  }
+  ask = { qid: "", open: false, to: [], text: "", busy: false };
+  document.activeElement?.blur?.();
+  toast(d.sent?.length ? "已傳給 " + d.sent.join("、") : "今天已經問過這位道友這一題");
+  await dmSync();
+  askRefresh();
+}
+// 幫忙頁：選好才看得到正解與詳解，不計入自己的紀錄
+function helpFind(id) {
+  const x = dmState?.asks?.incoming?.find((m) => m.id === id);
+  if (x) return { ...x };
+  const m = dmThread?.messages?.find((y) => y.id === id && y.kind === "ask" && !y.mine);
+  return m && { id, qid: m.qid, text: m.text, done: m.done, name: dmThread.peer.name, code: dmThread.peer.code };
+}
+function helpPage() {
+  if (!help) return chuan();
+  const q = bankMap.get(help.qid), on = help.pick !== undefined, head = `<div class="page-head"><h2><span class="user-text">${E(help.name)}</span> 向你求助</h2>${btn("← 私訊", "dmback:" + help.code)}</div><p class="user-text">「${E(help.text)}」</p>`;
+  if (!q) return panel(head + '<p class="notice">你的題庫裡沒有這一題，重新整理遊戲後再試。</p>');
+  return panel(`${head}<p class="muted">${E(q.src)} · ${E(cats[q.c])}</p><div class="question">${E(q.q)}</div>${(q.f || []).map((p, i) => `<button class="fig" data-action="zoom:${i}"><img data-plate="${E(p)}" alt="考題附圖 ${i + 1}" loading="lazy">點擊放大</button>`).join("")}${q.o.map((o, i) => `<button class="option ${on && i === q.a ? "right" : on && i === help.pick ? "bad" : ""}" data-action="helppick:${i}" ${on ? "disabled" : ""}>${letter(i)}. ${E(o)}${on && i === q.a ? " ✓ 正解" : on && i === help.pick ? " 你選的" : ""}</button>`).join("")}<p class="muted">${on ? "你的選擇會一起傳給對方。" : "先選你認為的答案，再看正解與詳解。不影響你自己的紀錄與靈氣。"}</p>`) + (on ? panel(`${help.done ? '<p class="notice">這題已經回覆過了。</p>' : `<div class="label">跟對方說說怎麼想</div><textarea id="helptext" class="note" maxlength="300" rows="3" placeholder="例如：關鍵在於…（可不填）"></textarea>${btn("傳給 " + E(help.name), "helpsend", "primary full")}`}${explain(q)}`) : "");
+}
+async function helpSend() {
+  if (!help || help.pick === undefined || help.busy) return;
+  help.busy = true;
+  const { code } = help;
+  try { await dmFetch("", { action: "help", id: help.id, pick: help.pick, text: document.querySelector("#helptext")?.value.trim() || "" }); toast("已傳給對方，謝謝你幫忙"); }
+  catch (e) { help.busy = false; if (e.data?.error !== "done") return toast(e.status === 404 ? "對方已收回求助，或已不是好友" : "傳送失敗，請稍後再試"); toast("這題已經回覆過了"); }
+  help = null;
+  dmFocus(code);
+}
+// 從私訊回到求助的題目：接在目前的修煉裡，不洗掉進行中的秘境或閉關
+function askGo(id) {
+  const q = bankMap.get(id);
+  if (!q) return;
+  const at = resumable() ? session.items.findIndex((x) => x.id === id) : -1;
+  if (at >= 0 && (at === session.i || !session.mode || session.mode === "ret" || session.mode === "job")) { if (at !== session.i) view(at); }
+  else if (resumable() && session.mode) return toast("先完成目前的" + modeName());
+  else if (resumable()) { session.items.splice(session.i, 0, q); view(session.i); }
+  else session = { items: [q], i: 0, result: null };
+  save("next");
+  go("quiz");
+}
+function askLists() {
+  const a = dmState?.asks, short = (q) => E(q.q.slice(0, 60)) + (q.q.length > 60 ? "…" : "");
+  const inc = (a?.incoming || []).filter((x) => bankMap.has(x.qid)).map((x) => `<div class="ask-row"><div><b class="user-text">${E(x.name)}</b><p class="muted">${short(bankMap.get(x.qid))}</p></div>${btn("幫忙", "helpopen:" + x.id, "primary")}</div>`).join("");
+  const mine = (a?.mine || []).filter((x) => bankMap.has(x.qid) && !(Date.parse(s.records[x.qid]?.last || 0) > x.created)).map((x) => `<div class="ask-row"><div><b>${x.replies.length ? x.replies.length + " 位道友回覆了" : "等待回覆"}</b><p class="muted">${short(bankMap.get(x.qid))}</p></div>${btn("去作答", "askgo:" + x.qid)}</div>`).join("");
+  return (inc ? `<div class="ask-list"><div class="label">道友求助</div>${inc}</div>` : "") + (mine ? `<div class="ask-list"><div class="label">我的求助</div>${mine}</div>` : "");
+}
 function newsUnread(ch) {
   const seen = UI.seen || 0;
   const dm = typeof dmState !== "undefined" && dmState && (!ch || ch === "friend") ? dmState.threads.filter((x) => x.last && !x.last.mine && x.last.created > (UI.dmSeen?.[x.code] || 0)).length : 0;
@@ -1050,7 +1134,7 @@ async function dmFetch(q = "", body) {
 async function dmSync() {
   try { dmState = await dmFetch(); if (UI.dmWith) dmThread = await dmFetch("?with=" + encodeURIComponent(UI.dmWith)); } catch {}
   if (UI.dmWith && dmThread?.messages?.length) { (UI.dmSeen ||= {})[UI.dmWith] = dmThread.messages.at(-1).created; uiSave(); }
-  if (page === "chuan") render(); else bubbleRender();
+  if (page === "chuan") render(); else { bubbleRender(); askRefresh(); }
 }
 async function dmOpen(code) {
   UI.tab = "friend"; UI.dmWith = code || ""; uiSave();
@@ -1069,11 +1153,11 @@ function dmPanel() {
   if (UI.dmWith) {
     const t = dmThread;
     if (!t) return '<p class="muted ch-empty">讀取中…</p>';
-    const msgs = t.messages.map((m) => `<div class="dm-msg${m.mine ? " mine" : ""}"><p class="user-text">${E(m.text)}</p><span class="muted">${ago(m.created)}${m.mine ? ` · <button type="button" class="link" data-action="dmdel:${m.id}">${delPending === "dm" + m.id ? "確定收回" : "收回"}</button>` : ""}</span></div>`).join("");
+    const msgs = t.messages.map((m) => `<div class="dm-msg${m.mine ? " mine" : ""}">${m.kind && bankMap.has(m.qid) ? `<small class="muted">${m.kind === "ask" ? "求助" : "回覆"} · ${E(bankMap.get(m.qid).src)}</small>` : ""}<p class="user-text">${E(m.text)}</p>${m.kind === "ask" && !m.mine ? (m.done ? '<small class="muted">已幫忙</small>' : btn("看題目幫忙", "helpopen:" + m.id, "primary")) : ""}<span class="muted">${ago(m.created)}${m.mine ? ` · <button type="button" class="link" data-action="dmdel:${m.id}">${delPending === "dm" + m.id ? "確定收回" : "收回"}</button>` : ""}</span></div>`).join("");
     return `<div class="dm-head">${btn("‹ 好友", "dmopen:")}<b class="user-text">${E(t.peer.name)}</b></div><div class="dm-msgs">${msgs || '<p class="muted ch-empty">還沒有訊息，打聲招呼吧。</p>'}</div><div class="row ch-say"><input id="dm-text" type="text" maxlength="300" placeholder="私訊 ${E(t.peer.name)}…">${btn("傳送", "dmsend", "primary")}</div>`;
   }
   const list = (dmState?.threads || []).map((x) => { const unread = x.last && !x.last.mine && x.last.created > (UI.dmSeen?.[x.code] || 0); return `<button type="button" class="dm-row${unread ? " unread" : ""}" data-action="dmopen:${E(x.code)}"><b class="user-text">${E(x.name)}</b><span class="muted user-text">${x.last ? (x.last.mine ? "你：" : "") + E(x.last.text.slice(0, 40)) : "還沒有訊息"}</span>${unread ? "<i></i>" : ""}</button>`; }).join("");
-  return list ? `<div class="dm-list">${list}</div>` : '<p class="muted ch-empty">還沒有好友。到洞府的「好友」用道友碼加好友，或在神道榜按「加好友」。</p>';
+  return list ? askLists() + `<div class="dm-list">${list}</div>` : '<p class="muted ch-empty">還沒有好友。到洞府的「好友」用道友碼加好友，或在神道榜按「加好友」。</p>';
 }
 const tabOf = () => (UI.tab in CH ? UI.tab : "world");
 function channelTabs() {
@@ -1330,8 +1414,8 @@ function render() {
   }
   invExpire();
   document.body.classList?.toggle("invaded", page === "quiz" && session?.mode === "inv");
-  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, shop, peak, dun: dungeons, end, mind, xinfa: manuals, sect, feats, gear, board, chuan, job: jobPage }[page] || home)();
-  document.querySelectorAll("nav button, .tools [data-page]").forEach((b) => b.classList.toggle("active", b.dataset.page === ({ filter: "home", dun: "home", job: "home", end: "home", sect: "peak", board: "peak", shop: "peak", mind: "stats", xinfa: "stats", feats: "save" }[page] || page)));
+  app.innerHTML = ({ home, filter: filters, quiz, stats, save: settings, shop, peak, help: helpPage, dun: dungeons, end, mind, xinfa: manuals, sect, feats, gear, board, chuan, job: jobPage }[page] || home)();
+  document.querySelectorAll("nav button, .tools [data-page]").forEach((b) => b.classList.toggle("active", b.dataset.page === ({ filter: "home", dun: "home", job: "home", end: "home", sect: "peak", board: "peak", shop: "peak", mind: "stats", xinfa: "stats", help: "chuan", feats: "save" }[page] || page)));
   document.querySelector("#nav").hidden = page === "quiz";
   bubbleRender();
   updatePage();
@@ -1469,6 +1553,32 @@ document.addEventListener("click", (e) => {
     bubbleOpen = true;   // 聊天縮成懸浮球，回到剛才那一頁
     go(lastPage);
     if (bubbleHidden()) toast("閉關與古戰場中不顯示懸浮球，離開後就會出現");
+  } else if (a === "askopen") {
+    const q = session?.items[session.i];
+    if (!q) return;
+    ask = { qid: q.id, open: !(ask.open && ask.qid === q.id), to: [], text: "", busy: false };
+    document.activeElement?.blur?.();
+    askRefresh();
+    if (ask.open) friendsSync().then(askRefresh);
+  } else if (a === "askto") {
+    if (!ask.to.includes(v) && ask.to.length >= 5) return toast("一次最多問 5 位");
+    ask.to = toggle(ask.to, v);
+    askRefresh();
+  } else if (a === "asksend") {
+    askSend();
+  } else if (a === "askcheck") {
+    dmSync().then(() => toast(askMine(session?.items[session.i]?.id)?.replies.length ? "道友回覆了" : "還沒有新的回覆"));
+  } else if (a === "askgo") {
+    askGo(v);
+  } else if (a === "helpopen") {
+    help = helpFind(+v) || null;
+    if (help) { bubbleOpen = false; go("help"); } else toast("對方已收回這則求助");
+  } else if (a === "helppick") {
+    if (help && help.pick === undefined) { help.pick = +v; render(); document.querySelector(".option.right")?.scrollIntoView({ block: "center" }); }
+  } else if (a === "helpsend") {
+    helpSend();
+  } else if (a === "dmback") {
+    dmFocus(v);
   } else if (a === "numclear") {
     f.from = f.to = "";
     render();
@@ -1964,7 +2074,7 @@ async function sync(poll = false) {
   }
 }
 function captureForm() {
-  if (document.activeElement?.matches?.("textarea.note, .found input, .jobform input, #kw, #kwname")) return true;
+  if (document.activeElement?.matches?.("textarea.note, .found input, .jobform input, #kw, #kwname, #asktext, #helptext")) return true;
   if (page === "save" && $("#name") && (document.activeElement === $("#name") || $("#name").value !== s.profile.name || $("#root").value !== s.profile.root)) return true;
   return false;
 }

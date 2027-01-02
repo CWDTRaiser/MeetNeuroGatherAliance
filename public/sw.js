@@ -22,7 +22,7 @@ async function wake() {
       const d = r.ok ? await r.json() : {}, x = d.latest || null, dm = d.dm;
       // 私訊比較新就顯示私訊
       if (dm && typeof dm.code === "string" && /^[2-9A-Z]{6}$/.test(dm.code) && (!x || dm.created >= x.created)) {
-        return self.registration.showNotification("💬 " + String(dm.name || "道友").slice(0, 32), { body: String(dm.text || "").slice(0, 120), tag: "dm-" + dm.code, renotify: true, icon: "/mark-192.png", badge: "/favicon.svg", data: { url: "/?dm=" + dm.code, dm: dm.code }, actions: [{ action: "reply", title: "💬 回覆" }] });
+        return self.registration.showNotification(dm.kind === "ask" ? "🆘 " + String(dm.name || "道友").slice(0, 32) + " 向你求助" : dm.kind === "help" ? "💡 " + String(dm.name || "道友").slice(0, 32) + " 幫你看題了" : "💬 " + String(dm.name || "道友").slice(0, 32), { body: String(dm.text || "").slice(0, 120), tag: "dm-" + dm.code, renotify: true, icon: "/mark-192.png", badge: "/favicon.svg", data: { url: "/?dm=" + dm.code, dm: dm.code }, actions: [{ action: "reply", title: "💬 回覆" }] });
       }
       if (x && typeof x.id === "string" && /^news-[a-z0-9-]{1,40}$/.test(x.id) && x.kind === "msg") {
         // 站主傳音：通知上可直接按讚或點回覆

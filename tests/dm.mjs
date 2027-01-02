@@ -44,6 +44,28 @@ const mid = t.messages[0].id, bid = t.messages[1].id;
 assert.equal((await dm('a', {action: 'delete', id: bid})).status, 403);
 assert.equal((await dm('a', {action: 'delete', id: mid})).status, 200);
 assert.equal((await j(dm('b', null, '?with=' + code.a))).messages.length, 1);
+// 題目求助：只傳好友、同題不重複、只有收件人能幫忙且一次、雙方看到結果、推播
+{
+  clock += 120e3; out.length = 0;
+  assert.equal((await dm('a', {action: 'ask', codes: [code.c], qid: 'b115A3'})).status, 404);
+  assert.equal((await dm('a', {action: 'ask', codes: [code.b], qid: '<x>'})).status, 400);
+  assert.deepEqual((await j(dm('a', {action: 'ask', codes: [code.b, code.c], qid: 'b115A3', text: '為什麼不是 <C>'}))).sent, ['青雲子']);
+  assert.deepEqual(out, ['https://fcm.googleapis.com/fcm/send/b']);
+  assert.deepEqual((await j(dm('a', {action: 'ask', codes: [code.b], qid: 'b115A3'}))).sent, []);
+  const inc = (await j(dm('b'))).asks.incoming;
+  assert.deepEqual([inc.length, inc[0].name, inc[0].qid, inc[0].text], [1, '白鶴', 'b115A3', '為什麼不是 C']);
+  assert.equal((await j(news('b', null, '?wake=1'))).dm.kind, 'ask');
+  for (const u of ['a', 'c']) assert.equal((await dm(u, {action: 'help', id: inc[0].id, pick: 1})).status, 404);
+  assert.equal((await dm('b', {action: 'help', id: inc[0].id, pick: 77})).status, 400);
+  clock += 1000;
+  assert.equal((await dm('b', {action: 'help', id: inc[0].id, pick: 1, text: '看影像'})).status, 200);
+  assert.equal((await dm('b', {action: 'help', id: inc[0].id, pick: 2})).status, 409);
+  const mine = (await j(dm('a'))).asks.mine;
+  assert.deepEqual([mine.length, mine[0].names, mine[0].replies.map((r) => [r.name, r.pick, r.text])], [1, ['青雲子'], [['青雲子', 1, '我選 B。看影像']]]);
+  assert.equal((await j(dm('b'))).asks.incoming.length, 0);
+  const th = await j(dm('b', null, '?with=' + code.a));
+  assert.deepEqual(th.messages.slice(-2).map((m) => [m.kind, m.qid, m.done]), [['ask', 'b115A3', true], ['help', 'b115A3', false]]);
+}
 // 解除好友後不能再傳
 await fr('a', {action: 'remove', code: code.b});
 assert.equal((await dm('b', {code: code.a, text: '在嗎'})).status, 404);

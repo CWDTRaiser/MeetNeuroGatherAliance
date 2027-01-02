@@ -31,8 +31,10 @@ const Core = (() => {
     merit: { name: '同門帖', price: 50, text: '下次完成宗門任務多得 15 貢獻，限目前宗門、不能疊加' },
     compass: { name: '探幽盤', price: 60, text: '秘境遇到不會的題目，作答前可退回分歧，改走另一道門，每場一次' },
     stormgem: { name: '引雷晶', price: 80, text: '渡劫中使用：下一題答對多得 40 靈氣，答錯失效，每場一次' },
+    aid: { name: '求援符', price: 60, text: '閉關、秘境、渡劫或禦獸時，可把眼前這題傳給道友求助，每題一張' },
   };
   const BOOST = { dew: 5, ember: 8, merit: 15, storm: 40 };
+  const ASK_LOCK = ['ret', 'dun', 'trib', 'inv'];   // 這些模式裡向道友求助要用求援符
   const drops = ['eye', 'shift', 'heart', 'qi'];   // 秘境寶箱、異獸戰利品只掉這四種
 
   // ── 職業：選一個工坊答題，答對推進該工坊；答錯不退進度 ──
@@ -46,7 +48,7 @@ const Core = (() => {
     lv: [0, 30, 100, 250, 500, 1000],            // 職業經驗（答對題數）門檻：Lv.1–6
     grow: [20, 50, 100], plots: 3,               // 靈植所需答對題數；靈田最多 3 格（Lv.1 兩格、Lv.2 起三格）
     pills: { qi: 30, heart: 40, ember: 35 }, fail: 15,      // 丹方所需答對題數；炸爐安慰 15 靈石
-    fu: { shift: 25, eye: 25, ward: 60, merit: 40 },
+    fu: { shift: 25, eye: 25, ward: 60, merit: 40, aid: 40 },
     cast: { compass: 50, stormgem: 70 },          // 鑄器也能鑄的道具（耗鍛造）        // 畫符所需符力
     relics: { jade: { name: '玉佩', cost: 30, price: 50 }, bell: { name: '清心鈴', cost: 50, price: 90 }, mirror: { name: '照妖鏡', cost: 80, price: 150 }, sword: { name: '青鋒劍', cost: 120, price: 240 } },
     icons: 12, vouchers: 100,
@@ -603,6 +605,6 @@ const Core = (() => {
     clear(s, { id }) { if (!duns.some(d => d.id === id)) return false; (s.clears ||= {})[id] = (s.clears[id] || 0) + 1; return true; },
   };
 
-  return { kwTest, TOPIC, validTopic, dunFork, xpCap, xpRoom, rightCount, rankNeeds, sectTitle, BOOST, JOBS, JOB, jobs, jobLv, plotsOpen, danRate, relicPrice, drops, qnum, stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
+  return { ASK_LOCK, kwTest, TOPIC, validTopic, dunFork, xpCap, xpRoom, rightCount, rankNeeds, sectTitle, BOOST, JOBS, JOB, jobs, jobLv, plotsOpen, danRate, relicPrice, drops, qnum, stage, CHEER, INVADE, invReward, SHIELD, shielded, invasionPick, sectInfo, validCustom, achievements, SECTS, RANKS, POSTS, DAILY, SIGN, useBank, dayStats, sectTasks, progress, contribOf, signStreak, C, cats, items, duns, DUN, day, add, fresh, due, total, xp, bag, buffs, retreatLevel, retreatCount, answer, filter, order, tribulation, dunPool, rollDoors, merge, apply };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
