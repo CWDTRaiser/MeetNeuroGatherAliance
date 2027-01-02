@@ -338,7 +338,7 @@ function shop() {
   return panel(`<div class="page-head"><h2>坊市</h2>${btn("看我的道具", "cave:bag")}</div><h3>靈石 ${(s.wallet || 0).toLocaleString()}</h3><p class="muted">首次答對一題得 ${C.stones.first} 靈石，之後每次答對得 ${C.stones.again}；渡劫、秘境通關另有獎勵。</p><div class="goods">${Object.entries(Core.items).filter(([, it]) => !it.craft).map(([k, it]) => `<div class="good"><b>${it.name}</b><span class="muted">${it.text}</span><span>持有 ${b[k] || 0}</span><div class="row">${btn(it.price + " 靈石購買", "buy:" + k, "")}${(k === "heart" || k === "qi") && b[k] > 0 ? btn("服用", "use:" + k) : ""}${k === "merit" && b[k] > 0 && s.sect?.id && s.merit !== s.sect.id ? btn("使用", "use:merit") : ""}${(k === "dew" || k === "ember") && b[k] > 0 ? btn("去職業頁用", "go:job") : ""}</div></div>`).join("")}</div>${buff.heart || buff.qi || s.merit && s.merit === s.sect?.id ? `<p class="notice">${buff.heart ? "護心丹生效中。" : ""}${buff.qi ? "聚靈丹剩 " + buff.qi + " 次。" : ""}${s.merit && s.merit === s.sect?.id ? "同門帖生效中：下次宗門任務 +" + Core.BOOST.merit + " 貢獻。" : ""}</p>` : ""}`);
 }
 // 介子空間（洞府的道具欄）：每種道具有幾個，點一下看用途
-const BAG_HOW = { eye: "作答時使用。", shift: "作答時使用。", heart: "可在這裡服用，或作答時使用。", qi: "可在這裡服用，或作答時使用。", dew: "到職業頁，對一株生長中的靈植使用。", ember: "到職業頁，投入丹爐。", merit: "可在這裡使用，要先拜入宗門。", compass: "秘境作答前使用。退回的題目不算答錯；面對守關大妖時不能用。", stormgem: "渡劫作答時使用。", aid: "作答時按「向道友求助」使用。平常修煉求助不用符。", ward: "渡劫時自動使用；坊市不賣，由符籙師畫成。" };
+const BAG_HOW = { eye: "作答時使用。", shift: "作答時使用。", heart: "可在這裡服用，或作答時使用。", qi: "可在這裡服用，或作答時使用。", dew: "到職業頁，對一株生長中的靈植使用。", ember: "到職業頁，投入丹爐。", merit: "可在這裡使用，要先拜入宗門。", compass: "秘境作答前使用。退回的題目不算答錯；面對守關大妖時不能用。", stormgem: "渡劫作答時使用。", aid: "在閉關或秘境作答時按「向道友求助」使用。其他時候求助不用符。", ward: "渡劫時自動使用；坊市不賣，由符籙師畫成。" };
 let bagPick = "";
 function bagPanel() {
   const b = Core.bag(s), it = Core.items[bagPick], n = b[bagPick] || 0;
@@ -795,8 +795,8 @@ async function newsSync() {
     newsState = d;
     for (const lv of d.posted || []) if (Core.apply.posted(s, { level: lv })) save("posted", { level: lv });
     for (const x of d.items || []) {
-      if (x.kind !== "msg" && x.mine && Core.apply.cheered(s, { id: x.id, n: x.cheers })) { save("cheered", { id: x.id, n: x.cheers }); toast(`${x.cheers} 位道友恭喜你`); }
-      if (x.kind !== "msg" && !x.mine && x.cheered && !s.cheer?.gave?.[x.id]) { const at = Date.now(); if (Core.apply.cheer(s, { id: x.id, at })) save("cheer", { id: x.id, at }); }   // 在通知上按的恭喜
+      if (isRealm(x) && x.mine && Core.apply.cheered(s, { id: x.id, n: x.cheers })) { save("cheered", { id: x.id, n: x.cheers }); toast(`${x.cheers} 位道友恭喜你`); }
+      if (isRealm(x) && !x.mine && x.cheered && !s.cheer?.gave?.[x.id]) { const at = Date.now(); if (Core.apply.cheer(s, { id: x.id, at })) save("cheer", { id: x.id, at }); }   // 在通知上按的恭喜
     }
     dmSync();
     if (d.enabled && !newsAuto && globalThis.Notification?.permission === "granted") { newsAuto = true; newsTurn(true, true); }   // 預設開啟：已授權通知就自動登記這台裝置
@@ -823,6 +823,8 @@ async function newsCheer(id) {
 }
 async function newsFocus(id, reply) {
   await newsSync();
+  const x = id && newsState?.items?.find((y) => y.id === id);
+  if (x) { UI.tab = x.channel === "link" || x.kind === "ask" && x.mine ? "friend" : x.channel || "world"; UI.dmWith = ""; }
   go("chuan");
   if (!id) return;
   setTimeout(() => { document.querySelector("#n-" + CSS.escape(id))?.scrollIntoView({ block: "center" }); if (reply) document.querySelector("#r-" + CSS.escape(id))?.focus(); }, 300);
@@ -945,15 +947,32 @@ let bubbleOpen = false;
 let ask = { qid: "", open: false, to: [], text: "", busy: false }, help = null;
 const askLocked = () => Core.ASK_LOCK.includes(session?.mode);
 const askFree = (q) => !askLocked() || !!session.meta?.aid?.includes(q.id);   // 這題已用過求援符
-const askMine = (id) => dmState?.asks?.mine?.find((x) => x.qid === id);
+const ASK_CH = { world: "世界頻", sect: "宗門頻", link: "分享連結" };
+const isRealm = (x) => (x.kind || "realm") === "realm";
+// 我的求助：私訊與傳音頻道、分享連結合在一起看
+function askAll() {
+  const all = new Map(), put = (qid, created, names, replies) => { const x = all.get(qid) || { qid, created, names: [], replies: [] }; x.created = Math.max(x.created, created); x.names.push(...names); x.replies.push(...replies); all.set(qid, x); };
+  for (const x of dmState?.asks?.mine || []) put(x.qid, x.created, x.names, x.replies);
+  for (const x of newsState?.items || []) if (x.kind === "ask" && x.mine) put(x.qid, x.created, [ASK_CH[x.channel] || ""], x.replies || []);
+  return [...all.values()].map((x) => ({ ...x, names: [...new Set(x.names)], replies: x.replies.sort((a, b) => a.created - b.created) })).sort((a, b) => b.created - a.created);
+}
+const askMine = (id) => askAll().find((x) => x.qid === id);
 function askBox(q) {
-  const sent = askMine(q.id), n = Core.bag(s).aid, free = askFree(q), open = ask.open && ask.qid === q.id;
-  const got = sent ? `<div class="ask-got"><b>${sent.replies.length ? "道友的看法" : "已向道友求助"}</b>${sent.replies.map((r) => `<p><b class="user-text">${E(r.name)}</b>：<span class="user-text">${E(r.text)}</span></p>`).join("")}${sent.replies.length < sent.names.length ? `<p class="muted">等 ${sent.names.filter((x) => !sent.replies.some((r) => r.name === x)).map((x) => `<span class="user-text">${E(x)}</span>`).join("、") || "道友"} 回覆${!session.mode || session.mode === "job" ? "，可以先寫別題，之後從傳音的「私訊」回來" : ""}。</p>${btn("看有沒有回覆", "askcheck")}` : ""}</div>` : "";
-  if (!open) return got + (free || n ? `<div class="row tools-row">${btn((sent ? "再問其他道友" : "向道友求助") + (free ? "" : `（求援符 ×${n}）`), "askopen")}</div>` : sent ? "" : `<p class="muted ask-tip">${modeName()}中要有求援符才能向道友求助，坊市可買，符籙師也能畫。</p>`);
-  const fs = friendsState?.friends;
-  if (!fs) return got + '<div class="ask-form"><p class="muted">讀取好友中…（離線時無法求助）</p>' + btn("取消", "askopen") + "</div>";
-  if (!fs.length) return got + '<div class="ask-form"><p>還沒有好友。到洞府的「好友」用道友碼加好友，或在神道榜按「加好友」。</p>' + btn("知道了", "askopen") + "</div>";
-  return got + `<div class="ask-form"><b>要問誰？（最多 5 位）</b><div class="chips">${fs.map((x) => btn(`<span class="user-text">${E(x.name)}</span>`, "askto:" + x.code, ask.to.includes(x.code) ? "active" : "")).join("")}</div><input id="asktext" type="text" maxlength="100" placeholder="哪裡不懂？（可不填）" value="${E(ask.text)}" aria-label="哪裡不懂"><div class="row">${btn("取消", "askopen")}${btn(free ? "送出求助" : "用一張求援符送出", "asksend", "primary")}</div></div>`;
+  const sent = askMine(q.id), n = Core.bag(s).aid, free = askFree(q), open = ask.open && ask.qid === q.id, pay = free ? "" : `（用一張求援符）`;
+  const got = sent ? `<div class="ask-got"><b>${sent.replies.length ? "道友的看法" : "已傳到 " + sent.names.map((x) => `<span class="user-text">${E(x)}</span>`).join("、")}</b>${sent.replies.map((r) => `<p><b class="user-text">${E(r.name)}</b>：<span class="user-text">${E(r.text)}</span></p>`).join("")}${sent.replies.length ? "" : `<p class="muted">還沒有回覆${!session.mode || session.mode === "job" ? "，可以先寫別題，之後從傳音的「私訊」回來" : ""}。</p>`}${btn("看有沒有新回覆", "askcheck")}</div>` : "";
+  const share = ask.share?.qid === q.id ? sharePanel(ask.share) : "";
+  if (!open) return got + share + (free || n ? `<div class="row tools-row">${btn((sent ? "再問其他道友" : "向道友求助") + (free ? "" : `（求援符 ×${n}）`), "askopen")}</div>` : sent ? "" : `<p class="muted ask-tip">${modeName()}中與外界隔絕，要有求援符才能求助。坊市可買，符籙師也能畫。</p>`);
+  const fs = friendsState?.friends || [], chip = (k, name) => btn(name, "askto:" + k, ask.to.includes(k) ? "active" : "");
+  return got + `<div class="ask-form"><b>傳到哪裡？（可多選）</b><div class="chips">${chip("world", "世界頻")}${s.sect?.id ? chip("sect", "宗門頻") : ""}</div><small class="muted">私訊好友（最多 5 位）</small>${fs.length ? `<div class="chips">${fs.map((x) => chip(x.code, `<span class="user-text">${E(x.name)}</span>`)).join("")}</div>` : `<p class="muted">${friendsState ? "還沒有好友，可到洞府的「好友」加。" : "讀取好友中…"}</p>`}<input id="asktext" type="text" maxlength="100" placeholder="哪裡不懂？（可不填）" value="${E(ask.text)}" aria-label="哪裡不懂"><div class="row">${btn("取消", "askopen")}${btn("送出求助" + pay, "asksend", "primary")}</div><div class="ask-out"><span class="muted">或傳給遊戲外的朋友</span>${btn("分享到 LINE、Messenger…" + pay, "asklink", "full")}</div></div>`;
+}
+// 分享到遊戲外：附上題目文字，沒有帳號的人也能直接看題回覆；開連結可在遊戲裡作答回傳
+function shareText(q, text) {
+  const cut = (x, n) => { x = String(x).replace(/\s+/g, " ").trim(); return x.length > n ? x.slice(0, n) + "…" : x; };
+  return `【神峰問道錄】${text || "這題我不會，請幫我看看。"}\n\n${q.src}\n${cut(q.q, 700)}\n${q.o.map((o, i) => letter(i) + ". " + cut(o, 160)).join("\n")}${q.f?.length ? "\n（這題有附圖，請開連結看）" : ""}`;
+}
+function sharePanel(x) {
+  const full = x.text + "\n\n開連結幫忙作答：\n" + x.url;
+  return `<div class="ask-form share"><b>分享這一題</b><p class="muted">對方可以直接在聊天裡回你；也可以開連結，登入遊戲後作答，回覆會出現在這一題下面。</p><div class="row">${navigator.share ? btn("選擇 App 分享", "asknative", "primary") : ""}<a class="btn-link" href="https://line.me/R/share?text=${encodeURIComponent(full)}" target="_blank" rel="noopener noreferrer">LINE</a>${btn("複製文字與連結", "askcopy")}${btn("關閉", "askshut")}</div></div>`;
 }
 function askRefresh() {
   const el = page === "quiz" && document.querySelector("#askbox"), q = session?.items[session.i];
@@ -962,26 +981,59 @@ function askRefresh() {
   if (text) ask.text = text.value;
   el.innerHTML = askBox(q);
 }
-async function askSend() {
-  const q = session?.items[session.i], run = session;
-  if (!q || session.result || ask.busy) return;
-  ask.text = document.querySelector("#asktext")?.value.trim() || "";
-  if (!ask.to.length) return toast("先選要問的道友");
+// 確認能不能送：回傳目前題目與是否免費
+function askReady() {
+  const q = session?.items[session.i];
+  if (!q || session.result || ask.busy) return null;
+  ask.text = document.querySelector("#asktext")?.value.trim() || ask.text;
   const free = askFree(q);
-  if (!free && !(Core.bag(s).aid > 0)) return toast("沒有求援符");
+  if (!free && !(Core.bag(s).aid > 0)) { toast("沒有求援符"); return null; }
+  return { q, free, run: session };
+}
+// 伺服器收下、而且真的有傳出去才消耗求援符
+function askPaid({ q, free, run }) {
+  if (free || session !== run || !Core.apply.use(s, { item: "aid" })) return;
+  (run.meta.aid ||= []).push(q.id);
+  save("use", { item: "aid" });
+}
+const askFail = (e) => e?.data?.error === "slow" ? "傳太快了，稍等一下" : e?.data?.error === "notfriend" ? "對方已不是好友" : e?.data?.error === "nosect" ? "先拜入宗門" : "送不出去，請確認網路";
+async function askSend() {
+  const go = askReady();
+  if (!go) return;
+  if (!ask.to.length) return toast("先選要傳到哪裡");
   ask.busy = true;
-  let d;
-  try { d = await dmFetch("", { action: "ask", codes: ask.to, qid: q.id, text: ask.text }); }
-  catch (e) { return toast(e.data?.error === "slow" ? "傳太快了，稍等一下" : e.data?.error === "notfriend" ? "對方已不是好友" : "送不出去，求援符沒有消耗"); }
-  finally { ask.busy = false; }
-  // 伺服器收下、而且真的有傳出去才消耗
-  if (d.sent?.length && !free && session === run && Core.apply.use(s, { item: "aid" })) {
-    (run.meta.aid ||= []).push(q.id);
-    save("use", { item: "aid" });
+  const codes = ask.to.filter((x) => !ASK_CH[x]), sent = [];
+  let dup = 0, err = null;
+  try {
+    if (codes.length) { const d = await dmFetch("", { action: "ask", codes, qid: go.q.id, text: ask.text }); sent.push(...d.sent); dup += codes.length - d.sent.length; }
+  } catch (e) { err = e; }
+  for (const ch of ask.to.filter((x) => ASK_CH[x])) {
+    try { const d = await newsApi({ action: "ask", channel: ch, qid: go.q.id, text: ask.text, name: s.profile.name }); d.dup ? dup++ : sent.push(ASK_CH[ch]); } catch (e) { err = e; }
   }
+  ask.busy = false;
+  if (sent.length) askPaid(go);
+  if (!sent.length && !dup) return toast(askFail(err));
   ask = { qid: "", open: false, to: [], text: "", busy: false };
   document.activeElement?.blur?.();
-  toast(d.sent?.length ? "已傳給 " + d.sent.join("、") : "今天已經問過這位道友這一題");
+  toast(sent.length ? "已傳到 " + sent.join("、") + (err ? "；其他沒有送出" : "") : "今天已經在那裡問過這一題");
+  await askPull();
+}
+async function askLink() {
+  const go = askReady();
+  if (!go) return;
+  ask.busy = true;
+  let d;
+  try { d = await newsApi({ action: "ask", channel: "link", qid: go.q.id, text: ask.text, name: s.profile.name }); } catch (e) { return toast(askFail(e)); } finally { ask.busy = false; }
+  askPaid(go);   // 閉關、秘境裡就算連結是今天稍早建的，拿出來用也要一張符
+  // openExternalBrowser：讓 LINE 用手機的瀏覽器開，避免內建瀏覽器不能登入
+  ask = { qid: "", open: false, to: [], text: "", busy: false, share: { qid: go.q.id, text: shareText(go.q, ask.text), url: `${location.origin}/?help=${d.id}&openExternalBrowser=1` } };
+  document.activeElement?.blur?.();
+  askRefresh();
+  askPull();
+}
+// 取回私訊與傳音兩邊的回覆，不重跑整個同步
+async function askPull() {
+  try { newsState = await newsApi(); } catch {}
   await dmSync();
   askRefresh();
 }
@@ -994,18 +1046,27 @@ function helpFind(id) {
 }
 function helpPage() {
   if (!help) return chuan();
-  const q = bankMap.get(help.qid), on = help.pick !== undefined, head = `<div class="page-head"><h2><span class="user-text">${E(help.name)}</span> 向你求助</h2>${btn("← 私訊", "dmback:" + help.code)}</div><p class="user-text">「${E(help.text)}」</p>`;
+  const q = bankMap.get(help.qid), on = help.pick !== undefined, head = `<div class="page-head"><h2><span class="user-text">${E(help.name)}</span> 求助</h2>${help.code ? btn("← 私訊", "dmback:" + help.code) : btn("← 傳音", "go:chuan")}</div><p class="user-text">「${E(help.text)}」</p>`;
   if (!q) return panel(head + '<p class="notice">你的題庫裡沒有這一題，重新整理遊戲後再試。</p>');
-  return panel(`${head}<p class="muted">${E(q.src)} · ${E(cats[q.c])}</p><div class="question">${E(q.q)}</div>${(q.f || []).map((p, i) => `<button class="fig" data-action="zoom:${i}"><img data-plate="${E(p)}" alt="考題附圖 ${i + 1}" loading="lazy">點擊放大</button>`).join("")}${q.o.map((o, i) => `<button class="option ${on && i === q.a ? "right" : on && i === help.pick ? "bad" : ""}" data-action="helppick:${i}" ${on ? "disabled" : ""}>${letter(i)}. ${E(o)}${on && i === q.a ? " ✓ 正解" : on && i === help.pick ? " 你選的" : ""}</button>`).join("")}<p class="muted">${on ? "你的選擇會一起傳給對方。" : "先選你認為的答案，再看正解與詳解。不影響你自己的紀錄與靈氣。"}</p>`) + (on ? panel(`${help.done ? '<p class="notice">這題已經回覆過了。</p>' : `<div class="label">跟對方說說怎麼想</div><textarea id="helptext" class="note" maxlength="300" rows="3" placeholder="例如：關鍵在於…（可不填）"></textarea>${btn("傳給 " + E(help.name), "helpsend", "primary full")}`}${explain(q)}`) : "");
+  return panel(`${head}<p class="muted">${E(q.src)} · ${E(cats[q.c])}</p><div class="question">${E(q.q)}</div>${(q.f || []).map((p, i) => `<button class="fig" data-action="zoom:${i}"><img data-plate="${E(p)}" alt="考題附圖 ${i + 1}" loading="lazy">點擊放大</button>`).join("")}${q.o.map((o, i) => `<button class="option ${on && i === q.a ? "right" : on && i === help.pick ? "bad" : ""}" data-action="helppick:${i}" ${on ? "disabled" : ""}>${letter(i)}. ${E(o)}${on && i === q.a ? " ✓ 正解" : on && i === help.pick ? " 你選的" : ""}</button>`).join("")}<p class="muted">${on ? "你的選擇會一起傳給對方。" : "先選你認為的答案，再看正解與詳解。不影響你自己的紀錄與靈氣。"}</p>`) + (on ? panel(`${help.done ? '<p class="notice">這題已經回覆過了。</p>' : `<div class="label">跟對方說說怎麼想</div><textarea id="helptext" class="note" maxlength="300" rows="3" placeholder="例如：關鍵在於…（可不填）"></textarea>${btn("傳給 " + E(help.name), "helpsend", "primary full")}${help.channel === "link" ? btn("複製回覆，貼回聊天", "helpcopy", "full") : ""}`}${explain(q)}`) : "");
 }
 async function helpSend() {
   if (!help || help.pick === undefined || help.busy) return;
   help.busy = true;
-  const { code } = help;
-  try { await dmFetch("", { action: "help", id: help.id, pick: help.pick, text: document.querySelector("#helptext")?.value.trim() || "" }); toast("已傳給對方，謝謝你幫忙"); }
+  const { code } = help, text = document.querySelector("#helptext")?.value.trim() || "";
+  try { if (code) await dmFetch("", { action: "help", id: help.id, pick: help.pick, text }); else await newsApi({ action: "reply", id: help.id, pick: help.pick, text, name: s.profile.name }); toast("已傳給對方，謝謝你幫忙"); }
   catch (e) { help.busy = false; if (e.data?.error !== "done") return toast(e.status === 404 ? "對方已收回求助，或已不是好友" : "傳送失敗，請稍後再試"); toast("這題已經回覆過了"); }
   help = null;
-  dmFocus(code);
+  if (code) dmFocus(code); else newsFocus();
+}
+// 分享網址 /?help=… 或頻道裡的求助
+async function helpLink(id) {
+  let x;
+  try { x = await newsApi(null, "?ask=" + encodeURIComponent(id)); } catch (e) { toast("這則求助已過期或被收回"); return; }
+  if (x.mine) { await newsSync(); return bankMap.has(x.qid) ? askGo(x.qid) : undefined; }
+  help = { id: x.id, qid: x.qid, name: x.name, text: x.text, channel: x.channel };
+  bubbleOpen = false;
+  go("help");
 }
 // 從私訊回到求助的題目：接在目前的修煉裡，不洗掉進行中的秘境或閉關
 function askGo(id) {
@@ -1022,20 +1083,21 @@ function askGo(id) {
 function askLists() {
   const a = dmState?.asks, short = (q) => E(q.q.slice(0, 60)) + (q.q.length > 60 ? "…" : "");
   const inc = (a?.incoming || []).filter((x) => bankMap.has(x.qid)).map((x) => `<div class="ask-row"><div><b class="user-text">${E(x.name)}</b><p class="muted">${short(bankMap.get(x.qid))}</p></div>${btn("幫忙", "helpopen:" + x.id, "primary")}</div>`).join("");
-  const mine = (a?.mine || []).filter((x) => bankMap.has(x.qid) && !(Date.parse(s.records[x.qid]?.last || 0) > x.created)).map((x) => `<div class="ask-row"><div><b>${x.replies.length ? x.replies.length + " 位道友回覆了" : "等待回覆"}</b><p class="muted">${short(bankMap.get(x.qid))}</p></div>${btn("去作答", "askgo:" + x.qid)}</div>`).join("");
+  const mine = askAll().filter((x) => bankMap.has(x.qid) && !(Date.parse(s.records[x.qid]?.last || 0) > x.created)).map((x) => `<div class="ask-row"><div><b>${x.replies.length ? x.replies.length + " 則回覆" : "等待回覆"}</b><p class="muted">${short(bankMap.get(x.qid))}</p></div>${btn("去作答", "askgo:" + x.qid)}</div>`).join("");
   return (inc ? `<div class="ask-list"><div class="label">道友求助</div>${inc}</div>` : "") + (mine ? `<div class="ask-list"><div class="label">我的求助</div>${mine}</div>` : "");
 }
 function newsUnread(ch) {
   const seen = UI.seen || 0;
   const dm = typeof dmState !== "undefined" && dmState && (!ch || ch === "friend") ? dmState.threads.filter((x) => x.last && !x.last.mine && x.last.created > (UI.dmSeen?.[x.code] || 0)).length : 0;
-  return dm + (newsState?.items || []).filter((x) => !x.mine && x.created > seen && (x.channel || "world") !== "friend" && (!ch || (x.channel || "world") === ch)).length;
+  const helped = (newsState?.items || []).filter((x) => x.kind === "ask" && x.mine && (!ch || ch === "friend") && x.replies?.some((r) => r.created > seen && !(r.name === x.name))).length;   // 我的求助有新回覆
+  return dm + helped + (newsState?.items || []).filter((x) => !x.mine && x.created > seen && (x.channel || "world") !== "friend" && (!ch || (x.channel || "world") === ch)).length;
 }
 function chuan() {
   newsSeen();
   return `<h2 class="sys-h">傳音</h2><p class="muted">神峰（世界）、宗門、好友三個頻道。</p><div class="row bubble-acts">${btn(bubbleOn() && !UI.gone ? "縮成懸浮球" : "叫出懸浮球", "bubblecall:1")}${bubbleOn() ? btn("關閉懸浮球", "bubblecall:0") : ""}</div>${channelTabs()}${newsPanel()}`;
 }
 function newsSeen() {
-  const last = Math.max(0, ...(newsState?.items || []).map((x) => x.created));
+  const last = Math.max(0, ...(newsState?.items || []).flatMap((x) => [x.created, ...(x.kind === "ask" && x.mine ? (x.replies || []).map((r) => r.created) : [])]));
   if (last > (UI.seen || 0)) { UI.seen = last; uiSave(); }
 }
 function bubbleHidden() {
@@ -1065,7 +1127,11 @@ function bubbleEls() {
 function bubblePlace(b) {
   const p = UI.pos, w = innerWidth, h = innerHeight;
   if (p) { b.style.left = Math.min(Math.max(8, p.x * w), w - 64) + "px"; b.style.top = Math.min(Math.max(70, p.y * h), h - 64) + "px"; b.style.bottom = "auto"; }
-  else { b.style.left = "14px"; b.style.top = "auto"; b.style.bottom = (document.querySelector("#nav")?.hidden ? 88 : 92) + "px"; }
+  else { b.style.left = "14px"; b.style.bottom = "auto"; b.style.top = h - 56 - (document.querySelector("#nav")?.hidden ? 88 : 92) + "px"; }
+  if (!bubbleOpen) return;
+  // 展開時像聊天室：浮球跳到最上面，原本的位置留在 UI.pos，收起就回去
+  b.style.left = (parseFloat(b.style.left) + 28 < w / 2 ? 10 : w - 66) + "px";
+  b.style.top = "calc(8px + env(safe-area-inset-top))";
 }
 function bubbleRender() {
   try { bubbleDraw(); } catch {}
@@ -1083,27 +1149,29 @@ function bubbleDraw() {
   pop.hidden = !bubbleOpen;
   if (!bubbleOpen) pop.innerHTML = "";
   else {
-    // 視窗開在浮球上方（浮球靠上時開在下方），浮球保持可點，再點一下就收起
-    const r = b.getBoundingClientRect(), w = Math.min(370, innerWidth - 20);
-    pop.style.left = Math.min(Math.max(10, r.left), innerWidth - w - 10) + "px";
-    if (r.top > innerHeight * 0.45) { pop.style.top = "auto"; pop.style.bottom = innerHeight - r.top + 10 + "px"; pop.style.maxHeight = Math.min(560, r.top - 80) + "px"; }
-    else { pop.style.bottom = "auto"; pop.style.top = r.bottom + 10 + "px"; pop.style.maxHeight = Math.min(560, innerHeight - r.bottom - 30) + "px"; }
+    // 傳音從浮球下方一路展開到螢幕最底；鍵盤出現時縮到鍵盤上緣
+    const w = Math.min(520, innerWidth), v = globalThis.visualViewport;
+    pop.style.width = w + "px";
+    pop.style.left = (parseFloat(b.style.left) < innerWidth / 2 ? 0 : innerWidth - w) + "px";
+    pop.style.bottom = (v ? Math.max(0, innerHeight - v.offsetTop - v.height) : 0) + "px";
   }
+  document.body.classList?.toggle("chat-open", bubbleOpen);
   // 正在輸入時不重繪（免得打字打到一半被清掉）；按鈕被點擊後照常重繪
   const typing = pop.contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || "");
   if (bubbleOpen && !typing) {
-    pop.innerHTML = `${channelTabs()}<div class="pop-body">${newsPanel()}</div>`;
+    pop.innerHTML = `<div class="pop-top">${channelTabs()}<button type="button" class="pop-x" data-action="bubbleclose" aria-label="收起傳音">✕</button></div><div class="pop-body">${newsPanel()}</div>`;
     newsSeen();
   }
 }
+globalThis.visualViewport?.addEventListener?.("resize", () => { if (bubbleOpen) bubbleRender(); });
 function bubbleDrag(b, zone) {
   let start = null, moved = false;
   b.addEventListener("pointerdown", (e) => { start = { x: e.clientX, y: e.clientY, l: b.offsetLeft, t: b.offsetTop }; moved = false; b.setPointerCapture(e.pointerId); });
   b.addEventListener("pointermove", (e) => {
-    if (!start) return;
+    if (!start || bubbleOpen) return;   // 展開時只能點，不能拖
     const dx = e.clientX - start.x, dy = e.clientY - start.y;
     if (!moved && Math.hypot(dx, dy) < 6) return;
-    moved = true; zone.hidden = false;
+    moved = true; zone.hidden = false; b.classList?.add("drag");
     b.style.left = start.l + dx + "px"; b.style.top = start.t + dy + "px"; b.style.bottom = "auto";
     const z = zone.getBoundingClientRect(), near = Math.hypot(e.clientX - (z.left + z.width / 2), e.clientY - (z.top + z.height / 2)) < 60;
     zone.classList.toggle("hot", near);
@@ -1111,7 +1179,7 @@ function bubbleDrag(b, zone) {
   b.addEventListener("pointerup", (e) => {
     if (!start) return;
     const hot = zone.classList.contains("hot");
-    zone.hidden = true; zone.classList.remove("hot"); start = null;
+    zone.hidden = true; zone.classList.remove("hot"); start = null; b.classList?.remove("drag");
     if (!moved) { bubbleOpen = !bubbleOpen; UI.gone = false; uiSave(); return bubbleRender(); }
     if (hot) { UI.dismissedAt = Math.max(UI.dismissedAt || 0, ...(newsState?.items || []).map(x => x.created)); UI.gone = true; bubbleOpen = false; uiSave(); toast("傳音浮球已收起，有新訊息時會再出現"); return bubbleRender(); }
     // 貼齊左右邊
@@ -1171,10 +1239,10 @@ function newsPanel(ch = tabOf()) {
   const items = (newsState?.items || []).filter((x) => (x.channel || "world") === ch && Date.now() - x.created < 7 * 864e5).slice(0, 30);
   const ago = (t) => { const m = Math.round((Date.now() - t) / 6e4); return m < 60 ? `${Math.max(1, m)} 分鐘前` : m < 1440 ? `${Math.round(m / 60)} 小時前` : `${Math.round(m / 1440)} 天前`; };
   const list = items.map((x) => {
-    const msg = x.kind === "msg", word = msg ? "讚" : "恭喜", done = x.cheered || s.cheer?.gave?.[x.id];
+    const asking = x.kind === "ask", q = asking && bankMap.get(x.qid), msg = !isRealm(x), word = msg ? "讚" : "恭喜", done = x.cheered || s.cheer?.gave?.[x.id];
     const reps = (x.replies || []).map((r) => `<li><b class="user-text">${E(r.name)}</b>：<span class="user-text">${E(r.text)}</span>${r.canDelete ? ` <button type="button" class="link" data-action="rdel:${r.rid}">${delPending === "r" + r.rid ? "確定刪除" : "刪除"}</button>` : ""}</li>`).join("");
     const del = x.canDelete ? `<button type="button" class="link news-del" data-action="ndel:${E(x.id)}">${delPending === "n" + x.id ? "確定刪除？" : "刪除"}</button>` : "";
-    return `<div class="news-item${msg ? " msg" : ""}" id="n-${E(x.id)}">${msg ? `<div class="news-tag"><span class="user-text">${E(x.name)}</span></div><p class="user-text">${E(x.text)}</p>` : `<p class="user-text">${E(newsText(x))}</p>`}<div class="news-meta"><span class="muted">${ago(x.created)} · ${x.cheers} 位道友${word} ${del}</span>${x.mine ? "" : done ? `<span class="muted">已${word}</span>` : btn(msg ? "👍 讚" : "恭喜", "cheer:" + x.id, "primary")}</div>${x.mine && x.from?.length ? `<p class="muted user-text">${word}你的道友：${x.from.map(E).join("、")}</p>` : ""}${reps ? `<ul class="news-replies">${reps}</ul>` : ""}<div class="row news-reply"><input id="r-${E(x.id)}" type="text" maxlength="100" placeholder="回覆…">${btn("回覆", "nreply:" + x.id)}</div></div>`;
+    return `<div class="news-item${msg ? " msg" : ""}" id="n-${E(x.id)}">${msg ? `<div class="news-tag"><span class="user-text">${E(x.name)}</span>${asking ? " 求助" : ""}</div><p class="user-text">${E(x.text)}</p>${q ? `<div class="news-q"><small class="muted">${E(q.src)} · ${E(cats[q.c])}</small><p>${E(q.q.slice(0, 110))}${q.q.length > 110 ? "…" : ""}</p></div>` : ""}` : `<p class="user-text">${E(newsText(x))}</p>`}<div class="news-meta"><span class="muted">${ago(x.created)}${asking ? "" : ` · ${x.cheers} 位道友${word}`} ${del}</span>${asking ? (!q ? "" : x.mine ? btn("去作答", "askgo:" + x.qid) : btn("看題目幫忙", "helpnews:" + x.id, "primary")) : x.mine ? "" : done ? `<span class="muted">已${word}</span>` : btn(msg ? "👍 讚" : "恭喜", "cheer:" + x.id, "primary")}</div>${!asking && x.mine && x.from?.length ? `<p class="muted user-text">${word}你的道友：${x.from.map(E).join("、")}</p>` : ""}${reps ? `<ul class="news-replies">${reps}</ul>` : ""}<div class="row news-reply"><input id="r-${E(x.id)}" type="text" maxlength="100" placeholder="回覆…">${btn("回覆", "nreply:" + x.id)}</div></div>`;
   }).join("");
   const pub = can ? `<div class="news-pub"><b>你已踏入${C.names[s.level]}境</b><p class="muted">發布尬廣後，開啟通知的道友即使沒開遊戲也會收到。每個境界只能發一次。</p>${btn("發布尬廣", "newspub", "primary full")}</div>` : "";
   const hint = { world: "世界頻所有道友都看得到（只有站主的傳音會推播）", sect: `同宗門的道友看得到，並會收到通知`, friend: "只有好友看得到，並會收到通知" }[ch];
@@ -1556,18 +1624,36 @@ document.addEventListener("click", (e) => {
   } else if (a === "askopen") {
     const q = session?.items[session.i];
     if (!q) return;
-    ask = { qid: q.id, open: !(ask.open && ask.qid === q.id), to: [], text: "", busy: false };
+    ask = { qid: q.id, open: !(ask.open && ask.qid === q.id), to: [], text: "", busy: false, share: ask.share };
     document.activeElement?.blur?.();
     askRefresh();
     if (ask.open) friendsSync().then(askRefresh);
   } else if (a === "askto") {
-    if (!ask.to.includes(v) && ask.to.length >= 5) return toast("一次最多問 5 位");
+    if (!ASK_CH[v] && !ask.to.includes(v) && ask.to.filter((x) => !ASK_CH[x]).length >= 5) return toast("一次最多私訊 5 位");
+    document.activeElement?.blur?.();
     ask.to = toggle(ask.to, v);
     askRefresh();
   } else if (a === "asksend") {
     askSend();
   } else if (a === "askcheck") {
-    dmSync().then(() => toast(askMine(session?.items[session.i]?.id)?.replies.length ? "道友回覆了" : "還沒有新的回覆"));
+    const before = askMine(session?.items[session.i]?.id)?.replies.length || 0;
+    askPull().then(() => toast((askMine(session?.items[session.i]?.id)?.replies.length || 0) > before ? "有新的回覆" : "還沒有新的回覆"));
+  } else if (a === "asklink") {
+    askLink();
+  } else if (a === "asknative") {
+    const x = ask.share;
+    if (x) navigator.share({ title: "神峰問道錄求助", text: x.text + "\n\n開連結幫忙作答：", url: x.url }).catch(() => {});
+  } else if (a === "askcopy") {
+    const x = ask.share;
+    if (x) navigator.clipboard?.writeText(x.text + "\n\n開連結幫忙作答：\n" + x.url).then(() => toast("已複製，貼到聊天即可"), () => toast("無法複製"));
+  } else if (a === "askshut") {
+    ask.share = null;
+    askRefresh();
+  } else if (a === "helpnews") {
+    helpLink(v);
+  } else if (a === "helpcopy") {
+    const q = bankMap.get(help?.qid), text = document.querySelector("#helptext")?.value.trim();
+    if (q && help.pick !== undefined) navigator.clipboard?.writeText(`${q.src}：我選 ${letter(help.pick)}. ${q.o[help.pick]}${text ? "\n" + text : ""}`).then(() => toast("已複製"), () => toast("無法複製"));
   } else if (a === "askgo") {
     askGo(v);
   } else if (a === "helpopen") {
@@ -2238,9 +2324,10 @@ async function init() {
     globalThis.navigator?.serviceWorker?.addEventListener("message", (e) => { if (e.data?.type === "news") newsFocus(e.data.id, e.data.reply); if (e.data?.type === "dm" && /^[2-9A-Z]{6}$/.test(e.data.code || "")) dmFocus(e.data.code); });
     const qs = new URLSearchParams(location.search), focus = qs.get("news"), wantReply = qs.has("reply");
     if (focus) history.replaceState(null, "", "/");
-    const dmq = qs.get("dm");
+    const dmq = qs.get("dm"), helpq = qs.get("help");
     if (dmq && /^[2-9A-Z]{6}$/.test(dmq)) { history.replaceState(null, "", "/"); dmFocus(dmq); }
     else if (focus) newsFocus(focus, wantReply); else newsSync();
+    if (/^news-[a-z0-9-]{1,40}$/.test(helpq || "")) { history.replaceState(null, "", "/"); helpLink(helpq); }
     boardSync(); setTimeout(beat, 3e3);
     gauthInfo().then(() => { if (page === "gear") render(); });
     const fromPush = new URLSearchParams(location.search).has("invade");

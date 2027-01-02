@@ -19,10 +19,17 @@ async function wake() {
     // 同門尬廣：別人剛發布的突破公告
     try {
       const r = await fetch("/api/news?wake=1", { headers: { "x-game": "v1" }, cache: "no-store", credentials: "same-origin" });
-      const d = r.ok ? await r.json() : {}, x = d.latest || null, dm = d.dm;
+      const d = r.ok ? await r.json() : {}, x = d.latest || null, dm = d.dm, h = d.helped;
+      // 我的求助有人回覆，而且是最新的一件事
+      if (h && typeof h.id === "string" && /^news-[a-z0-9-]{1,40}$/.test(h.id) && h.created >= (x?.created || 0) && h.created >= (dm?.created || 0)) {
+        return self.registration.showNotification("💡 " + String(h.name || "道友").slice(0, 32) + " 幫你看題了", { body: String(h.text || "").slice(0, 120), tag: "help-" + h.id, renotify: true, icon: "/mark-192.png", badge: "/favicon.svg", data: { url: "/?news=" + h.id, id: h.id } });
+      }
       // 私訊比較新就顯示私訊
       if (dm && typeof dm.code === "string" && /^[2-9A-Z]{6}$/.test(dm.code) && (!x || dm.created >= x.created)) {
         return self.registration.showNotification(dm.kind === "ask" ? "🆘 " + String(dm.name || "道友").slice(0, 32) + " 向你求助" : dm.kind === "help" ? "💡 " + String(dm.name || "道友").slice(0, 32) + " 幫你看題了" : "💬 " + String(dm.name || "道友").slice(0, 32), { body: String(dm.text || "").slice(0, 120), tag: "dm-" + dm.code, renotify: true, icon: "/mark-192.png", badge: "/favicon.svg", data: { url: "/?dm=" + dm.code, dm: dm.code }, actions: [{ action: "reply", title: "💬 回覆" }] });
+      }
+      if (x && typeof x.id === "string" && /^news-[a-z0-9-]{1,40}$/.test(x.id) && x.kind === "ask") {
+        return self.registration.showNotification("🆘 " + String(x.name || "道友").slice(0, 32) + " 求助一題", { body: String(x.text || "").slice(0, 120), tag: "news-" + x.id, renotify: true, icon: "/mark-192.png", badge: "/favicon.svg", data: { url: "/?news=" + x.id, id: x.id } });
       }
       if (x && typeof x.id === "string" && /^news-[a-z0-9-]{1,40}$/.test(x.id) && x.kind === "msg") {
         // 站主傳音：通知上可直接按讚或點回覆

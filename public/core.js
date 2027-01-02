@@ -31,10 +31,10 @@ const Core = (() => {
     merit: { name: '同門帖', price: 50, text: '下次完成宗門任務多得 15 貢獻，限目前宗門、不能疊加' },
     compass: { name: '探幽盤', price: 60, text: '秘境遇到不會的題目，作答前可退回分歧，改走另一道門，每場一次' },
     stormgem: { name: '引雷晶', price: 80, text: '渡劫中使用：下一題答對多得 40 靈氣，答錯失效，每場一次' },
-    aid: { name: '求援符', price: 60, text: '閉關、秘境、渡劫或禦獸時，可把眼前這題傳給道友求助，每題一張' },
+    aid: { name: '求援符', price: 60, text: '閉關或秘境中與外界隔絕時，可把眼前這題傳出去求助，每題一張' },
   };
   const BOOST = { dew: 5, ember: 8, merit: 15, storm: 40 };
-  const ASK_LOCK = ['ret', 'dun', 'trib', 'inv'];   // 這些模式裡向道友求助要用求援符
+  const ASK_LOCK = ['ret', 'dun'];   // 閉關、秘境與外界隔絕，求助要用求援符；渡劫與異獸入侵可以直接喊人
   const drops = ['eye', 'shift', 'heart', 'qi'];   // 秘境寶箱、異獸戰利品只掉這四種
 
   // ── 職業：選一個工坊答題，答對推進該工坊；答錯不退進度 ──

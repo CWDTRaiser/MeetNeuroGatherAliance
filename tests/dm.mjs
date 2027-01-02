@@ -66,6 +66,26 @@ assert.equal((await j(dm('b', null, '?with=' + code.a))).messages.length, 1);
   const th = await j(dm('b', null, '?with=' + code.a));
   assert.deepEqual(th.messages.slice(-2).map((m) => [m.kind, m.qid, m.done]), [['ask', 'b115A3', true], ['help', 'b115A3', false]]);
 }
+// 頻道與網址求助：世界頻人人可答、宗門頻限同宗門、網址只有拿到的人看得到；回覆通知求助者；同題不重複
+{
+  clock += 120e3; out.length = 0;
+  const w = await j(news('a', {action: 'ask', channel: 'world', qid: 'b115A4', text: '求解'}));
+  assert.deepEqual(out, []);                                                              // 世界頻不推播（站主除外）
+  assert.deepEqual(await j(news('a', {action: 'ask', channel: 'world', qid: 'b115A4'})), {id: w.id, dup: true});
+  assert.equal((await news('a', {action: 'ask', channel: 'sect', qid: 'b115A4'})).status, 400);
+  assert.equal((await news('a', {action: 'ask', channel: 'friend', qid: 'b115A4'})).status, 400);
+  const l = await j(news('a', {action: 'ask', channel: 'link', qid: 'b115A5'}));
+  const see = async (u) => (await j(news(u))).items.filter((x) => x.kind === 'ask').map((x) => x.qid).sort();
+  assert.deepEqual([await see('a'), await see('c')], [['b115A4', 'b115A5'], ['b115A4']]);
+  const k = await j(news('c', null, '?ask=' + l.id));
+  assert.deepEqual([k.qid, k.name, k.mine], ['b115A5', '白鶴', false]);
+  assert.equal((await news('c', null, '?ask=news-none')).status, 404);
+  clock += 1000;
+  assert.equal((await news('c', {action: 'reply', id: l.id, pick: 2, text: '看年齡'})).status, 200);
+  assert.deepEqual(out, ['https://fcm.googleapis.com/fcm/send/a']);
+  assert.deepEqual((await j(news('a'))).items.find((x) => x.id === l.id).replies.map((r) => [r.name, r.text]), [['小蓮', '我選 C。看年齡']]);
+  assert.deepEqual((({name, text}) => [name, text])((await j(news('a', null, '?wake=1'))).helped), ['小蓮', '我選 C。看年齡']);
+}
 // 解除好友後不能再傳
 await fr('a', {action: 'remove', code: code.b});
 assert.equal((await dm('b', {code: code.a, text: '在嗎'})).status, 404);
