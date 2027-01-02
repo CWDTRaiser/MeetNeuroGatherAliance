@@ -17,4 +17,12 @@ assert.ok(fs.readFileSync('app/page.tsx','utf8').includes('await getChatGPTUser'
 console.log('Client package checked. No preview fixtures, plaintext questions, or original JPEGs.');
 assert.ok(fs.readFileSync('app/page.tsx','utf8').includes('if (!user)'));
 assert.ok(fs.readFileSync('app/api/[resource]/route.ts','utf8').includes('await getChatGPTUser'));
-assert.match(fs.readFileSync('app/page.tsx','utf8'),/href="\/signin-with-chatgpt\?return_to=%2F" target="_top"/);
+const page = fs.readFileSync('app/page.tsx', 'utf8');
+assert.match(page, /href=\{'\/signin-with-chatgpt\?return_to=' \+ encodeURIComponent\(back\)\} target="_top"/);
+const pattern = page.match(/const back = typeof help === 'string' && (\/[^\n]+\/)\.test\(help\) \? '\/\?help=' \+ help : '\/';/);
+assert.ok(pattern, '登入返回網址須先驗證求助代碼');
+const valid = new RegExp(pattern[1].slice(1,-1));
+for (const help of [undefined, 'news-test', 'news-123-abc', 'news-', 'news-'+'x'.repeat(41), '//example.com', 'news-x&next=https://example.com']) {
+  const back = typeof help === 'string' && valid.test(help) ? '/?help=' + help : '/';
+  assert.equal(encodeURIComponent(back), ['news-test','news-123-abc'].includes(help) ? '%2F%3Fhelp%3D'+help : '%2F');
+}
